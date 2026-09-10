@@ -167,3 +167,8 @@ git push your_branch_name
 ```
 
 #### VS Code
+Press the "Publish Branch" button in the Source Control panel.
+![VS Code screenshot showing the publish branch button.](docs/img/VS-Code-Publish-Branch.png)
+
+## Working With Pull Requests
+If you've followed the rest of the guide, at this point your code *is not* actually in the main branch. The github repository has all your code saved in a separate branch. The team can see it, github knows about it, but it hasn't been "merged" into main.
