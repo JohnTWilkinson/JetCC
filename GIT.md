@@ -142,3 +142,28 @@ git commit -m "This is a description of the changes."
 ```
 
 #### VS Code
+After making your changes. You need to stage (tell git what changes you want tracked), write a message describing the changes, and commit (package and save the changes to git/github). 
+
+To do this, make sure you're in the **Source Control** panel, and then follow the steps below as shown in the screenshot.
+1. Stage all your changes.
+2. Write a message describing the changes you made.
+3. Commit your changes.
+
+![VS Code screenshot showing how to stage &commit changes](docs/img/VS-Code-Stage-Commit.png)
+
+Note that you can also stage and unstage individual files by pressing the + or - buttons next to them in the source control panel. You can do this if you changed a file that's not related (and not needed) for the current change/commit. Unstaged files won't be "saved" (commited) to git/github.
+
+### Pushing Your Branch
+Once you want the rest of the team to be able to see your changes (such as to merge them into main), you need to push/publish your branch.
+
+#### Terminal
+When you push for the first time, git might need to be told which "remote" to push to by default, so to push your branch/changes for the first time, run:
+```bash
+git push -u origin your_branch_name
+```
+In the future, you can just do:
+```bash
+git push your_branch_name
+```
+
+#### VS Code
