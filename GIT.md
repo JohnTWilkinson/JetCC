@@ -176,3 +176,19 @@ If you've been following the rest of the guide, note that at this point your cod
 To merge your branch's code into the main branch's code, you need to open a **pull request** (PR) in the github repository. A pull request is creating a "ticket" to ask to merge a branch into main. When you make a pull request, **someone else should review and merge it.** Having someone else to glance over your code and make sure everything is clean, working, etc. should help keep things neat, ordered, and structured.
 
 ### Creating a Pull Request
+#### Easy
+
+---
+
+If you've just pushed/published your branch, github will have a handy dandy button to start a Pull Request for it on the main page, you can press that to get started:
+![Github screenshot showing the easy to access create pull request button](docs/img/Github-Create-PR-Easy.png)
+
+#### Hard
+
+---
+
+Alternatively, if you don't see this button (maybe you pushed your branch a while back), switch to your branch using the drop down on github:
+![Github screenshot showing how to switch branches](/docs/img/Github-Switch-Branch.png)
+
+Then, press the contribute button, followed by the "Open Pull Request" button.
+![Github screenshot showing the hard way to create a pull request](docs/img/Github-Create-PR-Hard.png)
