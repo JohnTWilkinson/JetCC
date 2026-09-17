@@ -171,4 +171,8 @@ Press the "Publish Branch" button in the Source Control panel.
 ![VS Code screenshot showing the publish branch button.](docs/img/VS-Code-Publish-Branch.png)
 
 ## Working With Pull Requests
-If you've followed the rest of the guide, at this point your code *is not* actually in the main branch. The github repository has all your code saved in a separate branch. The team can see it, github knows about it, but it hasn't been "merged" into main.
+If you've been following the rest of the guide, note that at this point your code *is not* actually in the main branch. The github repository has all your code saved in a separate branch. The team can see it, github knows about it, but it hasn't been "merged" into main.
+
+To merge your branch's code into the main branch's code, you need to open a **pull request** (PR) in the github repository. A pull request is creating a "ticket" to ask to merge a branch into main. When you make a pull request, **someone else should review and merge it.** Having someone else to glance over your code and make sure everything is clean, working, etc. should help keep things neat, ordered, and structured.
+
+### Creating a Pull Request
