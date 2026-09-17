@@ -192,3 +192,84 @@ Alternatively, if you don't see this button (maybe you pushed your branch a whil
 
 Then, press the contribute button, followed by the "Open Pull Request" button.
 ![Github screenshot showing the hard way to create a pull request](docs/img/Github-Create-PR-Hard.png)
+
+---
+---
+---
+
+After you've done one of the above processes, you should be presented with a page where you can write and create the pull request.
+
+To do this, write a title and a description, and then press "Create pull request".
+
+The title should be a short, clear summary of what changed ("Added first GUI iteration"), while the description should be much more detailed, hopefully including things like:
+- What changed
+- Why
+- What tests were done
+- What issues were fixed
+- What still needs work
+- Screenshots (if applicable)
+
+![Github screenshot showing how to write a pull request](/docs/img/Github-Create-PR-Page.png)
+
+And you're done! A pull request has been submitted, and someone should *hopefully* review it fairly soon and merge it into main. Your pull request should look something like the following:
+![Github screenshot showing a successfully created pull request](/docs/img/Github-PR-Created.png)
+
+### Reviewing a Pull Request
+If you've been following the rest of the guide... your code still isn't in main yet...
+
+Once a pull request has been created, someone else needs to review and press the big shiny "Squash and Merge" button to *actually*, finally merge your code into main.
+
+To start reviewing a pull request, press the "Files Changed" tab to view the changes that this PR made.
+![Github screenshot showing where to find the files changed page on a PR](/docs/img/Github-PR-View-Files.png)
+
+This page is essentially a file browser where you can view the changes that have been made. It's fairly complicated, and I would suggest exploring, but the main thing to know is that you can put comments on files or lines of code to suggest changes or make comments about improvements. Hover over a line to comment on it. I would suggest exploring this page a bit, since there seem to be a lot of handy features, more than I can screenshot neatly here. Here are some examples:
+
+- Hover over a line of code and press the blue *"*+*"* button to make a comment on that line of code. Press "Start review" or "Add review comment" to add it to your review. The "comment" button will just make a standalone comment in the PR, without a review.
+- Hover over a line of code and press the drop down on the right to add a comment as above, or "suggest a change".
+- Press the Comment bubble button on the top of a file to add a comment to the entire file, instead of just one line.
+- Each file has a "viewed" checkmark so you can keep track of what files you've looked at. There's a tracker near the top to show you how many files you've looked at out of the total.
+
+
+If you want to actually test the code in the PR, see **Testing a Pull Request** below.
+
+---
+
+**When you're done reviewing**, press the "Submit review" button to create a comment and finish your review. You can do one of three things with this review:
+
+- **Comment**: Just give general advice, not actually "approving" the PR, just making a comment with your inline comments. Does not approve the PR.
+- **Approve**: Give the A-okay to merge the PR into main.
+- **Request changes**: Suggest changes before merging the PR. Does not approve the PR.
+
+Then, press "Submit review".
+
+![Github screenshot showing how to review a PR](/docs/img/Github-PR-Review.png)
+
+### Testing a Pull Request
+If you want to get the code from a pull request and test it on your machine, all you have to do is **save whatever work you have first with a commit**, and then switch your branch to the branch listed in the top of the pull request. 
+
+#### Terminal
+```bash
+git switch <PR_branch_name>
+```
+
+#### VS Code
+On step 2 in the image, choose the branch in the PR.
+![VS Code screenshot showing how to switch branches](/docs/img/VS-Code-Branch-Change.png)
+
+---
+---
+
+Once you've switched branches, you now have their code and are working on that branch. You can run and test the code, and theoretically you can make changes, commit, and push them like usual if you want, though try not to step on other people's toes.
+
+### Merging a Pull Request
+Once a pull request has bene reviewed by someone other than the person who wrote it, it can be merged. Hopefully, there aren't any merge conflicts, and you can just press the big shiny **"Squash and Merge"** button at the bottom of the PR discussion page.
+
+![Github screenshot showing how to merge a PR](/docs/img/Github-PR-Merge.png)
+
+You can edit the commit message that will merge the branch with main, and optionally add a description. Once you're done, press "Confirm squash and merge".
+
+![Github screenshot showing how to complete a PR merge](/docs/img/Github-PR-Complete-Merge.png)
+
+Then, press "Delete branch" to get rid of the branch your code was in (its okay to do this now becuase its all been merged into the main branch, right now its just cluttering up the git history. If you don't think you should be deleting it for some reason you can ask about it).
+
+![Github screenshot showing how to delete a branch](/docs/img/Github-PR-Delete-Branch.png)
