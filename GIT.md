@@ -166,6 +166,13 @@ In the future, you can just do:
 git push origin your_branch_name
 ```
 
+Or alternatively, run:
+```bash
+git push origin HEAD
+```
+
+To automatically push the name of the current branch you're on.
+
 #### VS Code
 Press the "Publish Branch" button in the Source Control panel.
 ![VS Code screenshot showing the publish branch button.](docs/img/VS-Code-Publish-Branch.png)
