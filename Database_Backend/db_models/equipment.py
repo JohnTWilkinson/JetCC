@@ -1,0 +1,36 @@
+#Imports
+from sqlalchemy import String, ForeignKey, Uuid, DateTime
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.sql import func
+from .base import Base
+import datetime
+import uuid
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .work_orders import WorkOrder
+
+
+class Equipment(Base):
+    __tablename__: str="equipment"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True)
+    model: Mapped[str] = mapped_column(String())
+    year: Mapped[str | None] = mapped_column(String(), nullable=True)
+    serial_number: Mapped[str | None] = mapped_column(String(), nullable=True)
+    vin: Mapped[str | None] = mapped_column(String(), nullable=True)
+    created_at: Mapped[datetime.datetime]=mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )
+    updated_at: Mapped[datetime.datetime]=mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now()
+    )
+
+    #Relationships
+    customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('customers.id'))
+    customer: Mapped['Customer'] = relationship(back_populates='equipment')
+    work_orders: Mapped[list['WorkOrder']] = relationship(back_populates='equipment')
