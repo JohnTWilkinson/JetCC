@@ -163,7 +163,7 @@ git push -u origin your_branch_name
 ```
 In the future, you can just do:
 ```bash
-git push your_branch_name
+git push origin your_branch_name
 ```
 
 #### VS Code
