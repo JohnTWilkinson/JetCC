@@ -1,0 +1,158 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle, #3b3b3b, black);
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    font-weight: 500;
+    color: white;
+}
+
+h3 {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+}
+
+li {
+    list-style: none;
+    float: left;
+    margin-right: 50px;
+}
+
+a {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    color: black;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 7px;
+    border: 1px solid black;
+    background: linear-gradient(90deg, #242424 0%, #818589 25%, silver 48%, silver 52%, #818589 75%, #242424 100%)
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    justify-content: center;
+    align-items: center;
+}
+
+.body_image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10%;
+    margin-bottom: 10%;
+    margin-left: 20%;
+    margin-right: 20%;
+    box-shadow: 2px 2px 30px 2px white;
+    background-color: black;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family:'Courier New', Courier, monospace;
+    font-weight: bolder;
+    text-align: center;
+    text-shadow: 0 2px 2px black;
+    background: linear-gradient(180deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
+    margin: 0;
+    padding: 5px;
+    color: white;
+    border: 1px solid black;
+    gap: 1%;
+}
+
+.header_image {
+    width: 70px;
+    height: 70px;
+    mix-blend-mode: screen;
+    background: linear-gradient(180deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
+}
+
+form {
+    font-family: 'Courier New', Courier, monospace;
+    color: white;
+}
+
+.form {
+    justify-content: center;
+    display: flex;
+    margin: 15%;
+}
+
+.body {
+    margin: auto;
+    padding: 100px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
+    color: white;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    margin-top: auto;
+}
+
+.input {
+    display: grid;
+    place-items: center;
+}
+
+
+.view_button {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+
+table {
+    background-color: white;
+    border-collapse: collapse;
+    width: 90%;
+    margin: 20px auto;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    font-weight: bold;
+}
+
+tr {
+    height: 40px;
+}
+
+/* button {
+    margin: auto;
+    display: flex;
+    justify-content: center;
+} */
