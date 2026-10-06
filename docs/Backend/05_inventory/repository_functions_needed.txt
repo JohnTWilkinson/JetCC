@@ -1,0 +1,10 @@
+INVENTORY REPOSITORY FUNCTIONS
+
+get_inventory_part_by_id()
+    # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
+
+search_inventory_parts()
+    # Retrieves inventory parts matching the provided search criteria.
+
+update_inventory_quantity()
+    # Updates the stored quantity for an existing inventory part in the database.
