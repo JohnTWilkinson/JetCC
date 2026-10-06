@@ -1,0 +1,12 @@
+CUSTOMER SERVICE FUNCTIONS
+add_customer()
+    # Validates customer information and coordinates the creation of a new customer record.
+
+list_customers()
+    # Retrieves the customers available to the authorized user so they can be viewed or selected.
+
+search_customers()
+    # Locates one or more customer records using the supported customer search criteria.
+
+remove_customer()
+    # Verifies that the user is authorized and that the customer can be removed under the system's data-integrity rules before coordinating the removal.

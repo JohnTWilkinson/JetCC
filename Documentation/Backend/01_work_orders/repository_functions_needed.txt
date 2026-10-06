@@ -1,0 +1,10 @@
+WORK ORDER REPOSITORY FUNCTIONS
+
+add_workorder() # Creates and stores a new work order record in the database.
+
+get_workorder_by_id() # Retrieves a single work order using its unique work order ID.
+
+search_workorders() # Retrieves one or more work orders that match the provided 
+                        search or filter criteria.
+
+update_workorder() # Saves changes made to an existing work order record in the database.

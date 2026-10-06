@@ -1,0 +1,13 @@
+EQUIPMENT REPOSITORY FUNCTIONS
+
+add_equipment()
+    # Creates and stores a new equipment record in the database with its customer relationship.
+
+get_equipment_by_id()
+    # Retrieves a single equipment record using its unique equipment ID, including the information needed to review its relationships.
+
+search_equipment()
+`   # Retrieves equipment records matching the provided search criteria.
+
+delete_equipment()
+    # Deletes an equipment record from the database after the service layer has determined that removal is permitted.
