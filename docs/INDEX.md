@@ -4,14 +4,13 @@ This is the central hub and landing page for our documentation. If you want to k
 
 ### Git/Github
 If you need to know something about git, github, branches, changing the code as a team, how to make bug reports, etc, look here.
-- [Step by Step Contributing Guide](/git/GUIDE.md)
-- [Git]()
-    - [Repositories]()
-    - [Staging & Committing]()
-    - [Branches]()
-        - [Creating]()
-        - [Switching]()
-        - [Pushing]()
+- [Step by Step Contributing Guide](./git/GUIDE.md)
+- [Git](./git/GIT.md)
+    - [Repositories](/docs/git/GIT.md#repositories)
+    - [Staging & Committing](/docs/git/GIT.md#commits)
+    - [Branches](/docs/git/branching.md)
+        - [Creating](/docs/git/branching.md#creating-branches)
+        - [Switching](/docs/git/branching.md#switching-branches)
     - [Remotes]()
         - [Pushing]()
         - [Pulling]()
