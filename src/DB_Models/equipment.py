@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 class Equipment(Base):
     __tablename__: str="equipment"
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True, default_factory=uuid.uuid4)
     model: Mapped[str] = mapped_column(String())
     year: Mapped[str | None] = mapped_column(String(), nullable=True)
     serial_number: Mapped[str | None] = mapped_column(String(), nullable=True)

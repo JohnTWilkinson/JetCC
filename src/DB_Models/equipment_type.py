@@ -16,7 +16,7 @@ from typing import List
 class EquipmentType(Base):
     __tablename__: str="equipment_types"
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default_factory=uuid.uuid4)
     equipment_type: Mapped[str] = mapped_column(String(),nullable=False)
     equipment_sub_type: Mapped[str] = mapped_column(String(), nullable=False)
 

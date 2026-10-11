@@ -19,7 +19,7 @@ class Customer(Base):
     __tablename__: str = 'customers'
 
     #fields
-    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True)
+    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True, default_factory=uuid.uuid4)
     first_name: Mapped[str]=mapped_column(String(), nullable=False)
     last_name: Mapped[str]=mapped_column(String(), nullable=False)
     phone_number: Mapped[str]=mapped_column(String(), nullable=False)

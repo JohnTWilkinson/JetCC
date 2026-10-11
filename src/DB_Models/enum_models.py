@@ -21,9 +21,3 @@ class WorkOrderStatus(str, enum.Enum):
     AWAITING_CUSTOMER_DELIVERY='Awaiting_Customer_Delivery'
     INVOICED='Invoiced'
     CLOSED_OUT='Closed_Out'
-
-class EstimateStatus(str, enum.Enum):
-    PENDING_APPROVAL='Pending_Approval'
-    Approved='Approved'
-    IN_Revision='In_Revision'
-    Denied='Denied'

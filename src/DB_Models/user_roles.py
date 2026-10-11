@@ -15,7 +15,7 @@ from typing import List
 class UserRole(Base):
     __tablename__= 'user_roles'
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default_factory=uuid.uuid4)
     role_name: Mapped[str] = mapped_column(String(), nullable=False)
 
     created_at: Mapped[datetime.datetime]=mapped_column(

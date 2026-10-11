@@ -15,7 +15,7 @@ from typing import List
 
 class Brand(Base):
     __tablename__: str="brands"
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default_factory=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(),nullable=False)
 
     #Relationships

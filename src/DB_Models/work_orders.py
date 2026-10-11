@@ -17,7 +17,7 @@ from typing import List
 class WorkOrder(Base):
     __tablename__: str= 'work_orders'
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default_factory=uuid.uuid4)
     status: Mapped[enum_models.WorkOrderStatus] = mapped_column(Enum(enum_models.WorkOrderStatus, name='work_order_status'),default=enum_models.WorkOrderStatus.NOT_STARTED)
     priority: Mapped[enum_models.PriorityLevel] = mapped_column(Enum(enum_models.PriorityLevel, name='work_order_priority'), default=enum_models.PriorityLevel.STANDARD)
     customer_complaint: Mapped[str] = mapped_column(String(), nullable=False)
