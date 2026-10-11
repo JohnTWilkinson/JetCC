@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 from . import enum_models
 
 if TYPE_CHECKING:
-    from .estimates import Estimate
     from .customer_address import Customer_Address
     from .equipment import Equipment
 
@@ -40,6 +39,5 @@ class Customer(Base):
     )
 
     # Relationships
-    estimates: Mapped[List['Estimate']] = relationship(back_populates='customer')
     addresses: Mapped[List['Customer_Address']] = relationship(back_populates='customer')
     equipment: Mapped[List['Equipment']] = relationship(back_populates='customer')
