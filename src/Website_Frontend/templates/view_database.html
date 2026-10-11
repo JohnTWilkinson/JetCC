@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+        <!-- Defines the title displayed in the browser tab. -->
+        <title>Inventory Database</title>
+
+        <!-- Loads the shared stylesheet used throughout the application. -->
+        <link rel="stylesheet" href="../static/auto.css">
+
+    </head>
+
+
+    <body>
+
+        <!-- -----------------------------------------------------------
+             HEADER
+             -----------------------------------------------------------
+
+             Displays the title of the inventory database page.
+        ------------------------------------------------------------ -->
+
+        <div class="header">
+
+            <!-- Displays the page title. -->
+            <h1>Inventory Database</h1>
+
+        </div>
+
+
+        <!-- -----------------------------------------------------------
+             INVENTORY TABLE
+             -----------------------------------------------------------
+
+             Displays inventory records retrieved from the
+             auto_parts_inventory table in inventory.db.
+
+             The inventory_data variable is passed to this template
+             by the /view_inventory route in inventory.py.
+        ------------------------------------------------------------ -->
+
+        <div class="inventory">
+
+            <table>
+
+                <!-- ---------------------------------------------------
+                     TABLE HEADINGS
+                     ---------------------------------------------------
+
+                     Defines the columns used to organize the inventory
+                     information.
+                ---------------------------------------------------- -->
+
+                <tr>
+
+                    <th>Part Name</th>
+                    <th>Part Number</th>
+                    <th>Quantity</th>
+                    <th>Condition</th>
+                    <th>Vehicle Type</th>
+
+                </tr>
+
+
+                <!-- ---------------------------------------------------
+                     INVENTORY RECORDS
+                     ---------------------------------------------------
+
+                     Loops through each inventory record returned from
+                     the SQLite database.
+
+                     Each "part" represents one row from the
+                     auto_parts_inventory table.
+                ---------------------------------------------------- -->
+
+                {% for part in inventory_data %}
+
+                <tr>
+
+                    <!-- Displays the part name from the database. -->
+                    <td>{{ part[0] }}</td>
+
+                    <!-- Displays the part number from the database. -->
+                    <td>{{ part[1] }}</td>
+
+                    <!-- Displays the quantity from the database. -->
+                    <td>{{ part[2] }}</td>
+
+                    <!-- Displays the condition from the database. -->
+                    <td>{{ part[3] }}</td>
+
+                    <!-- Displays the vehicle type from the database. -->
+                    <td>{{ part[4] }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+
+        <!-- -----------------------------------------------------------
+             RETURN TO DASHBOARD
+             -----------------------------------------------------------
+
+             Provides a button for returning to the inventory dashboard
+             where the user can add additional inventory.
+        ------------------------------------------------------------ -->
+
+        <br>
+
+        <!-- Sends the user back to the application's homepage/dashboard. -->
+        <form class="view_button" action="/inventory_dashboard" method="GET">
+
+            <button type="submit">Back to Dashboard</button>
+
+        </form>
+
+    </body>
+
+
+    <!-- ---------------------------------------------------------------
+         FOOTER
+         ---------------------------------------------------------------
+
+         Displays the application's support phone number.
+    ---------------------------------------------------------------- -->
+
+    <footer>
+
+        <p>For support call 1-800-555-1234</p>
+
+    </footer>
+
+
+</html>
