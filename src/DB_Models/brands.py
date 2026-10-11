@@ -5,6 +5,7 @@ from . import junction_table_models
 
 if TYPE_CHECKING:
     from .equipment_type import EquipmentType
+    from .equipment import Equipment
 
 from sqlalchemy import String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -22,3 +23,4 @@ class Brand(Base):
         secondary=junction_table_models.brand_type_table,
         back_populates='brand'
     )
+    equipment: Mapped[List['Equipment']] = relationship(back_populates='brand')

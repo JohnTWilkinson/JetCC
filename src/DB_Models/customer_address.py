@@ -22,10 +22,6 @@ class Customer_Address(Base):
     state_province: Mapped[str] = mapped_column(String(), nullable=False)
     postal_code: Mapped[str] = mapped_column(String(), nullable=False)
     county: Mapped[str] = mapped_column(String(), nullable=False)
-    is_primary: Mapped[bool] = mapped_column(Boolean())
-    is_active: Mapped[bool] = mapped_column(Boolean())
-    effective_date: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True))
-    end_date: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_on: Mapped[datetime.datetime]=mapped_column(
         DateTime(timezone=True),
         server_default=func.now()

@@ -20,7 +20,9 @@ class WorkOrder(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
     status: Mapped[enum_models.WorkOrderStatus] = mapped_column(Enum(enum_models.WorkOrderStatus, name='work_order_status'),default=enum_models.WorkOrderStatus.NOT_STARTED)
     priority: Mapped[enum_models.PriorityLevel] = mapped_column(Enum(enum_models.PriorityLevel, name='work_order_priority'), default=enum_models.PriorityLevel.STANDARD)
-    description: Mapped[str] = mapped_column(String(), nullable=False)
+    customer_complaint: Mapped[str] = mapped_column(String(), nullable=False)
+    diagnosis: Mapped[str] = mapped_column(String(), nullable=True)
+    repair_notes: Mapped[str] = mapped_column(String(), nullable=True)
     created_at: Mapped[datetime.datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now()

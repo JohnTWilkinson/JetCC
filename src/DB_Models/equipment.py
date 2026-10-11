@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .customer import Customer
     from .work_orders import WorkOrder
+    from .brands import Brand
+    from .equipment_type import EquipmentType
 
 
 class Equipment(Base):
@@ -34,3 +36,7 @@ class Equipment(Base):
     customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('customers.id'))
     customer: Mapped['Customer'] = relationship(back_populates='equipment')
     work_orders: Mapped[list['WorkOrder']] = relationship(back_populates='equipment')
+    brand_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("brands.id"), nullable=False)
+    brand: Mapped['Brand']= relationship(back_populates='equipment')
+    equipment_type_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('equipment_types.id'), nullable=False)
+    equipment_type: Mapped[EquipmentType] = relationship(back_populates='equipment')
