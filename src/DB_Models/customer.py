@@ -19,7 +19,7 @@ class Customer(Base):
     __tablename__: str = 'customers'
 
     #fields
-    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True, default_factory=uuid.uuid4)
+    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True, default=uuid.uuid4)
     first_name: Mapped[str]=mapped_column(String(), nullable=False)
     last_name: Mapped[str]=mapped_column(String(), nullable=False)
     phone_number: Mapped[str]=mapped_column(String(), nullable=False)
@@ -39,5 +39,5 @@ class Customer(Base):
     )
 
     # Relationships
-    addresses: Mapped[List['Customer_Address']] = relationship(back_populates='customer')
+    addresses: Mapped[List['Customer_Address']] = relationship(back_populates='customer', cascade='all, delete-orphan')
     equipment: Mapped[List['Equipment']] = relationship(back_populates='customer')

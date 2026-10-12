@@ -15,7 +15,7 @@ from .base import Base
 class Customer_Address(Base):
     __tablename__: str= 'customer_addresses'
 
-    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True, default_factory=uuid.uuid4)
+    id: Mapped[uuid.UUID]=mapped_column(Uuid,primary_key=True, default=uuid.uuid4)
     address_line_1: Mapped[str] = mapped_column(String(), nullable=False)
     address_line_2: Mapped[str | None] = mapped_column(String(), nullable=True)
     city: Mapped[str] = mapped_column(String(), nullable=False)

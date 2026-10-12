@@ -1,4 +1,4 @@
-"""Register all models with the shared SQLAlchemy metadata."""
+#Register all models with the shared SQLAlchemy metadata
 from .base import Base
 from .brands import Brand
 from .customer import Customer
@@ -8,3 +8,4 @@ from .equipment_type import EquipmentType
 from .user import User
 from .user_roles import UserRole
 from .work_orders import WorkOrder
+from .inventory import Inventory

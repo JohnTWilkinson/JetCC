@@ -1,4 +1,3 @@
-import datetime
 import uuid
 from typing import TYPE_CHECKING
 from . import junction_table_models
@@ -16,13 +15,13 @@ from typing import List
 class EquipmentType(Base):
     __tablename__: str="equipment_types"
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default_factory=uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     equipment_type: Mapped[str] = mapped_column(String(),nullable=False)
-    equipment_sub_type: Mapped[str] = mapped_column(String(), nullable=False)
+    equipment_sub_type: Mapped[str | None] = mapped_column(String(), nullable=True)
 
     #Relationships
-    brand: Mapped[List['Brand']] = relationship(
+    brands: Mapped[List['Brand']] = relationship(
         secondary=junction_table_models.brand_type_table,
-        back_populates='equipment_type'
+        back_populates='equipment_types'
     )
     equipment: Mapped[List['Equipment']] = relationship(back_populates='equipment_type')

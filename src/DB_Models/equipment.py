@@ -1,5 +1,4 @@
-#Imports
-from sqlalchemy import String, ForeignKey, Uuid, DateTime
+from sqlalchemy import String, ForeignKey, Uuid, DateTime, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 from .base import Base
@@ -17,9 +16,9 @@ if TYPE_CHECKING:
 class Equipment(Base):
     __tablename__: str="equipment"
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True, default_factory=uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True, default=uuid.uuid4)
     model: Mapped[str] = mapped_column(String())
-    year: Mapped[str | None] = mapped_column(String(), nullable=True)
+    year: Mapped[int | None] = mapped_column(Integer, nullable=True)
     serial_number: Mapped[str | None] = mapped_column(String(), nullable=True)
     vin: Mapped[str | None] = mapped_column(String(), nullable=True)
     created_at: Mapped[datetime.datetime]=mapped_column(
@@ -39,4 +38,4 @@ class Equipment(Base):
     brand_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("brands.id"), nullable=False)
     brand: Mapped['Brand']= relationship(back_populates='equipment')
     equipment_type_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('equipment_types.id'), nullable=False)
-    equipment_type: Mapped[EquipmentType] = relationship(back_populates='equipment')
+    equipment_type: Mapped['EquipmentType'] = relationship(back_populates='equipment')
