@@ -15,7 +15,7 @@ class Inventory(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid,primary_key=True, default=uuid.uuid4)
     part_name: Mapped[str] = mapped_column(String(),nullable=False)
-    part_number: Mapped[str] = mapped_column(String(), nullable=False, unique=False)
+    part_number: Mapped[str] = mapped_column(String(), nullable=False, unique=True)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     location: Mapped[str | None] = mapped_column(String(), nullable=True)
 

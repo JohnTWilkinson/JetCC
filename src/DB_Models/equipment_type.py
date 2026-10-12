@@ -17,7 +17,7 @@ class EquipmentType(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     equipment_type: Mapped[str] = mapped_column(String(),nullable=False)
-    equipment_sub_type: Mapped[str | None] = mapped_column(String(), nullable=True)
+    equipment_sub_type: Mapped[str] = mapped_column(String(), nullable=False)
 
     #Relationships
     brands: Mapped[List['Brand']] = relationship(
