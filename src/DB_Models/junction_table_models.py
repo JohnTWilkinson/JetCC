@@ -2,7 +2,7 @@ from sqlalchemy import ForeignKey, Column, Table
 from .base import Base
 
 brand_type_table = Table(
-    'brand_type_Table',
+    'brand_type_table',
     Base.metadata,
     Column('brand_id', ForeignKey('brands.id'),primary_key=True),
     Column('equipment_type_id', ForeignKey('equipment_types.id'),primary_key=True)
