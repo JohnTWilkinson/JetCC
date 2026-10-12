@@ -1,23 +1,23 @@
-# create a new workorder
-def create_workorder():
+# create a new work order
+def create_work_order():
     pass
 
-# get a specific workorder if they have the workorder information
-def get_workorder_by_id():
+# get a specific work order if they have the work order information
+def get_work_order_by_id():
     pass
 
 # used when all the information isn't available and provides a search function to be able to search by equipment serial, or customer name.
-def search_workorders():
+def search_work_orders():
     pass
 
-# update the information of the workorder. Used for everything except the status and the close out the workorder
-def update_workorder_details():
+# update the information of the work_order. Used for everything except the status and the close out the work order
+def update_work_order_details():
     pass
 
-# change the workorder status
-def change_workorder_status():
+# change the work_order status
+def change_work_order_status():
     pass
 
-# check workorder against completion validation and then close out workorder
-def complete_workorder():
+# check work_order against completion validation and then close out work order
+def complete_work_order():
     pass
