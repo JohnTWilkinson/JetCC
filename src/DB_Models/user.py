@@ -17,9 +17,19 @@ from typing import List
 class User(Base):
     __tablename__: str= 'users'
 
-    id: Mapped[uuid.UUID]=mapped_column(Uuid, primary_key=True)
+    id: Mapped[uuid.UUID]=mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     first_name: Mapped[str]=mapped_column(String(), nullable=False)
     last_name: Mapped[str]=mapped_column(String(), nullable=False)
+    username: Mapped[str] = mapped_column(
+    String(100),
+    unique=True,
+    nullable=False,
+    index=True
+    )
+    password_hash: Mapped[str] = mapped_column( 
+    String(255),
+    nullable=False
+    )
     is_active: Mapped[bool]=mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime.datetime]=mapped_column(
         DateTime(timezone=True),
@@ -30,7 +40,6 @@ class User(Base):
         server_default=func.now(),
         onupdate=func.now()
     )
-
     date_inactive_at: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     #Relationships
