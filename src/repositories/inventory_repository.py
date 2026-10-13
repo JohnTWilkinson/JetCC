@@ -9,3 +9,7 @@ def search_inventory_parts():
 # Updates the stored quantity for an existing inventory part in the database.
 def update_inventory_quantity():
     pass
+
+#get all inventory items
+def get_all_inventory():
+    pass
