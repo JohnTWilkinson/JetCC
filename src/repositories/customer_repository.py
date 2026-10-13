@@ -1,3 +1,5 @@
+from sqlalchemy import select
+
 # Creates and stores a new customer record in the database.
 def add_customer(name, email, phone):
     with Session(engine) as session:
@@ -30,12 +32,17 @@ def list_customers():
     return search_customers()
 
 # Retrieves customer records matching the provided search criteria.
-def search_customers():
+def search_customers_name(frist_name, last_name):
     with Session(engine) as session:
         customerSearch = select(NameContact).order_by(NameContact.id)
 
         if term:
             like = f"%{term}%"
+            
+            #change for where it search for the last name; then look for the first name that matches = same
+            #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
+            stmt = select(customer).where(customer.last_name == last_name,
+                                         customer.first_name == first_name)
             query = (customerSearch
                      .outerjoin(AccountContact, AccountContact.customer_id == NameContact.id)
                      .outerjoin(PhoneContact, PhoneContact.customer_id == NameContact.id)
