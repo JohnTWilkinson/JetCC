@@ -23,7 +23,7 @@ import sqlite3
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
 # application instead of creating a separate Flask server.
-from app import main
+from main import app
 
 
 # ---------------------------------------------------------------------
@@ -33,7 +33,7 @@ from app import main
 # Displays the main home page of the application.
 #
 # This route is used when the user navigates to /home_page.
-@main.route('/home_page')
+@app.route('/home_page')
 def home_page():
 
     # Loads and displays the main website homepage.
@@ -44,7 +44,7 @@ def home_page():
 #
 # The actual login processing is handled in login.py.
 # This route only displays the login HTML page.
-@main.route('/login_page')
+@app.route('/login_page')
 def login_page():
 
     # Loads and displays the login page.
@@ -55,7 +55,7 @@ def login_page():
 #
 # The actual account creation processing is handled in users.py.
 # This route only displays the account creation HTML page.
-@main.route('/create_page')
+@app.route('/create_page')
 def create_page():
 
     # Loads and displays the new account creation page.
@@ -71,7 +71,7 @@ def create_page():
 # GET requests display the inventory dashboard.
 # POST requests process the inventory information submitted through
 # the Add Inventory form.
-@main.route('/add_part', methods=['GET', 'POST'])
+@app.route('/add_part', methods=['GET', 'POST'])
 def add_part():
 
     # Opens a connection to the SQLite database containing
@@ -125,7 +125,7 @@ def add_part():
 
 # Retrieves inventory records from the database and displays them
 # on the View Inventory page.
-@main.route('/view_inventory')
+@app.route('/view_inventory')
 def view_inventory():
 
     # Opens a connection to the SQLite inventory database.

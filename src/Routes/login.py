@@ -21,7 +21,7 @@ import sqlite3
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
 # application instead of creating a separate Flask server.
-from app import main
+from main import app
 
 
 # ---------------------------------------------------------------------
@@ -32,7 +32,7 @@ from app import main
 #
 # GET requests display the login form.
 # POST requests process the username and password submitted by the user.
-@main.route('/login_page', methods=['GET', 'POST'])
+@app.route('/login_page', methods=['GET', 'POST'])
 def login():
 
     # When the user first visits the login page, the request is a GET.
