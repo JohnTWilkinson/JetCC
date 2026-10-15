@@ -1,5 +1,5 @@
 #SHOULD ALL THIS GO IN DOCS?
-'''
+
 # INVENTORY MODULE
 # This module handles the webpages and inventory-related operations for the system
 # It provides routes for navigating to the home, login, and account
@@ -8,7 +8,6 @@
 #
 # This module uses the shared Flask application from app.py. It does not
 # create or run a separate Flask application.
-'''
 
 
 # Imports Flask functions used by the application.
@@ -21,8 +20,7 @@
 
 #Imports
 from flask import render_template, request, Blueprint
-#from main import app
-
+import sqlite3
 
 #creating blueprint variable to use in main.py
 
@@ -39,7 +37,6 @@ inventory_bp=Blueprint('inventory',__name__,url_prefix='')
 # the Add Inventory form.
 @inventory_bp.route('/add_part', methods=['GET', 'POST'])
 def add_part():
-    '''
     # Opens a connection to the SQLite database containing
     # the auto parts inventory.
     connect = sqlite3.connect('inventory.db')
@@ -47,7 +44,6 @@ def add_part():
     # Creates a cursor that allows SQL commands to be executed
     # against the inventory database.
     cursor = connect.cursor()
-    '''
 
     # Checks whether the user submitted the Add Inventory form.
     if request.method == 'POST':
@@ -64,7 +60,6 @@ def add_part():
         # Inserts the submitted inventory information into the
         # auto_parts_inventory table.
         
-        '''
         # The question marks are parameter placeholders. The actual
         # values are supplied separately in the tuple below.
         # Parameterized queries help protect the database from
@@ -82,7 +77,6 @@ def add_part():
     # Closes the database connection after the database operation
     # has been completed.
     connect.close()
-    '''
 
     # Displays the inventory dashboard after the operation.
     return render_template('inventory_dashboard.html')
@@ -97,7 +91,6 @@ def add_part():
 @inventory_bp.route('/view_inventory')
 def view_inventory():
 
-    '''
     # Opens a connection to the SQLite inventory database.
     connect = sqlite3.connect('inventory.db')
 
@@ -114,7 +107,6 @@ def view_inventory():
 
     # Closes the database connection after retrieving the records.
     connect.close()
-    '''
 
     # Loads the view_database.html page and passes the retrieved
     # inventory records to the template.

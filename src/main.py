@@ -19,6 +19,7 @@ from routes.inventory import inventory_bp
 from routes.home import home_bp
 from routes.login import login_bp
 from routes.users import user_bp
+from database.database_engine import init_db
 
 #import routes.login
 #import routes.users
@@ -36,4 +37,5 @@ app.register_blueprint(user_bp)
 # Starts the Flask development server when this file is executed directly
 # They are imported above so their routes can use this same application.
 if __name__ == "__main__":
+    init_db()
     app.run(debug=True)

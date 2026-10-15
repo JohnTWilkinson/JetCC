@@ -31,6 +31,6 @@ Session=sessionmaker(bind=engine)
 
 #used to initialize the database
 def init_db():
-    from DB_Models import Base
+    from DB_Models.base import Base
 
     Base.metadata.create_all(bind=engine)
