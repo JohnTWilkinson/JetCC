@@ -21,7 +21,7 @@ import sqlite3
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
 # application instead of creating a separate Flask server.
-from app import main
+from main import app
 
 
 # ---------------------------------------------------------------------
@@ -32,7 +32,7 @@ from app import main
 #
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
-@main.route('/create_page', methods=['GET', 'POST'])
+@app.route('/create_page', methods=['GET', 'POST'])
 def create_new_user():
 
     # Opens a connection to the SQLite database containing user accounts.
@@ -106,7 +106,7 @@ def create_new_user():
 #
 # This route is used after a successful account creation or login.
 # It displays the HTML page containing the inventory management options.
-@main.route('/inventory_dashboard')
+@app.route('/inventory_dashboard')
 def inventory_dashboard():
 
     # Loads and displays the inventory dashboard template.
