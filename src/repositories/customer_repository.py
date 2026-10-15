@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 
 # Creates and stores a new customer record in the database.
-def add_customer(first_name, last_name, email, phone):
+def add_customer_repo(first_name, last_name, email, phone):
     with Session() as session:
         
         # Create the customer record first
@@ -29,31 +29,27 @@ def add_customer(first_name, last_name, email, phone):
     return customer_id
 
 # Retrieves a single customer record using its unique customer ID.
-def get_customer_by_id():
+def get_customer_by_id_repo():
     pass
 
 # Retrieves the customer records currently stored in the database.
-def list_customers():
+def list_customers_repo():
     #This should list all customers sorted by customer id
-    pass
+    with Session() as session:
+        customerList=select(Customer).order_by(Customer.id)
+
+        return session.scalars(customerList).all()
 
 # Retrieves customer records matching the provided search criteria.
-def search_customers_name(first_name, last_name):
+def search_customers_name_repo(first_name, last_name):
     with Session() as session:
         #change for where it search for the last name; then look for the first name that matches = same
         #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
         customerSearch=select(Customer).where(Customer.last_name == last_name,
                                     Customer.first_name == first_name
                                     ). order_by(Customer.id)
-        #query = (customerSearch
-                #.outerjoin(AccountContact, AccountContact.customer_id == NameContact.id)
-                #.outerjoin(PhoneContact, PhoneContact.customer_id == NameContact.id)
-                #.where(or_(NameContact.full_name.ilike(like),
-                            #AccountContact.email_address.ilike(like),
-                            #PhoneContact.phone_number.ilike(like)))
-                #.distinct())
 
         return session.scalars(customerSearch).all()
 # Deletes a customer record from the database after the service layer has determined that removal is permitted.
-def delete_customer():
+def delete_customer_repo():
     pass
