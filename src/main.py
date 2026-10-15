@@ -20,9 +20,7 @@ from routes.home import home_bp
 from routes.login import login_bp
 from routes.users import user_bp
 from database.database_engine import init_db
-
-#import routes.login
-#import routes.users
+from services.customer_service import add_customer
 
 
 # creates flask object main
