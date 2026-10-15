@@ -4,7 +4,7 @@
     <head>
 
         <!-- Defines the title displayed in the browser tab. -->
-        <title>Inventory Database</title>
+        <title>View Inventory Database</title>
 
         <!-- Loads the shared stylesheet used throughout the application. -->
         <link rel="stylesheet" href="../static/auto.css">
@@ -28,6 +28,32 @@
 
         </div>
 
+    <div class="options">
+        <ul>
+            <!-- Takes the user to the login page. -->
+            <li>
+                <a href="/auto_repair_website">Log Out</a>
+            </li>
+
+            <!-- Services dropdown -->
+            <li class="dropdown">
+                <a href="/create_page">Services</a>
+
+                <div class="dropdown_content">
+                    <a href="/inventory_dashboard">Inventory Dashboard</a>
+                    <a href="/view_database">View Database</a>
+                    <a href="/customer_dashboard">Customer Dashboard</a>
+                    <a href="/orders_dashboard">Orders Dashboard</a>
+                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
+                    <a href="/equipment_dashboard">Equipment Dashboard</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="Search...">
+    </div>
 
         <!-- -----------------------------------------------------------
              INVENTORY TABLE

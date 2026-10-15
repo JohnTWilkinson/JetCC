@@ -15,32 +15,22 @@
 
 # Imports the Flask function used to display HTML templates.
 from flask import render_template, Blueprint, Flask
+from routes.inventory import inventory_bp
+from routes.home import home_bp
+from routes.login import login_bp
+from routes.users import user_bp
 
-import Routes.login
-import Routes.users
-import Routes.inventory
+#import routes.login
+#import routes.users
 
 
 # creates flask object main
 app = Flask(__name__)
 
-# ---------------------------------------------------------------------
-# HOME PAGE ROUTES
-# ---------------------------------------------------------------------
-
-# Connects the application's homepage to multiple URLs.
-#
-# '/' is the default URL when the application is started.
-# '/home_page' provides an additional URL for returning to the homepage.
-# '/auto_repair_website' provides another URL that displays the homepage.
-@app.route('/')
-@app.route('/home_page')
-@app.route('/auto_repair_website')
-def execute():
-
-    # Loads and displays the main website homepage.
-    return render_template('auto_repair_website.html')
-
+app.register_blueprint(home_bp)
+app.register_blueprint(inventory_bp)
+app.register_blueprint(login_bp)
+app.register_blueprint(user_bp)
 
 
 # Starts the Flask development server when this file is executed directly
