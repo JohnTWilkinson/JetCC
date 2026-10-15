@@ -1,0 +1,147 @@
+# Customer info page
+
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <!-- Defines the title displayed in the browser tab. -->
+        <title>Customer Info</title>
+
+        <!-- Loads the shared stylesheet used throughout the application. -->
+        <link rel="stylesheet" href="../static/auto.css">
+    </head>
+
+
+    <body>
+
+        <!-- -----------------------------------------------------------
+             HEADER
+             -----------------------------------------------------------
+
+             Displays the dashboard title and header image.
+        ------------------------------------------------------------ -->
+
+        <div class="header">
+
+            <!-- Displays the title of the inventory dashboard. -->
+            <h1>Welcome to the Dashboard</h1>
+
+            <!-- Displays the wrench image from the static image folder. -->
+            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
+
+        </div>
+
+
+        <!-- -----------------------------------------------------------
+             NAVIGATION
+             -----------------------------------------------------------
+
+             Provides a link for returning to the application's
+             homepage.
+        ------------------------------------------------------------ -->
+
+        <div class="options">
+
+            <ul>
+
+                            <li>
+                <a href="/auto_repair_website">Log Out</a>
+            </li>
+
+            <!-- Services dropdown -->
+            <li class="dropdown">
+                <a href="/create_page">Services</a>
+
+                <div class="dropdown_content">
+                    <a href="/inventory_dashboard">Inventory Dashboard</a>
+                    <a href="/view_database">View Database</a>
+                    <a href="/customer_dashboard">Customer Dashboard</a>
+                    <a href="/orders_dashboard">Orders Dashboard</a>
+                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
+                    <a href="/equipment_dashboard">Equipment Dashboard</a>
+                </div>
+            </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="input">
+
+            <!-- Sends inventory information to the /add_part route. -->
+            <form action="/add_customer" method="POST">
+
+                <br>
+                <br>
+
+                <p>Customer Name:</p>
+                <label for="name">First Name</label>
+                <input type="text" name="customer_name_first" required placeholder=" ex. John">
+                <label for="name">Last Name</label>
+                <input type="text" name="customer_name_last" required placeholder=" ex. Doe">
+
+                <br>
+                <br>
+
+                <label for="phone">Customer Phone Number:</label>
+                <input type="tel" name="customer_number" required placeholder=" ex. +1-800-555-1234" pattern="[0-9]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}">
+
+                <br>
+                <br>
+
+                <label for="email">Customer Email:</label>
+                <input type="email" name="customer_email" required  placeholder=" ex. email@gmail.com" >
+
+                <br>
+                <br>
+
+                <label for="address">Customer Address:</label>
+                <input type="text" name="customer_address_street" required placeholder=" ex. 123 Street Name"> 
+                <input type="customer_address_city" required placeholder="City Name">
+                <input type="text" name="customer_address_state" required placeholder="State Name"> 
+                <input type="number" name="customer_address_zip" required placeholder="Area Code">
+
+                <br>
+                <br>
+
+                <label for="address">Secondary Address</label>
+                <input type="text" name="customer_address_second" placeholder=" ex. Apt 123">
+
+                <br>
+                <br>
+
+                <!-- Submits the inventory information to Flask. -->
+                <button type="submit">Add Customer</button>
+
+            </form>
+
+        </div>
+
+        <br>
+
+        <!-- Sends the user to the /view_inventory route. -->
+        <form class="view_button" action="/" method="GET">
+
+            <!-- Opens the inventory database view. -->
+            <button type="submit">View Customers</button>
+
+        </form>
+
+    </body>
+
+
+    <!-- ---------------------------------------------------------------
+         FOOTER
+         ---------------------------------------------------------------
+
+         Displays the application's support phone number.
+    ---------------------------------------------------------------- -->
+
+    <footer>
+
+        <p>For support call 1-800-555-1234</p>
+
+    </footer>
+
+</html>

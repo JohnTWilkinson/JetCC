@@ -1,7 +1,7 @@
 from sqlalchemy import String, ForeignKey, Uuid, DateTime, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from .base import Base
+from DB_Models.base import Base
 import datetime
 import uuid
 from typing import TYPE_CHECKING

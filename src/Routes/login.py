@@ -12,7 +12,7 @@
 # render_template displays HTML pages.
 # request retrieves information submitted through HTML forms.
 # redirect sends the user to another route after successful login.
-from flask import render_template, request, redirect
+from flask import render_template, request, redirect, Blueprint
 
 # Imports the SQLite library so the application can communicate with
 # the users.db database.
@@ -21,8 +21,8 @@ import sqlite3
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
 # application instead of creating a separate Flask server.
-from app import main
 
+login_bp=Blueprint('login',__name__, url_prefix='')
 
 # ---------------------------------------------------------------------
 # LOGIN ROUTE
@@ -32,7 +32,7 @@ from app import main
 #
 # GET requests display the login form.
 # POST requests process the username and password submitted by the user.
-@main.route('/login_page', methods=['GET', 'POST'])
+@login_bp.route('/login_page', methods=['GET', 'POST'])
 def login():
 
     # When the user first visits the login page, the request is a GET.
@@ -117,8 +117,3 @@ def login():
 
         # Reloads the login page so the user can try again.
         return render_template('login_page.html')
-
-
-# ---------------------------------------------------------------------
-# END OF LOGIN MODULE
-# ---------------------------------------------------------------------

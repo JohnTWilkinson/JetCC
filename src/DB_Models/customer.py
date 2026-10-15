@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 from sqlalchemy import String, Uuid, DateTime, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from .base import Base
+from DB_Models.base import Base
 from typing import List
 
 
@@ -25,8 +25,8 @@ class Customer(Base):
     phone_number: Mapped[str]=mapped_column(String(), nullable=False)
     other_phone_number: Mapped[str | None]=mapped_column(String(), nullable=True)
     email: Mapped[str | None]=mapped_column(String(), nullable=True)
-    contact_method: Mapped[enum_models.PreferredContactMethod] = mapped_column(
-        Enum(enum_models.PreferredContactMethod, name='preferred_contact_method'))
+    contact_method: Mapped[enum_models.PreferredContactMethod | None] = mapped_column(
+        Enum(enum_models.PreferredContactMethod, name='preferred_contact_method'), nullable=True)
     
     created_on: Mapped[datetime.datetime]=mapped_column(
         DateTime(timezone=True),

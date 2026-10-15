@@ -1,8 +1,7 @@
+#SHOULD ALL THIS GO IN DOCS?
+
 # INVENTORY MODULE
-#
-# This module handles the webpages and inventory-related operations for
-# the Pikes Peak Auto Repair Inventory System.
-#
+# This module handles the webpages and inventory-related operations for the system
 # It provides routes for navigating to the home, login, and account
 # creation pages. It also allows users to add parts to the inventory
 # database and view existing inventory records.
@@ -14,53 +13,18 @@
 # Imports Flask functions used by the application.
 # render_template displays HTML pages.
 # request retrieves information submitted through HTML forms.
-from flask import render_template, request
 
-# Imports the SQLite library so the application can communicate with
-# the inventory database.
+# Imports the shared Flask application from main.py.
+# This allows this module to register its routes with the main Flask
+# application instead of creating a separate Flask server
+
+#Imports
+from flask import render_template, request, Blueprint
 import sqlite3
 
-# Imports the shared Flask application from app.py.
-# This allows this module to register its routes with the main Flask
-# application instead of creating a separate Flask server.
-from app import main
+#creating blueprint variable to use in main.py
 
-
-# ---------------------------------------------------------------------
-# PAGE NAVIGATION ROUTES
-# ---------------------------------------------------------------------
-
-# Displays the main home page of the application.
-#
-# This route is used when the user navigates to /home_page.
-@main.route('/home_page')
-def home_page():
-
-    # Loads and displays the main website homepage.
-    return render_template('auto_repair_website.html')
-
-
-# Displays the login page.
-#
-# The actual login processing is handled in login.py.
-# This route only displays the login HTML page.
-@main.route('/login_page')
-def login_page():
-
-    # Loads and displays the login page.
-    return render_template('login_page.html')
-
-
-# Displays the account creation page.
-#
-# The actual account creation processing is handled in users.py.
-# This route only displays the account creation HTML page.
-@main.route('/create_page')
-def create_page():
-
-    # Loads and displays the new account creation page.
-    return render_template('create_new_account.html')
-
+inventory_bp=Blueprint('inventory',__name__,url_prefix='')
 
 # ---------------------------------------------------------------------
 # ADD INVENTORY ROUTE
@@ -71,9 +35,8 @@ def create_page():
 # GET requests display the inventory dashboard.
 # POST requests process the inventory information submitted through
 # the Add Inventory form.
-@main.route('/add_part', methods=['GET', 'POST'])
+@inventory_bp.route('/add_part', methods=['GET', 'POST'])
 def add_part():
-
     # Opens a connection to the SQLite database containing
     # the auto parts inventory.
     connect = sqlite3.connect('inventory.db')
@@ -96,7 +59,7 @@ def add_part():
 
         # Inserts the submitted inventory information into the
         # auto_parts_inventory table.
-        #
+        
         # The question marks are parameter placeholders. The actual
         # values are supplied separately in the tuple below.
         # Parameterized queries help protect the database from
@@ -125,7 +88,7 @@ def add_part():
 
 # Retrieves inventory records from the database and displays them
 # on the View Inventory page.
-@main.route('/view_inventory')
+@inventory_bp.route('/view_inventory')
 def view_inventory():
 
     # Opens a connection to the SQLite inventory database.
@@ -149,5 +112,16 @@ def view_inventory():
     # inventory records to the template.
     return render_template(
         'view_database.html',
-        inventory_data=inventory_data
+        #inventory_data=inventory_data
     )
+
+
+# Handles the inventory dashboard page.
+#
+# This route is used after a successful account creation or login.
+# It displays the HTML page containing the inventory management options.
+@inventory_bp.route('/inventory_dashboard')
+def inventory_dashboard():
+
+    # Loads and displays the inventory dashboard template.
+    return render_template('inventory_dashboard.html')
