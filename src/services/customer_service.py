@@ -12,7 +12,7 @@ def search_customers(first_name: str, last_name: str):
     if first_name == "" or last_name == "":
         raise ValueError("First or last name must be provided")
     else:
-        return cr.search_customers(first_name , last_name)
+        return cr.search_customers_name(first_name , last_name)
 
 # Verifies that the user is authorized and that the customer can be removed under the system's data-integrity rules before coordinating the removal
 def remove_customer():

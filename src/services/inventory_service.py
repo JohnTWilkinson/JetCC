@@ -1,3 +1,5 @@
+import repositories.inventory_repository as ir
+
 # Locates one or more inventory parts using supported search information such as part name or part number.
 def search_inventory_parts():
     pass
