@@ -12,7 +12,7 @@
 # render_template displays HTML pages.
 # request retrieves information submitted through HTML forms.
 # redirect sends the user to another route after an action is completed.
-from flask import render_template, request, redirect
+from flask import render_template, request, redirect, Blueprint
 
 # Imports the SQLite library so the application can communicate with
 # the users.db database.
@@ -21,8 +21,8 @@ import sqlite3
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
 # application instead of creating a separate Flask server.
-from app import main
 
+user_bp=Blueprint('user',__name__,url_prefix='')
 
 # ---------------------------------------------------------------------
 # CREATE USER ROUTE
@@ -32,7 +32,7 @@ from app import main
 #
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
-@main.route('/create_page', methods=['GET', 'POST'])
+@user_bp.route('/create_page', methods=['GET', 'POST'])
 def create_new_user():
 
     # Opens a connection to the SQLite database containing user accounts.
@@ -106,7 +106,7 @@ def create_new_user():
 #
 # This route is used after a successful account creation or login.
 # It displays the HTML page containing the inventory management options.
-@main.route('/inventory_dashboard')
+@user_bp.route('/inventory_dashboard')
 def inventory_dashboard():
 
     # Loads and displays the inventory dashboard template.
