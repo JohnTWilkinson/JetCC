@@ -8,7 +8,8 @@ def search_inventory_parts(part_name: str):
         return ir.search_inventory_parts(part_name)
 # Lists all parts that are in TODO: when the ir.list_inventory is created do this
 def list_inventory_parts():
-    pass
+    return ir.get_all_inventory()
+
 # Determines whether a selected part is currently in stock and returns the quantity currently available.
 def check_part_availability():
     pass
