@@ -24,7 +24,6 @@ home_bp=Blueprint('home',__name__,url_prefix='')
 # This route is used when the user navigates to /home_page.
 @home_bp.route('/')
 def home_page():
-
     # Loads and displays the main website homepage.
     return render_template('auto_repair_website.html')
 

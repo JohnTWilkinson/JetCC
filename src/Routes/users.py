@@ -96,23 +96,3 @@ def create_new_user():
     # This occurs when the page is initially opened with a GET request
     # or when an existing username was submitted.
     return render_template('create_new_account.html')
-
-
-# ---------------------------------------------------------------------
-# INVENTORY DASHBOARD ROUTE
-# ---------------------------------------------------------------------
-
-# Handles the inventory dashboard page.
-#
-# This route is used after a successful account creation or login.
-# It displays the HTML page containing the inventory management options.
-@user_bp.route('/inventory_dashboard')
-def inventory_dashboard():
-
-    # Loads and displays the inventory dashboard template.
-    return render_template('inventory_dashboard.html')
-
-
-# ---------------------------------------------------------------------
-# END OF USER ACCOUNT MODULE
-# ---------------------------------------------------------------------
