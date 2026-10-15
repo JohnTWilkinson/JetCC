@@ -1,5 +1,5 @@
 from sqlalchemy import select
-from Database.database_engine import Session
+from database.database_engine import Session
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -45,13 +45,6 @@ def search_customers_name(first_name, last_name):
         customerSearch=select(Customer).where(Customer.last_name == last_name,
                                     Customer.first_name == first_name
                                     ). order_by(Customer.id)
-        #query = (customerSearch
-                #.outerjoin(AccountContact, AccountContact.customer_id == NameContact.id)
-                #.outerjoin(PhoneContact, PhoneContact.customer_id == NameContact.id)
-                #.where(or_(NameContact.full_name.ilike(like),
-                            #AccountContact.email_address.ilike(like),
-                            #PhoneContact.phone_number.ilike(like)))
-                #.distinct())
 
         return session.scalars(customerSearch).all()
 # Deletes a customer record from the database after the service layer has determined that removal is permitted.

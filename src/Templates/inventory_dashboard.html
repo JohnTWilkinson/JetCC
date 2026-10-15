@@ -25,9 +25,7 @@
             <h1>Welcome to the Dashboard</h1>
 
             <!-- Displays the wrench image from the static image folder. -->
-            <img src="../static/images/header_image.png"
-                 alt="wrench"
-                 class="header_image">
+            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
 
         </div>
 
@@ -44,8 +42,23 @@
 
             <ul>
 
-                <!-- Returns the user to the main homepage. -->
-                <li><a href="/home_page">Home</a></li>
+                            <li>
+                <a href="/auto_repair_website">Log Out</a>
+            </li>
+
+            <!-- Services dropdown -->
+            <li class="dropdown">
+                <a href="/create_page">Services</a>
+
+                <div class="dropdown_content">
+                    <a href="/inventory_dashboard">Inventory Dashboard</a>
+                    <a href="/view_database">View Database</a>
+                    <a href="/customer_dashboard">Customer Dashboard</a>
+                    <a href="/orders_dashboard">Orders Dashboard</a>
+                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
+                    <a href="/equipment_dashboard">Equipment Dashboard</a>
+                </div>
+            </li>
 
             </ul>
 
@@ -71,36 +84,30 @@
 
                 <!-- Part name input. -->
                 <p>Part Name:</p>
-                <input type="text"
-                       name="part_name"
-                       required>
+                <input type="text" name="part_name"required>
 
                 <br>
-
 
                 <!-- Part serial number input. -->
                 <p>Part Serial Number:</p>
-                <input type="text"
-                       name="part_number"
-                       required>
+                <input type="text" name="part_number" required>
 
                 <br>
-
 
                 <!-- Quantity input. -->
                 <p>Quantity:</p>
-                <input type="number"
-                       name="quantity"
-                       required>
+                <input type="number" name="quantity" required>
 
                 <br>
 
-
                 <!-- Condition input. -->
                 <p>Condition:</p>
-                <input type="text"
-                       name="condition"
-                       required>
+                <select required>
+                    <option value="" disabled selected hidden>Select Condition</option>
+                    <option value ="NEW">New</option>
+                    <option value="USED">Used</option>
+                    <option value="REBUILT">Rebuilt</option>
+                </select>
 
                 <br>
 

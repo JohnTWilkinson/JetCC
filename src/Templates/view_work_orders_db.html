@@ -4,7 +4,7 @@
     <head>
 
         <!-- Defines the title displayed in the browser tab. -->
-        <title>Inventory Database</title>
+        <title>View Work Order Database</title>
 
         <!-- Loads the shared stylesheet used throughout the application. -->
         <link rel="stylesheet" href="../static/auto.css">
@@ -24,10 +24,36 @@
         <div class="header">
 
             <!-- Displays the page title. -->
-            <h1>Inventory Database</h1>
+            <h1>Work Orders Database</h1>
 
         </div>
 
+    <div class="options">
+        <ul>
+            <!-- Takes the user to the login page. -->
+            <li>
+                <a href="/auto_repair_website">Log Out</a>
+            </li>
+
+            <!-- Services dropdown -->
+            <li class="dropdown">
+                <a href="/create_page">Services</a>
+
+                <div class="dropdown_content">
+                    <a href="/inventory_dashboard">Inventory Dashboard</a>
+                    <a href="/view_database">View Database</a>
+                    <a href="/customer_dashboard">Customer Dashboard</a>
+                    <a href="/orders_dashboard">Orders Dashboard</a>
+                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
+                    <a href="/equipment_dashboard">Equipment Dashboard</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="Search...">
+    </div>
 
         <!-- -----------------------------------------------------------
              INVENTORY TABLE
@@ -53,13 +79,10 @@
                 ---------------------------------------------------- -->
 
                 <tr>
-
-                    <th>Part Name</th>
-                    <th>Part Number</th>
-                    <th>Quantity</th>
-                    <th>Condition</th>
-                    <th>Vehicle Type</th>
-
+                    <th>Work Order Number</th>
+                    <th>Work Order Contents</th>
+                    <th>Work Order Status</th>
+                    <th>Work Order Notes</th>
                 </tr>
 
 
@@ -74,24 +97,21 @@
                      auto_parts_inventory table.
                 ---------------------------------------------------- -->
 
-                {% for part in inventory_data %}
+                {% for work_order in work_order_data %}
 
                 <tr>
 
-                    <!-- Displays the part name from the database. -->
-                    <td>{{ part[0] }}</td>
+                    <!-- Displays the work order ID from the database. -->
+                    <td>{{ work_order[0] }}</td>
 
-                    <!-- Displays the part number from the database. -->
-                    <td>{{ part[1] }}</td>
+                    <!-- Displays the work order contents from the database. -->
+                    <td>{{ work_order[1] }}</td>
 
-                    <!-- Displays the quantity from the database. -->
-                    <td>{{ part[2] }}</td>
+                    <!-- Displays the work order status from the database. -->
+                    <td>{{ work_order[2] }}</td>
 
-                    <!-- Displays the condition from the database. -->
-                    <td>{{ part[3] }}</td>
-
-                    <!-- Displays the vehicle type from the database. -->
-                    <td>{{ part[4] }}</td>
+                    <!-- Displays the work order notes from the database. -->
+                    <td>{{ work_order[3] }}</td>
 
                 </tr>
 
