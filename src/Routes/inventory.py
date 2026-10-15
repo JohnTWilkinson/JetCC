@@ -114,3 +114,14 @@ def view_inventory():
         'view_database.html',
         #inventory_data=inventory_data
     )
+
+
+# Handles the inventory dashboard page.
+#
+# This route is used after a successful account creation or login.
+# It displays the HTML page containing the inventory management options.
+@inventory_bp.route('/inventory_dashboard')
+def inventory_dashboard():
+
+    # Loads and displays the inventory dashboard template.
+    return render_template('inventory_dashboard.html')
