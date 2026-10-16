@@ -1,9 +1,7 @@
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
 from Database.database_engine import Session
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from DB_Models import Customer
+from DB_Models import Customer
 
 
 
@@ -35,25 +33,35 @@ def get_customer_by_id_repo():
     pass
 
 # Retrieves the customer records currently stored in the database.
-# TODO: Add in error handling
 def list_customers_repo():
-    #This should list all customers sorted by customer id
-    with Session() as session:
-        customerList=select(Customer).order_by(Customer.id)
-
-        return session.scalars(customerList).all()
-
+    #so that we can throw errors
+    try:
+        #This should list all customers sorted by customer id
+        with Session() as session:
+            customerList=select(Customer).order_by(Customer.id)
+            
+            return session.scalars(customerList).all()
+    except SQLAlchemyError as e:
+        # Raise a clearer error that can be caught in the service layer (flask router can catch it)
+        # The "from e" part is to keep the original error message in the traceback
+        raise RuntimeError("Failed to list customers") from e
+    
 # Retrieves customer records matching the provided search criteria.
-# TODO: Add in error handling
 def search_customers_name_repo(first_name, last_name):
-    with Session() as session:
-        #change for where it search for the last name; then look for the first name that matches = same
-        #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
-        customerSearch=select(Customer).where(Customer.last_name == last_name,
+    #So that we can throw errors (Ask Chris to explain everything)
+    try:
+        with Session() as session:
+            #change for where it search for the last name; then look for the first name that matches = same
+            # #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
+            customerSearch=select(Customer).where(Customer.last_name == last_name,
                                     Customer.first_name == first_name
                                     ). order_by(Customer.id)
-
-        return session.scalars(customerSearch).all()
+            
+            return session.scalars(customerSearch).all()
+    except SQLAlchemyError as e:
+        # Raise a clearer error that can be caught in the service layer (flask router can catch it)
+        # The "from e" part is to keep the original error message in the traceback
+        raise RuntimeError("Failed to search for customer") from e
 
     
 # Deletes a customer record from the database after the service layer has determined that removal is permitted.
