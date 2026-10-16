@@ -1,13 +1,40 @@
-# Creates and stores a new user account in the database.
-def add_user():
-    pass
+from sqlalchemy import select
+from Database.database_engine import Session
+from DB_Models import User
+from typing import TYPE_CHECKING
 
-# Retrieves a single user account using its unique user ID.
-def get_user_by_id():
-    pass
+if TYPE_CHECKING:
+    from sqlalchemy import Select
+    from collections.abc import Sequence
+
+
+# Creates and stores a new user account in the database.
+# TODO: Add in error handling
+def add_user(first_name, last_name, username,password) -> str:
+    with Session() as session:
+        #create user variable
+        user = User(first_name=first_name, last_name=last_name, username=username, password=password)
+        session.add(user)
+        session.commit()
+
+
+    return f"User information (ID: {user.id}, First Name: {user.first_name}, Last Name: {user.last_name})"
+
+# Retrieves a user account using its user name or will return none
+# TODO: Add in error handling
+def get_user_by_name(userFirstName:str, userLastName:str) -> Sequence[User] | None:
+        with Session() as session:
+            userSearch: Select[tuple[User]]=select(User).where(User.last_name==userLastName, 
+                                        User.first_name==userFirstName)
+            return session.scalars(userSearch).all()        
 
 # Retrieves the user account associated with the supplied login identifier so the service layer can perform authentication.
-def get_user_for_login():
+# TODO: Add in error handling
+def get_user_for_login(userUsername:str) ->Sequence[User] | None:
+    with Session() as session:
+        loginSearch: Select[tuple[User]] = select(User).where(User.username == userUsername)
+
+        return session.scalars(loginSearch).all()
     pass
 
 # Retrieves user accounts matching the provided search or filter criteria. With no filters, it can return the available user list.
