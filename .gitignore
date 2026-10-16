@@ -232,3 +232,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+#Testing Stuff
+test-results/
+playwright-report/
