@@ -14,13 +14,12 @@
 # ---------------------------------------------------------------------
 
 # Imports the Flask function used to display HTML templates.
-from flask import render_template, Blueprint, Flask
-from routes.inventory import inventory_bp
-from routes.home import home_bp
-from routes.login import login_bp
-from routes.users import user_bp
-from database.database_engine import init_db
-from services.customer_service import add_customer
+from flask import Flask
+from Routes.inventory import inventory_bp
+from Routes.home import home_bp
+from Routes.login import login_bp
+from Routes.users import user_bp
+from Database.database_engine import init_db
 
 
 # creates flask object main
