@@ -31,8 +31,17 @@ def add_customer_repo(first_name, last_name, email, phone):
         raise RuntimeError("Failed to add customer") from e
 
 # Retrieves a single customer record using its unique customer ID.
-# TODO: Add in error handling
-def get_customer_by_id_repo():
+def get_customer_by_id_repo(customer_id):
+    try:
+        with Session() as session:
+        #TODO: Implement the logic to retrieve a customer record by its unique customer ID.
+        customerIdSearch=select(Customer).where(Customer.id == customer_id)
+        
+        return session.scalars(customerIdSearch).first()
+    except SQLAlchemyError as e:
+        # Raise a clearer error that can be caught in the service layer (flask router can catch it)
+        # The "from e" part is to keep the original error message in the traceback
+        raise RuntimeError("Failed to retrieve customer by ID") from e
     pass
 
 # Retrieves the customer records currently stored in the database.
