@@ -1,11 +1,11 @@
-#Register all models with the shared SQLAlchemy metadata
-from DB_Models.base import Base
-from DB_Models.brands import Brand
-from DB_Models.customer import Customer
-from DB_Models.customer_address import Customer_Address
-from DB_Models.equipment import Equipment
-from DB_Models.equipment_type import EquipmentType
-from DB_Models.user import User
-from DB_Models.user_roles import UserRole
-from DB_Models.work_orders import WorkOrder
-from DB_Models.inventory import Inventory
+# Register all models with the shared SQLAlchemy metadata
+from db_models.base import Base
+from db_models.brands import Brand
+from db_models.customer import Customer
+from db_models.customer_address import Customer_Address
+from db_models.equipment import Equipment
+from db_models.equipment_type import EquipmentType
+from db_models.user import User
+from db_models.user_roles import UserRole
+from db_models.work_orders import WorkOrder
+from db_models.inventory import Inventory
