@@ -6,26 +6,29 @@ from DB_Models import Customer
 
 
 # Creates and stores a new customer record in the database.
-# TODO: Add in error handling
 def add_customer_repo(first_name, last_name, email, phone):
-    with Session() as session:
-        
-        # Create the customer record first
-        customer = Customer(first_name=first_name, last_name=last_name)
-        session.add(customer)
+    try:
+        with Session() as session:
+            # Create the customer record first
+            customer = Customer(first_name=first_name, last_name=last_name)
+            session.add(customer)
+    
+            # Generate the customer ID before adding related records
+            session.flush()
+            customer_id = customer.id
 
-        # Generate the customer ID before adding related records
-        session.flush()
-        customer_id = customer.id
+            # Save the customer's email with the same customer ID
+            session.add(Customer(email_address=email, customer_id=customer_id))
 
-        # Save the customer's email with the same customer ID
-        session.add(Customer(email_address=email, customer_id=customer_id))
+            # Save the customer's phone with the same customer ID
+            session.add(Customer(phone_number=phone, customer_id=customer_id))
 
-        # Save the customer's phone with the same customer ID
-        session.add(Customer(phone_number=phone, customer_id=customer_id))
-
-        session.commit()
-    return customer_id
+            session.commit()
+        return customer_id
+    except SQLAlchemyError as e:
+        # Raise a clearer error that can be caught in the service layer (flask router can catch it)
+        # The "from e" part is to keep the original error message in the traceback
+        raise RuntimeError("Failed to add customer") from e
 
 # Retrieves a single customer record using its unique customer ID.
 # TODO: Add in error handling
@@ -65,6 +68,18 @@ def search_customers_name_repo(first_name, last_name):
 
     
 # Deletes a customer record from the database after the service layer has determined that removal is permitted.
-# TODO: Add in error handling
-def delete_customer_repo():
-    pass
+def delete_customer_repo(customer_id):
+    try:
+        #TODO: Implement the logic to delete a customer record from the database.
+        with Session() as session:
+            # Saying that we want to delete a customer record based on the provided customer ID
+            CustomerToDelete = session.get(Customer, customer_id)
+            if CustomerToDelete is None:
+                return False
+            session.delete(CustomerToDelete)
+            session.commit()
+        return True
+
+    except SQLAlchemyError as e:
+        # Raise a clearer error that can be caught in the service layer (flask router can
+        raise RuntimeError("Failed to delete customer") from e
