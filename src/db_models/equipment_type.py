@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 from sqlalchemy import String,Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from DB_Models.base import Base
+from db_models.base import Base
 from typing import List
 
 

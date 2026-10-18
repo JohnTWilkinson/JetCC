@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey, Column, Table
-from DB_Models.base import Base
+from db_models.base import Base
 
 brand_type_table = Table(
     'brand_type_table',

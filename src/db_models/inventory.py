@@ -1,7 +1,7 @@
 from sqlalchemy import String, Uuid, Integer, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 import uuid
-from DB_Models.base import Base
+from db_models.base import Base
 
 class Inventory(Base):
     __tablename__: str = 'inventory_items'
