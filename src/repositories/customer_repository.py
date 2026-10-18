@@ -1,34 +1,31 @@
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
-from Database.database_engine import Session
+from database.database_engine import Session
+from typing import TYPE_CHECKING
 from DB_Models import Customer
 
 
 
 # Creates and stores a new customer record in the database.
-def add_customer_repo(first_name, last_name, email, phone):
+def add_customer_repo(first_name: str, last_name: str, email: str, phone: str):
     try:
-        with Session() as session:
-            # Create the customer record first
-            customer = Customer(first_name=first_name, last_name=last_name)
-            session.add(customer)
-    
-            # Generate the customer ID before adding related records
-            session.flush()
-            customer_id = customer.id
+      with Session() as session:
 
-            # Save the customer's email with the same customer ID
-            session.add(Customer(email_address=email, customer_id=customer_id))
+          # Create the customer record first
+          customer = Customer(first_name=first_name, last_name=last_name, phone_number=phone_number)
+          session.add(customer)
 
-            # Save the customer's phone with the same customer ID
-            session.add(Customer(phone_number=phone, customer_id=customer_id))
+          session.flush()
+          session.commit()
 
-            session.commit()
-        return customer_id
+          customer_id = customer.id
+
+      return customer_id
     except SQLAlchemyError as e:
         # Raise a clearer error that can be caught in the service layer (flask router can catch it)
         # The "from e" part is to keep the original error message in the traceback
         raise RuntimeError("Failed to add customer") from e
+
 
 # Retrieves a single customer record using its unique customer ID.
 def get_customer_by_id_repo(customer_id):
