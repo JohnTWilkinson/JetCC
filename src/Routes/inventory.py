@@ -1,5 +1,3 @@
-#SHOULD ALL THIS GO IN DOCS?
-
 # INVENTORY MODULE
 # This module handles the webpages and inventory-related operations for the system
 # It provides routes for navigating to the home, login, and account
