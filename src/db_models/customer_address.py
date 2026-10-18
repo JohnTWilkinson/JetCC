@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 from sqlalchemy import String, ForeignKey, Uuid, DateTime, Boolean
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from DB_Models.base import Base
+from db_models.base import Base
 
 
 class Customer_Address(Base):
