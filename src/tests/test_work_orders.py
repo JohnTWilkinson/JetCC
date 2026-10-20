@@ -8,14 +8,14 @@ from sqlalchemy.exc import IntegrityError
 @pytest.fixture
 def order_factory(equipment_factory):
     """Return a factory that creates a work order with valid equipment and a creator."""
-    from DB_Models import User, WorkOrder
+    from db_models import User, WorkOrder
     def create(session, suffix="one", **overrides):
         """Add and flush a work order and its dependencies, applying any supplied status or
         priority overrides.
         """
         equipment = equipment_factory(session, suffix)
         creator = User(first_name="Alex", last_name="Advisor", username="advisor-" + suffix,
-                       password_hash="not-a-real-credential")
+                        password_hash="not-a-real-credential")
         order = WorkOrder(equipment=equipment, created_by=creator,
                           customer_complaint="Engine makes a noise", **overrides)
         session.add(order)
@@ -28,8 +28,8 @@ def test_work_order_defaults_and_relationships(db, order_factory):
     """Reload a new work order and check default status/priority, creator/equipment back-
     references, creation time, and unset future-event fields.
     """
-    from DB_Models import WorkOrder
-    from DB_Models.enum_models import PriorityLevel, WorkOrderStatus
+    from db_models import WorkOrder
+    from db_models.enum_models import PriorityLevel, WorkOrderStatus
     with db.Session.begin() as session:
         order_id = order_factory(session).id
     with db.Session() as session:
@@ -51,8 +51,8 @@ def test_work_order_defaults_and_relationships(db, order_factory):
 ])
 def test_status_round_trip(db, order_factory, status):
     """Create and reload a work order for each of the nine supported status enum values."""
-    from DB_Models import WorkOrder
-    from DB_Models.enum_models import WorkOrderStatus
+    from db_models import WorkOrder
+    from db_models.enum_models import WorkOrderStatus
     with db.Session.begin() as session:
         order_id = order_factory(session, status=WorkOrderStatus[status]).id
     with db.Session() as session:
@@ -62,8 +62,8 @@ def test_status_round_trip(db, order_factory, status):
 @pytest.mark.parametrize("priority", ["IMMEDIATE", "HIGH", "STANDARD", "LOW"])
 def test_priority_round_trip(db, order_factory, priority):
     """Create and reload work orders with Immediate, High, Standard, and Low priority."""
-    from DB_Models import WorkOrder
-    from DB_Models.enum_models import PriorityLevel
+    from db_models import WorkOrder
+    from db_models.enum_models import PriorityLevel
     with db.Session.begin() as session:
         order_id = order_factory(session, priority=PriorityLevel[priority]).id
     with db.Session() as session:
@@ -75,7 +75,7 @@ def test_nonexistent_order_relationship_is_rejected(db, order_factory, field):
     """Replace a work order's equipment or creator ID with an unknown UUID and require
     commit failure.
     """
-    from DB_Models import WorkOrder
+    from db_models import WorkOrder
     with db.Session.begin() as session:
         order_id = order_factory(session).id
     with db.Session() as session:
@@ -87,7 +87,7 @@ def test_nonexistent_order_relationship_is_rejected(db, order_factory, field):
 
 def test_work_order_requires_complaint(db, order_factory):
     """Set a saved work order's complaint to None and require an IntegrityError."""
-    from DB_Models import WorkOrder
+    from db_models import WorkOrder
     with db.Session.begin() as session:
         order_id = order_factory(session).id
     with db.Session() as session:
@@ -101,12 +101,12 @@ def test_repository_search_excludes_unrelated_equipment(db, order_factory, load_
     """Save two orders for one equipment record and another unrelated order; require only
     the two matching orders in ID order.
     """
-    from DB_Models import Equipment, WorkOrder
+    from db_models import Equipment, WorkOrder
     repository = load_repository("work_order")
     with db.Session.begin() as session:
         order = order_factory(session)
         second = WorkOrder(equipment=order.equipment, created_by=order.created_by,
-                           customer_complaint="Another complaint")
+                            customer_complaint="Another complaint")
         session.add(second)
         session.flush()
         expected = sorted([order.id, second.id])
@@ -119,7 +119,7 @@ def test_repository_search_excludes_unrelated_equipment(db, order_factory, load_
 
 def test_repository_search_with_no_orders_returns_empty(db, equipment_factory, load_repository):
     """Search for an existing equipment record with no orders and require an empty list."""
-    from DB_Models import Equipment
+    from db_models import Equipment
     repository = load_repository("work_order")
     with db.Session.begin() as session:
         equipment_id = equipment_factory(session).id
@@ -132,7 +132,7 @@ def test_equipment_with_work_history_cannot_be_silently_deleted(db, order_factor
     """Attempt to delete equipment with a work order, require an IntegrityError, and verify
     the order's equipment reference survives rollback.
     """
-    from DB_Models import Equipment, WorkOrder
+    from db_models import Equipment, WorkOrder
     with db.Session.begin() as session:
         order = order_factory(session)
         order_id, equipment_id = order.id, order.equipment_id

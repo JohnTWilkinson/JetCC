@@ -1,8 +1,8 @@
 #froms and imports
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
-from Database.database_engine import Session
-from DB_Models import User
+from database.database_engine import Session
+from db_models import User
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

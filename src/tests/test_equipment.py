@@ -10,7 +10,7 @@ def test_equipment_round_trip_preserves_owner_brand_and_type(db, equipment_facto
     """Save and reload equipment and inspect both directions of its owner, brand, and type
     relationships plus timestamps and optional values.
     """
-    from DB_Models import Customer, Equipment
+    from db_models import Customer, Equipment
     with db.Session.begin() as session:
         equipment = equipment_factory(session)
         equipment_id, customer_id = equipment.id, equipment.customer_id
@@ -32,7 +32,7 @@ def test_equipment_rejects_nonexistent_relationship(db, equipment_factory, field
     """Replace each equipment owner, brand, or type reference with an unknown UUID and
     require commit failure.
     """
-    from DB_Models import Equipment
+    from db_models import Equipment
     with db.Session.begin() as session:
         equipment_id = equipment_factory(session).id
     with db.Session() as session:
@@ -47,7 +47,7 @@ def test_brand_type_relationship_round_trip(db, equipment_factory):
     """Reload a brand and equipment type and check that each contains the other through the
     association table.
     """
-    from DB_Models import Brand, EquipmentType
+    from db_models import Brand, EquipmentType
     with db.Session.begin() as session:
         equipment = equipment_factory(session)
         brand_id, type_id = equipment.brand_id, equipment.equipment_type_id
@@ -60,7 +60,7 @@ def test_brand_type_relationship_round_trip(db, equipment_factory):
 
 def test_brand_type_association_cannot_be_duplicated(db, equipment_factory):
     """Insert an already-existing brand/type association and require an IntegrityError."""
-    from DB_Models.junction_table_models import brand_type_table
+    from db_models.junction_table_models import brand_type_table
     with db.Session.begin() as session:
         equipment = equipment_factory(session)
         brand_id, type_id = equipment.brand_id, equipment.equipment_type_id
@@ -75,7 +75,7 @@ def test_customer_with_equipment_cannot_be_silently_deleted(db, equipment_factor
     """Attempt to delete an equipment-owning customer, require an IntegrityError, then
     verify ownership and both records survive rollback.
     """
-    from DB_Models import Customer, Equipment
+    from db_models import Customer, Equipment
     with db.Session.begin() as session:
         equipment = equipment_factory(session)
         equipment_id, customer_id = equipment.id, equipment.customer_id

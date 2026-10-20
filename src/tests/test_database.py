@@ -24,7 +24,7 @@ def test_initialization_preserves_existing_data(db):
     """Save a customer, initialize the schema again, and check that the same customer
     survives.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
         session.add(customer)
@@ -65,8 +65,8 @@ def test_required_fields_reject_null(db, model_name, values):
     """Try null required customer, inventory, and user fields and require an IntegrityError
     on commit.
     """
-    import DB_Models
-    model = getattr(DB_Models, model_name)
+    import db_models
+    model = getattr(db_models, model_name)
     with db.Session() as session:
         session.add(model(**values))
         with pytest.raises(IntegrityError):
@@ -84,8 +84,8 @@ def test_unique_values_rejected(db, model_name, values):
     """Commit a record, then attempt a duplicate brand name, role name, part number, or
     username in a second transaction.
     """
-    import DB_Models
-    model = getattr(DB_Models, model_name)
+    import db_models
+    model = getattr(db_models, model_name)
     with db.Session.begin() as session:
         session.add(model(**values))
     with db.Session() as session:
@@ -97,7 +97,7 @@ def test_unique_values_rejected(db, model_name, values):
 
 def test_negative_quantity_rejected(db):
     """Attempt to commit an inventory quantity of -1 and require an IntegrityError."""
-    from DB_Models import Inventory
+    from db_models import Inventory
     with db.Session() as session:
         session.add(Inventory(part_name="Pad", part_number="P1", quantity=-1))
         with pytest.raises(IntegrityError):
@@ -109,7 +109,7 @@ def test_nonexistent_customer_rejected_for_address(db):
     """Attempt to save an address referencing an unknown customer UUID and require an
     IntegrityError.
     """
-    from DB_Models import Customer_Address
+    from db_models import Customer_Address
     with db.Session() as session:
         session.add(Customer_Address(customer_id=uuid.uuid4(), address_line_1="1 Main St",
                     city="Denver", state_province="CO", postal_code="80201", county="Denver"))
@@ -122,7 +122,7 @@ def test_failed_transaction_rolls_back_all_records_and_recovers(db):
     """Save valid and invalid inventory together, roll back the failed commit, then
     successfully save and reload a replacement record.
     """
-    from DB_Models import Inventory
+    from db_models import Inventory
     with db.Session() as session:
         session.add_all([
             Inventory(part_name="Valid", part_number="P1", quantity=2),
@@ -142,7 +142,7 @@ def test_created_customer_has_uuid_and_timestamps(db):
     """Commit and reload a customer and check its UUID, creation timestamp, and update
     timestamp.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
         session.add(customer)
@@ -160,7 +160,7 @@ def test_customer_update_refreshes_update_time_preserving_creation(db):
     with unchanged creation time.
     """
     from datetime import datetime
-    from DB_Models import Customer
+    from db_models import Customer
     old = datetime(2000, 1, 1)
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100",
@@ -179,8 +179,8 @@ def test_customer_update_refreshes_update_time_preserving_creation(db):
 @pytest.mark.parametrize("contact", ["EMAIL", "HOME_PHONE", "CELL_PHONE"])
 def test_contact_method_round_trip(db, contact):
     """Persist and reload each supported preferred-contact enum value."""
-    from DB_Models import Customer
-    from DB_Models.enum_models import PreferredContactMethod
+    from db_models import Customer
+    from db_models.enum_models import PreferredContactMethod
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100",
                             contact_method=PreferredContactMethod[contact])
