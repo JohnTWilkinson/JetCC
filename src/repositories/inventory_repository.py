@@ -1,6 +1,6 @@
 #imports
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy import select
+from sqlalchemy import select, Uuid
 from database.database_engine import Session
 from db_models import Inventory
 
@@ -33,7 +33,7 @@ def search_inventory_parts_repo(part_name):
 
 # Updates the stored quantity for an existing inventory part in the database.
 def update_inventory_quantity_repo(id,new_quantity):
-    part_id = uuid.UUID(str(part_id))
+    part_id = select(Inventory).where(Inventory.id==id)
 
     #Making sure its not a negative number
     if new_quantity < 0:
