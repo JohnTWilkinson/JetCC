@@ -6,12 +6,13 @@ from db_models import Customer
 
 
 # Creates and stores a new customer record in the database.
-def add_customer_repo(first_name: str, last_name: str, email: str, phone: str):
+def add_customer_repo(first_name: str, last_name: str, email: str, phone: str, address:str):
     try:
         with Session() as session:
 
             # Create the customer record first
-            customer = Customer(first_name=first_name, last_name=last_name, email=email, phone_number=phone)
+            customer = Customer(first_name=first_name, last_name=last_name, 
+                                email=email, phone_number=phone, address=address)
             session.add(customer)
 
             session.flush()
