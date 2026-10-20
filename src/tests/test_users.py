@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 def test_user_active_default_and_multiple_roles_round_trip(db):
     """Reload a user and verify active defaults plus both sides of role membership."""
-    from DB_Models import User, UserRole
+    from db_models import User, UserRole
 
     with db.Session.begin() as session:
         user = User(
@@ -27,7 +27,7 @@ def test_user_active_default_and_multiple_roles_round_trip(db):
 
 def test_role_replacement_persists(db):
     """Replace Parts with Technician and verify that only the new membership remains."""
-    from DB_Models import User, UserRole
+    from db_models import User, UserRole
 
     with db.Session.begin() as session:
         user = User(
@@ -45,8 +45,8 @@ def test_role_replacement_persists(db):
 
 def test_duplicate_user_role_association_rejected(db):
     """Reject insertion of the same user/role association more than once."""
-    from DB_Models import User, UserRole
-    from DB_Models.junction_table_models import role_user_table
+    from db_models import User, UserRole
+    from db_models.junction_table_models import role_user_table
 
     with db.Session.begin() as session:
         role = UserRole(role_name="Administrator")

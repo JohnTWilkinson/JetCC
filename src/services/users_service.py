@@ -1,5 +1,14 @@
+import repositories.users_repository as ur
+
 # Validates a user's login credentials, retrieves their assigned roles and permissions, and allows access when authentication is successful.
-def login_user():
+def login_user(username:str, password:str|None=None) -> bool |None:
+    if password == None:
+        return None
+    user=ur.user_login_repo(username=username,password=password)
+    if user is True:
+        return True
+    else:
+        return False
     pass
 
 # Ends the user's current authenticated session and removes access to protected application functions under that session.
@@ -7,8 +16,12 @@ def logout_user():
     pass
 
 # Validates new-user information, protects the user's password, creates the account, and coordinates assignment of the user's initial role or roles.
-def add_user():
-    pass
+def add_user(firstName:str, lastName:str, username:str, password:str):
+    user=ur.add_user_repo(first_name=firstName, last_name=lastName,username=username,password=password)
+    if user is True:
+        return True
+    else:
+        return False
 
 # Verifies that the user may be removed without causing an administrative lockout and coordinates removal or disabling of the account.
 def remove_user():
@@ -27,17 +40,17 @@ def search_users():
     pass
 
 # Checks to see if the user has admin permissions
-def has_permissions_admin() -> bool:
+def has_permissions_admin():
     pass
 
 # Checks to see if the user has service advisor permissions
-def has_permissions_service_advisor() -> bool:
+def has_permissions_service_advisor():
     pass
 
 # Checks to see if the user has parts permissions
-def has_permissions_parts() -> bool:
+def has_permissions_parts():
     pass
 
 # Checks to see if the user has technician permissions%
-def has_permissions_tech() -> bool:
+def has_permissions_tech():
     pass

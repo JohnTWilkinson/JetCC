@@ -1,11 +1,10 @@
 #imports
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy import select
-from Database.database_engine import Session
-from DB_Models import Inventory
+from sqlalchemy import select, Uuid
+from database.database_engine import Session
+from db_models import Inventory
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
-
 def get_inventory_part_by_id_repo(id):
     try:
         #search by id
@@ -33,9 +32,28 @@ def search_inventory_parts_repo(part_name):
         raise RuntimeError("Failed to search inventory part by name") from e
 
 # Updates the stored quantity for an existing inventory part in the database.
-# TODO: Add in error handling
-def update_inventory_quantity_repo():
-    pass
+def update_inventory_quantity_repo(id,new_quantity):
+    part_id = select(Inventory).where(Inventory.id==id)
+
+    #Making sure its not a negative number
+    if new_quantity < 0:
+        raise ValueError("Quantity cannot be negative")
+
+    try:
+
+        with Session() as session:
+
+            #search by id
+            part = session.get(Inventory, part_id)
+            if part is None:
+                raise LookupError(f"No inventory part with id {part_id}")
+
+            #update the quantity
+            part.quantity = new_quantity
+            session.commit()
+
+    except SQLAlchemyError as e:
+        raise RuntimeError("Failed to update inventory quantity") from e
 
 #get all inventory items (List_inventory)
 def get_all_inventory_repo():
