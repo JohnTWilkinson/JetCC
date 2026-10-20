@@ -1,8 +1,8 @@
 #imports
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
-from Database.database_engine import Session
-from DB_Models import Inventory
+from database.database_engine import Session
+from db_models import Inventory
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
 

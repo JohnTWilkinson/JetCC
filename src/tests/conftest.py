@@ -39,7 +39,7 @@ def database_module():
 @pytest.fixture
 def db(database_module):
     """Register every ORM model and initialize the schema in this test's database."""
-    import DB_Models  # noqa: F401 -- model imports populate the shared metadata.
+    import db_models  # noqa: F401 -- model imports populate the shared metadata.
 
     database_module.init_db()
     return database_module
@@ -64,7 +64,7 @@ def load_repository(db, monkeypatch):
 @pytest.fixture
 def equipment_factory():
     """Return a factory for valid equipment with an owner, brand, and type."""
-    from DB_Models import Brand, Customer, Equipment, EquipmentType
+    from db_models import Brand, Customer, Equipment, EquipmentType
 
     def create(session, suffix="one"):
         """Flush equipment and its dependencies without committing the caller's session."""

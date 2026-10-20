@@ -10,14 +10,14 @@ def test_add_customer_returns_id_and_commits(db, load_repository):
     """Create a customer through the repository, require a UUID, and read back the
     submitted details in another session.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     repository = load_repository("customer")
-    customer_id = repository.add_customer_repo("Alex", "Rivera", "555-0100")
+    customer_id = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100")
     assert isinstance(customer_id, uuid.UUID)
     with db.Session() as session:
         customer = session.get(Customer, customer_id)
-        assert (customer.first_name, customer.last_name, customer.phone_number) == (
-            "Alex", "Rivera", "555-0100"
+        assert (customer.first_name, customer.last_name, customer.email, customer.phone_number) == (
+            "Alex", "Rivera", "email@email.com", "555-0100"
         )
 
 
@@ -41,7 +41,7 @@ def test_search_returns_all_same_name_customers_in_id_order(db, load_repository)
     """Create two customers sharing both names and check that search returns both IDs in
     ascending order.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     repository = load_repository("customer")
     with db.Session.begin() as session:
         session.add_all([
@@ -57,7 +57,7 @@ def test_customer_list_is_sorted_and_usable_after_session_closes(db, load_reposi
     """List two customers and access their IDs and names after the repository closes its
     session.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     repository = load_repository("customer")
     with db.Session.begin() as session:
         session.add_all([
@@ -82,7 +82,7 @@ def test_customer_service_returns_created_id(db, load_repository):
     """Create a customer through the service and require a UUID that resolves to a stored
     customer.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     load_repository("customer")
     service = importlib.import_module("services.customer_service")
     customer_id = service.add_customer("Alex", "Rivera", "555-0100")
@@ -128,7 +128,7 @@ def test_customer_service_rejects_blank_required_values(first, last, phone, db, 
     """Submit blank required customer details to the service; require ValueError and no
     persisted customer.
     """
-    from DB_Models import Customer
+    from db_models import Customer
     load_repository("customer")
     service = importlib.import_module("services.customer_service")
     with pytest.raises(ValueError):
@@ -141,7 +141,7 @@ def test_address_round_trip_and_customer_delete_cascade(db):
     """Reload an address, preserve its leading-zero postal code and optional second line,
     then check that deleting its customer deletes the address.
     """
-    from DB_Models import Customer, Customer_Address
+    from db_models import Customer, Customer_Address
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
         address = Customer_Address(address_line_1="1 Main St", city="Denver",
@@ -162,7 +162,7 @@ def test_removing_address_from_customer_deletes_orphan(db):
     """Remove an address from a customer's collection and check that the address disappears
     while the customer remains.
     """
-    from DB_Models import Customer, Customer_Address
+    from db_models import Customer, Customer_Address
     with db.Session.begin() as session:
         customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
         address = Customer_Address(address_line_1="1 Main St", city="Denver",
