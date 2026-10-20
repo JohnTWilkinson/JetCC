@@ -14,7 +14,7 @@ def test_repository_lists_empty_inventory(load_repository):
 
 def test_repository_lists_multiple_items_in_id_order(db, load_repository):
     """Insert IDs in reverse order and require all parts sorted by their stored UUID."""
-    from DB_Models import Inventory
+    from db_models import Inventory
 
     with db.Session.begin() as session:
         session.add_all([
@@ -29,7 +29,7 @@ def test_repository_lists_multiple_items_in_id_order(db, load_repository):
 
 def test_inventory_service_lists_persisted_records(db, load_repository):
     """Check that the real service and repository return a committed inventory item."""
-    from DB_Models import Inventory
+    from db_models import Inventory
 
     load_repository("inventory")
     service = importlib.import_module("services.inventory_service")
@@ -83,7 +83,7 @@ def test_search_service_and_repository_accept_same_arguments(load_repository):
 @pytest.mark.parametrize("quantity", [0, 1, 25])
 def test_valid_inventory_quantity_round_trip(db, quantity):
     """Persist zero and positive stock and preserve the optional storage location."""
-    from DB_Models import Inventory
+    from db_models import Inventory
 
     with db.Session.begin() as session:
         item = Inventory(part_name="Pad", part_number="P1", quantity=quantity, location="Shelf A")

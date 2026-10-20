@@ -1,8 +1,8 @@
 #imports and from
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
-from Database.database_engine import Session
-from DB_Models import equipment
+from database.database_engine import Session
+from db_models import equipment
 
 
 
