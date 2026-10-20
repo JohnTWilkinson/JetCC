@@ -43,20 +43,10 @@ def get_user_repo(firstName:str|None=None, lastName:str|None=None, username:str|
             return session.scalars(query).all()     
 
 
-'''
-# Retrieves the user account associated with the supplied login identifier so the service layer can perform authentication.
-# TODO: Add in error handling
-def get_user_for_login_repo(userUsername:str) ->Sequence[User] | None:
-    with Session() as session:
-        loginSearch: Select[tuple[User]] = select(User).where(User.username == userUsername)
-
-        return session.scalars(loginSearch).all()
-    pass
-
 # Retrieves user accounts matching the provided search or filter criteria. With no filters, it can return the available user list.
 def search_users_repo():
     pass
-'''
+    
 
 # Removes or disables a user account according to the account-removal behavior implemented by the application.
 def delete_user_repo(firstName:str|None=None, lastName:str|None=None, username:str|None=None, role:str|None=None) -> bool:
