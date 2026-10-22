@@ -28,9 +28,12 @@ def login():
     # These names must match the "name" attributes of the HTML input fields.
     username = request.form['username']
     password = request.form['password']
-
-    if (login_user(username, password)):
-        return redirect('/inventory_dashboard')
-    else:
-        print("Username or Password invalid. Please try again.")
+    
+    try:
+        if (login_user(username, password)):
+            return redirect('/inventory_dashboard')
+        else:
+            print("Username or Password invalid. Please try again.")    
+            return render_template('login_page.html')
+    except Exception:
         return render_template('login_page.html')
