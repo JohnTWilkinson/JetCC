@@ -55,7 +55,7 @@ def list_customers_repo():
         raise RuntimeError("Failed to list customers") from e
     
 # Retrieves customer records matching the provided search criteria.
-def search_customers_name_repo(first_name, last_name):
+def search_customers_name_repo(first_name: str, last_name: str):
     #So that we can throw errors (Ask Chris to explain everything)
     try:
         with Session() as session:
