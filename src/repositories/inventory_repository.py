@@ -5,7 +5,7 @@ from database.database_engine import Session
 from db_models import Inventory
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
-def get_inventory_part_by_id_repo(id):
+def get_inventory_part_by_id_repo(id: Uuid):
     try:
         #search by id
         with Session() as session:
@@ -18,7 +18,7 @@ def get_inventory_part_by_id_repo(id):
         raise RuntimeError("Failed to search inventory part by ID") from e
 
 # Retrieves inventory parts matching the provided search criteria.
-def search_inventory_parts_repo(part_name):
+def search_inventory_parts_repo(part_name: str):
         #so that we can throw errors
     try:
         #search by part name
@@ -32,7 +32,7 @@ def search_inventory_parts_repo(part_name):
         raise RuntimeError("Failed to search inventory part by name") from e
 
 # Updates the stored quantity for an existing inventory part in the database.
-def update_inventory_quantity_repo(id,new_quantity):
+def update_inventory_quantity_repo(id: Uuid, new_quantity: int):
     part_id = select(Inventory).where(Inventory.id==id)
 
     #Making sure its not a negative number
