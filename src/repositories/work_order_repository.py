@@ -1,13 +1,30 @@
 #imports
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy import select
+from sqlalchemy import select, Uuid
 from database.database_engine import Session
 from db_models import WorkOrder
+#from db_models.enum_models import WorkOrderStatus, PriorityLevel
 
 # Creates and stores a new work order record in the database.
-def add_work_order_repo():
-    #adding a work order to the database
-    pass
+def add_work_order_repo(customer_complaint: str, equipement_id: Uuid):
+    try:
+        #adding a work order to the database
+        with Session() as Session:
+
+            #Create the customer record first
+            addWork = WorkOrder(customer_complaint=customer_complaint, equipement_id=equipement_id)
+
+            Session.add(addWork)
+
+            Session.flush()
+            Session.commit()
+
+            addWork_id = addWork.id
+
+        return addWork_id
+
+    except SQLAlchemyError as e:
+        raise RuntimeError("Failed to add work order") from e
 
 # Retrieves a single work order using its unique work order ID.
 def get_work_order_by_id_repo():
@@ -16,14 +33,21 @@ def get_work_order_by_id_repo():
 
 # Retrieves one or more work orders that match the provided search or filter criteria.
 def search_work_orders_repo(equipment):
-    #search for a work order by customer name
-    with Session() as session:
-        workOrderSearch=select(WorkOrder).where(WorkOrder.equipment == equipment
-        ).order_by(WorkOrder.id)
+    try:
+
+        #search for a work order by customer name
+        with Session() as session:
+            workOrderSearch=select(WorkOrder).where(WorkOrder.equipment == equipment
+            ).order_by(WorkOrder.id)
 
         return session.scalars(workOrderSearch).all()
+    
+    except SQLAlchemyError as e:
+            raise RuntimeError("Failed to search work order") from e
+    
 
 # Saves changes made to an existing work order record in the database.%
 def update_work_order_repo():
+
     #update work order information
     pass
