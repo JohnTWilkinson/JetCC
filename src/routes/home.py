@@ -23,9 +23,11 @@ home_bp=Blueprint('home',__name__,url_prefix='')
 # Displays the main home page of the application.
 # This route is used when the user navigates to /home_page.
 @home_bp.route('/')
+@home_bp.route('/home_page')
+@home_bp.route('/jetcc_page.html')
 def home_page():
     # Loads and displays the main website homepage.
-    return render_template('auto_repair_website.html')
+    return render_template('jetcc_home_page.html')
 
 @home_bp.route('/home_dashboard', methods=['GET', 'POST'])
 def load_page():

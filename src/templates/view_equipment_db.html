@@ -1,38 +1,24 @@
 <!DOCTYPE html>
 <html>
-
     <head>
-
         <!-- Defines the title displayed in the browser tab. -->
         <title>View Equipment Database</title>
 
         <!-- Loads the shared stylesheet used throughout the application. -->
         <link rel="stylesheet" href="../static/auto.css">
-
     </head>
 
-
     <body>
-
-        <!-- -----------------------------------------------------------
-             HEADER
-             -----------------------------------------------------------
-
-             Displays the title of the inventory database page.
-        ------------------------------------------------------------ -->
-
         <div class="header">
-
             <!-- Displays the page title. -->
             <h1>Equipment Database</h1>
-
         </div>
 
     <div class="options">
         <ul>
             <!-- Takes the user to the login page. -->
             <li>
-                <a href="/auto_repair_website">Log Out</a>
+                <a href="/home_page">Log Out</a>
             </li>
 
             <!-- Services dropdown -->
@@ -55,29 +41,10 @@
         <input type="text" placeholder="Search...">
     </div>
 
-        <!-- -----------------------------------------------------------
-             INVENTORY TABLE
-             -----------------------------------------------------------
-
-             Displays inventory records retrieved from the
-             auto_parts_inventory table in inventory.db.
-
-             The inventory_data variable is passed to this template
-             by the /view_inventory route in inventory.py.
-        ------------------------------------------------------------ -->
-
+        <!-- displays equipment database information -->
         <div class="inventory">
 
             <table>
-
-                <!-- ---------------------------------------------------
-                     TABLE HEADINGS
-                     ---------------------------------------------------
-
-                     Defines the columns used to organize the inventory
-                     information.
-                ---------------------------------------------------- -->
-
                 <tr>
                     <th>Equipment ID</th>
                     <th>Equipment Number</th>
@@ -85,18 +52,7 @@
                     <th>Equipment Notes</th>
                 </tr>
 
-
-                <!-- ---------------------------------------------------
-                     INVENTORY RECORDS
-                     ---------------------------------------------------
-
-                     Loops through each inventory record returned from
-                     the SQLite database.
-
-                     Each "part" represents one row from the
-                     auto_parts_inventory table.
-                ---------------------------------------------------- -->
-
+                <!-- access the equipment data from the database and display it in the table -->
                 {% for equipment in equipment_data %}
 
                 <tr>
@@ -121,39 +77,16 @@
 
         </div>
 
-
-        <!-- -----------------------------------------------------------
-             RETURN TO DASHBOARD
-             -----------------------------------------------------------
-
-             Provides a button for returning to the inventory dashboard
-             where the user can add additional inventory.
-        ------------------------------------------------------------ -->
-
         <br>
 
         <!-- Sends the user back to the application's homepage/dashboard. -->
         <form class="view_button" action="/inventory_dashboard" method="GET">
-
             <button type="submit">Back to Dashboard</button>
-
         </form>
 
-    </body>
-
-
-    <!-- ---------------------------------------------------------------
-         FOOTER
-         ---------------------------------------------------------------
-
-         Displays the application's support phone number.
-    ---------------------------------------------------------------- -->
-
     <footer>
-
         <p>For support call 1-800-555-1234</p>
-
     </footer>
 
-
+    </body>
 </html>

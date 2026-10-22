@@ -2,37 +2,24 @@
 <html>
 
     <head>
-
         <!-- Defines the title displayed in the browser tab. -->
         <title>View Orders Database</title>
 
         <!-- Loads the shared stylesheet used throughout the application. -->
         <link rel="stylesheet" href="../static/auto.css">
-
     </head>
 
-
     <body>
-
-        <!-- -----------------------------------------------------------
-             HEADER
-             -----------------------------------------------------------
-
-             Displays the title of the orders database page.
-        ------------------------------------------------------------ -->
-
         <div class="header">
-
             <!-- Displays the page title. -->
             <h1>Orders Database</h1>
-
         </div>
 
     <div class="options">
         <ul>
             <!-- Takes the user to the login page. -->
             <li>
-                <a href="/auto_repair_website">Log Out</a>
+                <a href="/home_page">Log Out</a>
             </li>
 
             <!-- Services dropdown -->
@@ -55,18 +42,15 @@
         <input type="text" placeholder="Search...">
     </div>
 
-
+        <!-- displays orders database information -->
         <div class="inventory">
-
             <table>
-
                 <tr>
                     <th>Order Number</th>
                     <th>Order Contents</th>
                     <th>Order Status</th>
                     <th>Order Notes</th>
                 </tr>
-
 
                 {% for order in order_data %}
 
@@ -92,31 +76,16 @@
 
         </div>
 
-
         <br>
 
         <!-- Sends the user back to the application's homepage/dashboard. -->
         <form class="view_button" action="/inventory_dashboard" method="GET">
-
             <button type="submit">Back to Dashboard</button>
-
         </form>
 
-    </body>
-
-
-    <!-- ---------------------------------------------------------------
-         FOOTER
-         ---------------------------------------------------------------
-
-         Displays the application's support phone number.
-    ---------------------------------------------------------------- -->
-
     <footer>
-
         <p>For support call 1-800-555-1234</p>
-
     </footer>
 
-
+    </body>
 </html>
