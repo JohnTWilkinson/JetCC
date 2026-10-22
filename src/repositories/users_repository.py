@@ -5,8 +5,7 @@ from database.database_engine import Session
 from db_models import User, UserRole
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from collections.abc import Sequence
 
 
 # Creates and stores a new user account in the database.

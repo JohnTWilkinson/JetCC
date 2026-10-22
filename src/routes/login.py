@@ -4,8 +4,6 @@
 # Inventory System. It connects to the users.db SQLite database to verify
 # the username and password submitted by the user.
 #
-from conda.reporters import render
-from IPython.testing.plugin.ipdoctest import log
 from flask import render_template, request, redirect, Blueprint
 
 from services.users_service import login_user

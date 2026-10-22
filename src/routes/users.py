@@ -34,15 +34,6 @@ user_bp=Blueprint('user',__name__,url_prefix='')
 # POST requests process the username and password submitted by the user.
 @user_bp.route('/create_page', methods=['GET', 'POST'])
 def create_new_user():
-
-    # Opens a connection to the SQLite database containing user accounts.
-    connect = sqlite3.connect('users.db')
-
-    # Creates a cursor that allows SQL commands to be executed against
-    # the users database.
-    cursor = connect.cursor()
-
-    # Checks whether the user submitted the account creation form.
     if request.method == 'POST':
 
         # Retrieves the username and password submitted through the
@@ -50,47 +41,14 @@ def create_new_user():
         username = request.form['username']
         password = request.form['password']
 
-        # Searches the user_list table for an account that already
-        # contains the submitted username.
-        #
-        # The question mark is a parameter placeholder. The username
-        # is passed separately to help prevent SQL injection.
-        cursor.execute(
-            'SELECT * FROM user_list WHERE username = ?',
-            (username,)
-        )
 
-        # Retrieves the first matching user record.
-        # If no matching username is found, fetchone() returns None.
-        user_data = cursor.fetchone()
 
         # Checks whether the username is available.
         if user_data is None:
-
-            # Adds the new username and password to the user_list table.
-            cursor.execute(
-                'INSERT INTO user_list (username, password) VALUES (?, ?)',
-                (username, password)
-            )
-
-            # Saves the new account permanently to the database.
-            connect.commit()
-
-            # Closes the database connection before redirecting the user.
-            connect.close()
-
-            # Sends the newly registered user to the inventory dashboard.
             return redirect('/inventory_dashboard')
-
         else:
-
-            # Displays a message in the terminal when the username
-            # is already associated with an existing account.
             print("Username already exists. Please create a new account or login.")
 
-    # Closes the database connection after the database operations
-    # have finished.
-    connect.close()
 
     # Displays the account creation page.
     # This occurs when the page is initially opened with a GET request
