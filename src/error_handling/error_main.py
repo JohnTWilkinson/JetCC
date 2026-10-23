@@ -1,5 +1,9 @@
 class AppError(Exception):
-    pass
+    def __init__(self, code, message, field=None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.field = field
 
 class ValidationError(AppError):
     status_code = 400
