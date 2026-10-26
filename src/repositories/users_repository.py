@@ -2,7 +2,7 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import select,func
+from sqlalchemy import func, select
 
 from database.database_engine import Session
 from db_models import User, UserRole

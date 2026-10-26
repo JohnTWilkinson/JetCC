@@ -1,8 +1,8 @@
-from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+
 from database.database_engine import Session
 from db_models import Customer
-
 
 
 # Creates and stores a new customer record in the database.

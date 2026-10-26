@@ -1,8 +1,9 @@
 # This file handles all the connections with SQLAlchemy and SQLite
 #Imports
+import os
+
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
-import os
 
 #looks for DATABASE_URL in environment otherwise defaults to sqlite.
 #setup for use of networking future goal 
