@@ -2,7 +2,7 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select,func
 
 from database.database_engine import Session
 from db_models import User, UserRole
@@ -108,9 +108,20 @@ def add_user_role_repo(newRole:str, id:UUID) -> bool:
         return True
 
 # Retrieves the roles available for assignment to users.
-def list_roles_repo() -> Sequence[User] | None:
-    pass
+def list_user_roles_repo(id:UUID) -> Sequence[UserRole] | None:
+    with Session() as session:
+        user=session.scalar(select(User).where(User.id==id))
+        if user is None:
+            return None #Replace with error handling
+        else:
+            return user.roles
 
-# Returns the number of users assigned to a particular role and can be used to determine whether removing an Administrator would leave the system without administrative access.
-def count_users_by_role_repo():
-    pass
+# Returns the number of users assigned to a particular role.
+def count_users_in_role_repo(role:str) -> int | None:
+    with Session() as session:
+        num_users =session.scalar(select(func.count(User.id)).select(User).where(User.roles==role))
+        if not num_users:
+            return None # TODO add in error handling here
+        else:
+            return num_users
+        
