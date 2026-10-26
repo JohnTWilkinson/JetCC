@@ -1,15 +1,16 @@
 import uuid
 from typing import TYPE_CHECKING
+
 from . import junction_table_models
 
 if TYPE_CHECKING:
     from .brands import Brand
     from .equipment import Equipment
 
-from sqlalchemy import String,Uuid
+from sqlalchemy import String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from db_models.base import Base
-from typing import List
 
 
 class EquipmentType(Base):
@@ -20,8 +21,8 @@ class EquipmentType(Base):
     equipment_sub_type: Mapped[str] = mapped_column(String(), nullable=False)
 
     #Relationships
-    brands: Mapped[List['Brand']] = relationship(
+    brands: Mapped[list['Brand']] = relationship(
         secondary=junction_table_models.brand_type_table,
         back_populates='equipment_types'
     )
-    equipment: Mapped[List['Equipment']] = relationship(back_populates='equipment_type')
+    equipment: Mapped[list['Equipment']] = relationship(back_populates='equipment_type')

@@ -1,16 +1,18 @@
-from sqlalchemy import String, ForeignKey, Uuid, DateTime, Integer
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy.sql import func
-from db_models.base import Base
 import datetime
 import uuid
 from typing import TYPE_CHECKING
 
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Uuid
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.sql import func
+
+from db_models.base import Base
+
 if TYPE_CHECKING:
-    from .customer import Customer
-    from .work_orders import WorkOrder
     from .brands import Brand
+    from .customer import Customer
     from .equipment_type import EquipmentType
+    from .work_orders import WorkOrder
 
 
 class Equipment(Base):

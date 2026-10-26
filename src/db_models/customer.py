@@ -1,6 +1,7 @@
 import datetime
 import uuid
 from typing import TYPE_CHECKING
+
 from . import enum_models
 
 if TYPE_CHECKING:
@@ -8,11 +9,11 @@ if TYPE_CHECKING:
     from .equipment import Equipment
 
 #Imports
-from sqlalchemy import String, Uuid, DateTime, Enum
+from sqlalchemy import DateTime, Enum, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from db_models.base import Base
-from typing import List
 
 
 class Customer(Base):
@@ -39,5 +40,5 @@ class Customer(Base):
     )
 
     # Relationships
-    addresses: Mapped[List['Customer_Address']] = relationship(back_populates='customer', cascade='all, delete-orphan')
-    equipment: Mapped[List['Equipment']] = relationship(back_populates='customer')
+    addresses: Mapped[list['Customer_Address']] = relationship(back_populates='customer', cascade='all, delete-orphan')
+    equipment: Mapped[list['Equipment']] = relationship(back_populates='customer')
