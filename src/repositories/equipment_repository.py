@@ -1,5 +1,5 @@
 #imports and from
-from sqlalchemy import Uuid, select
+from sqlalchemy import Uuid
 from sqlalchemy.exc import SQLAlchemyError
 
 from database.database_engine import Session

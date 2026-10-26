@@ -6,9 +6,10 @@ if TYPE_CHECKING:
     from .customer import Customer
 
 #Imports
-from sqlalchemy import String, ForeignKey, Uuid, DateTime, Boolean
+from sqlalchemy import DateTime, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from db_models.base import Base
 
 

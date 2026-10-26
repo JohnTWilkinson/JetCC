@@ -1,6 +1,7 @@
 import datetime
 import uuid
 from typing import TYPE_CHECKING
+
 from . import enum_models
 
 if TYPE_CHECKING:
@@ -8,10 +9,12 @@ if TYPE_CHECKING:
     from .user import User
 
 #Imports
-from sqlalchemy import String, ForeignKey, Uuid, DateTime, Enum, Text
+from sqlalchemy import DateTime, Enum, ForeignKey, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from db_models.base import Base
+
 
 class WorkOrder(Base):
     __tablename__: str= 'work_orders'
