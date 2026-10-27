@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Landing Page{% endblock %}
+
+{% block content %}
+<div class="body_image">
+    <img src="{{ url_for('static', filename='images/car_logo.png') }}"
+         alt="car_logo">
+</div>
+{% endblock %}
