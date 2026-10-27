@@ -1,9 +1,9 @@
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
 
 from database.database_engine import Session
 from db_models import Customer
 from error_handling.error_main import *
+
 
 # Creates and stores a new customer record in the database.
 def add_customer_repo(first_name: str, last_name: str, email: str, phone: str, address:str):
@@ -20,7 +20,7 @@ def add_customer_repo(first_name: str, last_name: str, email: str, phone: str, a
         if customer != []:
             return customer_id
         else:
-            raise DuplicateError ("Failed to add customer") from e
+            raise DuplicateError ("Failed to add customer")
 
 # Retrieves a single customer record using its unique customer ID.
 def get_customer_by_id_repo(customer_id):
@@ -30,7 +30,7 @@ def get_customer_by_id_repo(customer_id):
         if customerIdSearch != []:
             return session.scalars(customerIdSearch).first()
         else:
-            raise ValidationError("Failed to retrieve customer by ID") from e
+            raise ValidationError("Failed to retrieve customer by ID")
 
 # Retrieves the customer records currently stored in the database.
 def list_customers_repo():
@@ -41,20 +41,19 @@ def list_customers_repo():
         if customerList != []:
             return session.scalars(customerList).all()
         else:
-            raise WrongFieldError("Failed to list customers") from e
+            raise WrongFieldError("Failed to list customers")
     
 # Retrieves customer records matching the provided search criteria.
-def search_customers_name_repo(first_name: str, last_name: str):
+def search_customers_repo(email: str):
     with Session() as session:
         #change for where it search for the last name; then look for the first name that matches = same
         # #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
-        customerSearch=select(Customer).where(Customer.last_name == last_name,
-                                Customer.first_name == first_name
-                                ). order_by(Customer.id)
+        customerSearch=select(Customer).where(Customer.email == email)
+
         if customerSearch != []:
-            return session.scalars(customerSearch).all()
+            return session.scalar(customerSearch)
         else:
-            raise WrongFieldError("Failed to search for customer") from e
+            raise WrongFieldError("Failed to search for customer")
 
 # Deletes a customer record from the database after the service layer has determined that removal is permitted.
 def delete_customer_repo(customer_id):
