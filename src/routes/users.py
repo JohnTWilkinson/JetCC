@@ -22,19 +22,16 @@ def create_new_user():
         #first_name = request.form['first_name']
         #last_name = request.form['last_name']
 
-        #Temporary until the add user page is updated
+        #TODO: Replace with the above lines when the new user page is updated to include first and last name.
         first_name = "John"
         last_name = "Doe"
         username = request.form['username']
         password = request.form['password']
 
         
-        
-        # Checks whether the username is available.
-        if not add_user(first_name, last_name, username, password):
-            return redirect('/inventory_dashboard')
-        else:
-            print("Username already exists. Please create a new account or login.")
+        # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
+        add_user(first_name, last_name, username, password)
+        return redirect('/inventory_dashboard')
 
 
     # Displays the account creation page.
