@@ -1,91 +1,43 @@
-<!DOCTYPE html>
-<html>
 
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>View Orders Database</title>
+{% extends "base.html" %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% block title %}View Orders Database{% endblock %}
 
-    <body>
-        <div class="header">
-            <!-- Displays the page title. -->
-            <h1>Orders Database</h1>
-        </div>
+{% block content %}
 
-    <div class="options">
-        <ul>
-            <!-- Takes the user to the login page. -->
-            <li>
-                <a href="/home_page">Log Out</a>
-            </li>
+<!-- Search input for the orders database. -->
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
 
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
+<!-- Displays orders database information. -->
+<div class="inventory">
+    <table>
+        <tr>
+            <th>Order Number</th>
+            <th>Order Contents</th>
+            <th>Order Status</th>
+            <th>Order Notes</th>
+        </tr>
 
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-        </ul>
-    </div>
+        <!-- Access order data from the database and display it in the table. -->
+        {% for order in order_data %}
+        <tr>
+            <td>{{ order[0] }}</td>
+            <td>{{ order[1] }}</td>
+            <td>{{ order[2] }}</td>
+            <td>{{ order[3] }}</td>
+        </tr>
+        {% endfor %}
 
-    <div class="search">
-        <input type="text" placeholder="Search...">
-    </div>
+    </table>
+</div>
 
-        <!-- displays orders database information -->
-        <div class="inventory">
-            <table>
-                <tr>
-                    <th>Order Number</th>
-                    <th>Order Contents</th>
-                    <th>Order Status</th>
-                    <th>Order Notes</th>
-                </tr>
+<br>
 
-                {% for order in order_data %}
+<!-- Sends the user back to the inventory dashboard. -->
+<form class="view_button" action="/inventory_dashboard" method="GET">
+    <button type="submit">Back to Dashboard</button>
+</form>
 
-                <tr>
-
-                    <!-- Displays the order ID from the database. -->
-                    <td>{{ order[0] }}</td>
-
-                    <!-- Displays the order contents from the database. -->
-                    <td>{{ order[1] }}</td>
-
-                    <!-- Displays the order status from the database. -->
-                    <td>{{ order[2] }}</td>
-
-                    <!-- Displays the order notes from the database. -->
-                    <td>{{ order[3] }}</td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <!-- Sends the user back to the application's homepage/dashboard. -->
-        <form class="view_button" action="/inventory_dashboard" method="GET">
-            <button type="submit">Back to Dashboard</button>
-        </form>
-
-    <footer>
-        <p>For support call 1-800-555-1234</p>
-    </footer>
-
-    </body>
-</html>
+{% endblock %}

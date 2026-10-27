@@ -1,73 +1,55 @@
-<!DOCTYPE html>
-<html>
 
-    <head>
+{% extends "base.html" %}
 
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>Create Account Page</title>
+{% block title %}Create Account Page{% endblock %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
+{% block content %}
 
-    </head>
+<!-- Main content area of the create account page. -->
+<div class="body">
 
-    <body>
-        <div class="header">
-            <!-- Displays the name of the auto repair inventory system. -->
-            <h1>Welcome to JETCC</h1>
+    <!-- Displays the account creation heading. -->
+    <h2>Welcome New User!</h2>
 
-            <!-- Displays the mountain image from the static image folder. -->
-            <img src="../static/images/header_image.png" alt="mountain" class="header_image">
-        </div>
+    <!-- Provides instructions for creating an account. -->
+    <h3>Please choose a username and password</h3>
 
-        <!-- navigation bar for the create account page, allowing users to return to the homepage or log in. -->
-        <div class="options">
-            <ul>
-                <!-- Returns the user to the main homepage. -->
-                <li><a href="/home_page">Home</a></li>
+    <!-- Form for creating a new account. -->
+    <div class="form">
+        <form action="/create_page" method="POST">
 
-                <!-- Takes the user to the existing user login page. -->
-                <li><a href="/login_page">Login</a></li>
-            </ul>
-        </div>
+            <!-- First name input field. -->
+            <label for="user_first_name">First Name:</label>
+            <input type="text" id="user_first_name" name="first_name"
+                   required placeholder=" ex. John">
 
-        <!-- main content area of the create account page, displaying a welcome message and instructions for creating a new account. -->
-        <div class="body">
+            <!-- Last name input field. -->
+            <label for="user_last_name">Last Name:</label>
+            <input type="text" id="user_last_name" name="last_name"
+                   required placeholder=" ex. Doe">
 
-            <!-- Displays the account creation heading. -->
-            <h2>Welcome New User!</h2>
+            <br>
+            <br>
 
-            <!-- Provides instructions for creating an account. -->
-            <h3>Please choose a username and password</h3>
+            <!-- Username input field. -->
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username"
+                   required placeholder=" ex. johndoe">
 
-            <!-- Form for creating a new account, including fields for username and password. -->
-            <div class="form">
-                <!-- Sends the account information to /create_page. -->
-                <form action="/create_page" method="POST">
-                    <!-- Username input field. -->
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
+            <!-- Password input field. -->
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password"
+                   required placeholder=" ex. password123">
 
-                    <br>
-                    <br>
+            <br>
+            <br>
+            <br>
 
-                    <!-- Password input field. -->
-                    <label for="password">Password:</label>
-                   <input type="password" id="password" name="password">
+            <!-- Submits the new account information. -->
+            <button type="submit">Submit</button>
 
-                    <br>
-                    <br>
-                    <br>
+        </form>
+    </div>
+</div>
 
-                    <!-- Submits the new account information. -->
-                    <button type="submit">Submit</button>
-                </form>
-            </div>
-        </div>
-
-    <footer>
-        <p>For support call 1-800-555-1234</p>
-    </footer>
-
-    </body>
-</html>
+{% endblock %}

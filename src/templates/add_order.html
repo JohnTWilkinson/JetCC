@@ -1,74 +1,49 @@
 
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Add Order Dashboard</title>
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% extends "base.html" %}
 
-    <body>
-        <div class="header">
-            <h1>Welcome to the Dashboard</h1>
-            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
-        </div>
+{% block title %}Add Order Dashboard{% endblock %}
 
-        <div class="options">
-            <ul>
-                <li>
-                    <a href="/home_page">Log Out</a>
-                </li>
+{% block content %}
 
-                <li class="dropdown">
-                    <a href="/create_page">Services</a>
+<!-- Order information form. -->
+<div class="input">
+    <form action="/add_part" method="POST">
 
-                    <div class="dropdown_content">
-                        <a href="/inventory_dashboard">Inventory Dashboard</a>
-                        <a href="/view_database">View Database</a>
-                        <a href="/customer_dashboard">Customer Dashboard</a>
-                        <a href="/orders_dashboard">Orders Dashboard</a>
-                        <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                        <a href="/equipment_dashboard">Equipment Dashboard</a>
-                    </div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="input">
-            <form action="/add_part" method="POST">
-                <p>Order Number:</p>
-                <input type="text" name="order_number" required>
-
-                <p>Order Contents:</p>
-                <input type="text" name="order_contents" required>
-
-                <p>Order Status:</p>
-                <select name="order_status" required>
-                    <option value="" disabled selected hidden>Select a status</option>
-                    <option value="CREATED">Created</option>
-                    <option value="PENDING">Pending</option>
-                    <option value="SHIPPED">Shipped</option>
-                    <option value="DELIVERED">Delivered</option>
-                    <option value="RECEIVED">Received</option>
-                    <option value="COMPLETED">Completed</option>
-                </select>
-
-                <p>Notes:</p>
-                <input type="text" name="notes">
-
-                <br>
-
-                <button type="submit">Add/Update Order</button>
-            </form>
-        </div>
+        <p>Order Number:</p>
 
         <br>
 
-        <form class="view_button" action="/view_order_db" method="GET">
-            <button type="submit">View Order Database</button>
-        </form>
+        <input type="text" name="order_number" required>
 
-        <footer>
-            <p>For support call 1-800-555-1234</p>
-        </footer>
-    </body>
-</html>
+        <p>Order Contents:</p>
+        <input type="text" name="order_contents" required>
+
+        <p>Order Status:</p>
+        <select name="order_status" required>
+            <option value="" disabled selected hidden>Select a status</option>
+            <option value="CREATED">Created</option>
+            <option value="PENDING">Pending</option>
+            <option value="SHIPPED">Shipped</option>
+            <option value="DELIVERED">Delivered</option>
+            <option value="RECEIVED">Received</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
+
+        <p>Notes:</p>
+        <input type="text" name="notes">
+
+        <br>
+
+        <button type="submit">Add/Update Order</button>
+
+    </form>
+</div>
+
+<br>
+
+<!-- Opens the orders database view. -->
+<form class="view_button" action="/view_order_db" method="GET">
+    <button type="submit">View Order Database</button>
+</form>
+
+{% endblock %}

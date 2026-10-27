@@ -1,92 +1,47 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>View Equipment Database</title>
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% extends "base.html" %}
 
-    <body>
-        <div class="header">
-            <!-- Displays the page title. -->
-            <h1>Equipment Database</h1>
-        </div>
+{% block title %}View Equipment Database{% endblock %}
 
-    <div class="options">
-        <ul>
-            <!-- Takes the user to the login page. -->
-            <li>
-                <a href="/home_page">Log Out</a>
-            </li>
+{% block content %}
 
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
+<!-- Search input for the equipment database. -->
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
 
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-        </ul>
-    </div>
+<!-- Displays equipment database information. -->
+<div class="inventory">
 
-    <div class="search">
-        <input type="text" placeholder="Search...">
-    </div>
+    <table>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Equipment Number</th>
+            <th>Equipment Condition</th>
+            <th>Equipment Notes</th>
+        </tr>
 
-        <!-- displays equipment database information -->
-        <div class="inventory">
+        <!-- Access equipment data from the database and display it in the table. -->
+        {% for equipment in equipment_data %}
 
-            <table>
-                <tr>
-                    <th>Equipment ID</th>
-                    <th>Equipment Number</th>
-                    <th>Equipment Condition</th>
-                    <th>Equipment Notes</th>
-                </tr>
+        <tr>
+            <td>{{ equipment[0] }}</td>
+            <td>{{ equipment[1] }}</td>
+            <td>{{ equipment[2] }}</td>
+            <td>{{ equipment[3] }}</td>
+        </tr>
 
-                <!-- access the equipment data from the database and display it in the table -->
-                {% for equipment in equipment_data %}
+        {% endfor %}
 
-                <tr>
+    </table>
 
-                    <!-- Displays the equipment ID from the database. -->
-                    <td>{{ equipment[0] }}</td>
+</div>
 
-                    <!-- Displays the equipment number from the database. -->
-                    <td>{{ equipment[1] }}</td>
+<br>
 
-                    <!-- Displays the equipment condition from the database. -->
-                    <td>{{ equipment[2] }}</td>
+<!-- Sends the user back to the inventory dashboard. -->
+<form class="view_button" action="/inventory_dashboard" method="GET">
+    <button type="submit">Back to Dashboard</button>
+</form>
 
-                    <!-- Displays the equipment notes from the database. -->
-                    <td>{{ equipment[3] }}</td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <!-- Sends the user back to the application's homepage/dashboard. -->
-        <form class="view_button" action="/inventory_dashboard" method="GET">
-            <button type="submit">Back to Dashboard</button>
-        </form>
-
-    <footer>
-        <p>For support call 1-800-555-1234</p>
-    </footer>
-
-    </body>
-</html>
+{% endblock %}

@@ -1,96 +1,45 @@
-<!DOCTYPE html>
-<html>
 
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>View Inventory Database</title>
+{% extends "base.html" %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% block title %}View Inventory Database{% endblock %}
 
-    <body>
-        <div class="header">
-            <!-- Displays the page title. -->
-            <h1>Inventory Database</h1>
-        </div>
+{% block content %}
 
-    <div class="options">
-        <ul>
-            <!-- Takes the user to the login page. -->
-            <li>
-                <a href="/home_page">Log Out</a>
-            </li>
+<!-- Search input for the inventory database. -->
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
 
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
+<!-- Displays inventory database information. -->
+<div class="inventory">
+    <table>
+        <tr>
+            <th>Part Name</th>
+            <th>Part Number</th>
+            <th>Quantity</th>
+            <th>Condition</th>
+            <th>Vehicle Type</th>
+        </tr>
 
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-        </ul>
-    </div>
+        <!-- Access inventory data from the database and display it in the table. -->
+        {% for part in inventory_data %}
+        <tr>
+            <td>{{ part[0] }}</td>
+            <td>{{ part[1] }}</td>
+            <td>{{ part[2] }}</td>
+            <td>{{ part[3] }}</td>
+            <td>{{ part[4] }}</td>
+        </tr>
+        {% endfor %}
 
-    <div class="search">
-        <input type="text" placeholder="Search...">
-    </div>
+    </table>
+</div>
 
+<br>
 
-        <!-- displays inventory database information -->
-        <div class="inventory">
-            <table>
-                <tr>
-                    <th>Part Name</th>
-                    <th>Part Number</th>
-                    <th>Quantity</th>
-                    <th>Condition</th>
-                    <th>Vehicle Type</th>
-                </tr>
+<!-- Sends the user back to the inventory dashboard. -->
+<form class="view_button" action="/inventory_dashboard" method="GET">
+    <button type="submit">Back to Dashboard</button>
+</form>
 
-                <!-- access the inventory data from the database and display it in the table -->
-                {% for part in inventory_data %}
-
-                <tr>
-
-                    <!-- Displays the part name from the database. -->
-                    <td>{{ part[0] }}</td>
-
-                    <!-- Displays the part number from the database. -->
-                    <td>{{ part[1] }}</td>
-
-                    <!-- Displays the quantity from the database. -->
-                    <td>{{ part[2] }}</td>
-
-                    <!-- Displays the condition from the database. -->
-                    <td>{{ part[3] }}</td>
-
-                    <!-- Displays the vehicle type from the database. -->
-                    <td>{{ part[4] }}</td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-        </div>
-
-        <br>
-
-        <!-- Sends the user back to the application's homepage/dashboard. -->
-        <form class="view_button" action="/inventory_dashboard" method="GET">
-            <button type="submit">Back to Dashboard</button>
-        </form>
-
-    <footer>
-        <p>For support call 1-800-555-1234</p>
-    </footer>
-    
-    </body>
-</html>
+{% endblock %}

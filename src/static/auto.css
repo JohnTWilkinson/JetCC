@@ -259,7 +259,7 @@ form {
 .form {
     display: flex;
     justify-content: center;
-    margin: 5% 0;
+    margin: 5%;
 }
 
 .form form label {
@@ -276,6 +276,13 @@ form {
     vertical-align: middle;
 }
 
+.form form button {
+    display: block;
+    margin: 15px auto 0;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
 /* ============================================================
    CUSTOMER ENTRY / DASHBOARD FORM
    ============================================================ */
@@ -285,6 +292,7 @@ form {
     place-items: center;
     justify-content: center;
     min-height: 50vh;
+    padding: 50px;
 }
 
 .input form {
@@ -327,8 +335,9 @@ form {
 }
 
 .input form button {
-    display: inline-block;
-    margin: 15px 0 0;
+    display: block;
+    margin: 15px 0 0 50%;
+    transform: translateX(-50%);
     padding: 3px 8px;
     cursor: pointer;
 }
@@ -464,3 +473,53 @@ footer p {
         padding: 8px;
     }
 }
+
+/* ============================================================
+   FLASH MESSAGES 
+============================================================ */
+   
+/* Flash message container */
+.flash-messages {
+    width: 80%;
+    max-width: 600px;
+    margin: 15px auto;
+    text-align: center;
+}
+
+/* General flash message styling */
+.flash-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+}
+
+/* Error messages */
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Success messages */
+.flash-message.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Warning messages */
+.flash-message.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+/* Informational messages */
+.flash-message.info {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #b6effb;
+}
+

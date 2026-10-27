@@ -1,55 +1,32 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Login Page</title>
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% block title %}Login Page{% endblock %}
 
-    <body>
-        <div class="header">
-            <!-- Displays the application name. -->
-            <h1>Welcome to JETCC</h1>
+{% block content %}
 
-            <!-- Displays the wrench image. -->
-            <img src="../static/images/header_image.png"
-                 alt="wrench"
-                 class="header_image">
-        </div>
+<!-- Login form container. -->
+<div class="body">
+    <h2>Welcome back!</h2>
+    <h3>Please input your username and password</h3>
 
-        <!-- Navigation options. -->
-        <div class="options">
-            <ul>
-                <li><a href="/home_page">Home</a></li>
-                <li><a href="/create_page">Create new Account</a></li>
-            </ul>
-        </div>
+    <div class="form">
+        <!-- Submits the login information to Flask. -->
+        <form action="/login_page" method="POST">
 
-        <!-- Login form container. -->
-        <div class="body">
-            <h2>Welcome back!</h2>
-            <h3>Please input your username and password</h3>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
 
-            <div class="form">
-                <!-- Submits the login information to Flask. -->
-                <form action="/login_page" method="POST">
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
+            <br><br>
 
-                    <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
 
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
+            <br><br><br>
 
-                    <br><br><br>
+            <button type="submit">Submit</button>
 
-                    <button type="submit">Submit</button>
-                </form>
-            </div>
-        </div>
+        </form>
+    </div>
+</div>
 
-        <footer>
-            <p>For support call 1-800-555-1234</p>
-        </footer>
-    </body>
-</html>
+{% endblock %}
