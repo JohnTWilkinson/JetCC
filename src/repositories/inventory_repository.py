@@ -1,6 +1,5 @@
 #imports
 from sqlalchemy import Uuid, select
-from sqlalchemy.exc import SQLAlchemyError
 
 from database.database_engine import Session
 from db_models import Inventory
@@ -27,7 +26,7 @@ def search_inventory_parts_repo(part_name: str):
         if nameSearch != []:
             return session.scalars(nameSearch).all()
         else:
-            raise WrongFieldError("Failed to search inventory part by name") from e
+            raise WrongFieldError("Failed to search inventory part by name")
 
 # Updates the stored quantity for an existing inventory part in the database.
 def update_inventory_quantity_repo(id: Uuid, new_quantity: int):
@@ -44,7 +43,7 @@ def update_inventory_quantity_repo(id: Uuid, new_quantity: int):
         if part is None:
             raise WrongFieldError(f"No inventory part with id {part_id}")
 
-         #update the quantity
+        #update the quantity
         part.quantity = new_quantity
         session.commit()
 
@@ -56,4 +55,4 @@ def get_all_inventory_repo():
         if inventoryList != []:
             return session.scalars(inventoryList).all()
         else:
-            raise WrongFieldError("Failed to retrieve all inventory items") from e
+            raise WrongFieldError("Failed to retrieve all inventory items")
