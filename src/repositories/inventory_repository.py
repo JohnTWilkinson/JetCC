@@ -4,20 +4,19 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from database.database_engine import Session
 from db_models import Inventory
+from error_handling.error_main import ValidationError
 
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
 def get_inventory_part_by_id_repo(id: Uuid):
-    try:
-        #search by id
-        with Session() as session:
-            idSearch=select(Inventory).where(Inventory.id == id).order_by(Inventory.id)
-            
-            return session.scalars(idSearch).all()
-    except SQLAlchemyError as e:
-        # Raise a clearer error that can be caught in the service layer (flask router can catch it)
-        # The "from e" part is to keep the original error message in the traceback
-        raise RuntimeError("Failed to search inventory part by ID") from e
+    #search by id
+    with Session() as session:
+        idSearch=session.scalars(select(Inventory).where(Inventory.id == id).order_by(Inventory.id)).all()
+
+        if idSearch != []:
+            return idSearch
+        else:
+            raise ValidationError("Failed to search inventory part by ID")
 
 # Retrieves inventory parts matching the provided search criteria.
 def search_inventory_parts_repo(part_name: str):
