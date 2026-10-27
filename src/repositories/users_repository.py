@@ -6,6 +6,7 @@ from sqlalchemy import func, select
 
 from database.database_engine import Session
 from db_models import User, UserRole
+from error_handling.error_main import DuplicateError, ValidationError
 
 
 # Creates and stores a new user account in the database. Returns user ID
@@ -14,6 +15,10 @@ def add_user_repo(first_name:str, last_name:str, username:str, password_hash:str
     with Session() as session:
         user = User(first_name=first_name, last_name=last_name, 
                     username=username, password_hash=password_hash)
+        query= session.scalars(select(User).where(User.username==user.username)).all()
+        if query == []:
+            raise DuplicateError("User is already in the database")
+        
         session.add(user)            
         session.commit()
     return user.id
@@ -74,7 +79,7 @@ def set_user_roles_repo(roleNames:list[str], username:str):
         #pull up the user
         user=session.scalar(select(User).where(User.username==username))
         if user is None:
-            raise ValueError("User does not exist")
+            raise ValidationError("User does not exist")
 
         #pull up the role 
         roles = session.scalars(select(UserRole).where(UserRole.role_name.in_(requested_roles))).all()
@@ -83,7 +88,7 @@ def set_user_roles_repo(roleNames:list[str], username:str):
         roles_needed = requested_roles - current_roles
         
         if roles_needed:
-            raise ValueError("Role not found")
+            raise ValidationError("Role not found")
 
         #assign the role to the user
         user.roles= list(roles)
@@ -94,11 +99,11 @@ def add_user_role_repo(newRole:str, id:UUID) -> bool:
     with Session() as session:
         user=session.scalar(select(User).where(User.id==id))
         if user is None:
-            raise ValueError("User could not be found")
+            raise ValidationError("User could not be found")
 
         role = session.scalar(select(UserRole).where(UserRole.role_name==newRole))
         if role is None:
-            raise ValueError("Role not found")
+            raise ValidationError("Role doesn't exist")
 
         if role in user.roles:
             return False
