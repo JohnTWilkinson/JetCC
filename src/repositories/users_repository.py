@@ -1,21 +1,27 @@
 #from's and imports
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy import select
+from collections.abc import Sequence
+from uuid import UUID
+
+from sqlalchemy import func, select
+
 from database.database_engine import Session
 from db_models import User, UserRole
-from uuid import UUID
-from collections.abc import Sequence
+from error_handling.error_main import DuplicateError, ValidationError
 
 
-# Creates and stores a new user account in the database.
+# Creates and stores a new user account in the database. Returns user ID
 # TODO: Add in error handling
-def add_user_repo(first_name:str, last_name:str, username:str, password:str) -> None:
+def add_user_repo(first_name:str, last_name:str, username:str, password_hash:str) -> UUID:
     with Session() as session:
-        #create user variable
         user = User(first_name=first_name, last_name=last_name, 
-                    username=username, password_hash=password)
+                    username=username, password_hash=password_hash)
+        query= session.scalars(select(User).where(User.username==user.username)).all()
+        if query == []:
+            raise DuplicateError("User is already in the database")
+        
         session.add(user)            
         session.commit()
+    return user.id
 
 
 # Retrieves a user account using the user first name, last name, username or role it will return none
@@ -36,11 +42,17 @@ def search_user_repo(firstName:str|None=None, lastName:str|None=None, username:s
 
             return session.scalars(query).all()   
 
-def user_login_repo(username:str):
+# Return a list of all users
+def list_all_users() -> Sequence[User]:
+    with Session() as session:
+        return session.scalars(select(User)).all()
+
+def user_login_repo(username:str) -> User | None:
     with Session() as session:
         user=session.scalar(select(User).where(User.username==username))
         if user is None:
             raise ValueError("User does not exist")
+    return user
 
 
 # Removes or disables a user account according to the account-removal behavior implemented by the application.
@@ -59,33 +71,39 @@ def delete_user_repo(id:UUID) -> bool:
 
 
 # Stores or replaces the role assignments associated with a specific user.
-def set_user_roles_repo(newRole:str, username:str) -> bool:
+def set_user_roles_repo(roleNames:list[str], username:str):
+
+    requested_roles=set(roleNames)
+    
     with Session() as session:
         #pull up the user
         user=session.scalar(select(User).where(User.username==username))
         if user is None:
-            raise ValueError("User does not exist")
+            raise ValidationError("User does not exist")
 
         #pull up the role 
-        role = session.scalar(select(UserRole).where(UserRole.role_name ==newRole))
-        if role is None:
-            raise ValueError("Role not found")
+        roles = session.scalars(select(UserRole).where(UserRole.role_name.in_(requested_roles))).all()
+        
+        current_roles = {role.role_name for role in roles}
+        roles_needed = requested_roles - current_roles
+        
+        if roles_needed:
+            raise ValidationError("Role not found")
 
         #assign the role to the user
-        user.roles=[role]
+        user.roles= list(roles)
         session.commit()
-        return True
 
 # Add role to user returns true if the role was added otherwise returns false or an error
 def add_user_role_repo(newRole:str, id:UUID) -> bool:
     with Session() as session:
         user=session.scalar(select(User).where(User.id==id))
         if user is None:
-            raise ValueError("User could not be found")
+            raise ValidationError("User could not be found")
 
         role = session.scalar(select(UserRole).where(UserRole.role_name==newRole))
         if role is None:
-            raise ValueError("Role not found")
+            raise ValidationError("Role doesn't exist")
 
         if role in user.roles:
             return False
@@ -95,9 +113,20 @@ def add_user_role_repo(newRole:str, id:UUID) -> bool:
         return True
 
 # Retrieves the roles available for assignment to users.
-def list_roles_repo():
-    pass
+def list_user_roles_repo(id:UUID) -> Sequence[UserRole] | None:
+    with Session() as session:
+        user=session.scalar(select(User).where(User.id==id))
+        if user is None:
+            return None #Replace with error handling
+        else:
+            return user.roles
 
-# Returns the number of users assigned to a particular role and can be used to determine whether removing an Administrator would leave the system without administrative access.
-def count_users_by_role_repo():
-    pass
+# Returns the number of users assigned to a particular role.
+def count_users_in_role_repo(role:str) -> int | None:
+    with Session() as session:
+        num_users =session.scalar(select(func.count(User.id)).select(User).where(User.roles==role))
+        if not num_users:
+            return None # TODO add in error handling here
+        else:
+            return num_users
+        

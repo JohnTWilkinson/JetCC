@@ -1,6 +1,7 @@
 import datetime
 import uuid
 from typing import TYPE_CHECKING
+
 from . import junction_table_models
 
 if TYPE_CHECKING:
@@ -8,11 +9,12 @@ if TYPE_CHECKING:
     from .work_orders import WorkOrder
 
 #Imports
-from sqlalchemy import String, Uuid, DateTime,Boolean
+from sqlalchemy import Boolean, DateTime, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from .base import Base
-from typing import List
+
 
 class User(Base):
     __tablename__: str= 'users'
@@ -43,8 +45,8 @@ class User(Base):
     date_inactive_at: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     #Relationships
-    work_orders_created: Mapped[List['WorkOrder']] = relationship(back_populates='created_by')
-    roles: Mapped[List['UserRole']] = relationship(
+    work_orders_created: Mapped[list['WorkOrder']] = relationship(back_populates='created_by')
+    roles: Mapped[list['UserRole']] = relationship(
         secondary=junction_table_models.role_user_table,
         back_populates='users'
     )

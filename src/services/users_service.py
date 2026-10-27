@@ -1,8 +1,13 @@
+from uuid import UUID
+
+from werkzeug.security import check_password_hash, generate_password_hash
+
 import repositories.users_repository as ur
-from werkzeug.security import check_password_hash
 from db_models import User
 
+
 # Validates a user's login credentials, retrieves their assigned roles and permissions, and allows access when authentication is successful.
+# Function calls a user and then the service checks the password hash against the password.
 def login_user(username:str, password:str|None=None) -> User |None:
     if not username or not password:
         return None
@@ -18,13 +23,12 @@ def login_user(username:str, password:str|None=None) -> User |None:
     return user
 
 
-# Validates new-user information, protects the user's password, creates the account, and coordinates assignment of the user's initial role or roles.
-def add_user(firstName:str, lastName:str, username:str, password:str):
-    user=ur.add_user_repo(first_name=firstName, last_name=lastName,username=username,password=password)
-    if user is True:
-        return True
-    else:
-        return False
+# Validates new-user information, protects the user's password, creates the account, and returns the users id.
+def add_user(firstName:str, lastName:str, username:str, password:str) -> UUID:
+    password_hash=generate_password_hash(password)
+    user=ur.add_user_repo(first_name=firstName, last_name=lastName,username=username,password_hash=password_hash)
+    return user
+
 
 # Verifies that the user may be removed without causing an administrative lockout and coordinates removal or disabling of the account.
 def remove_user():

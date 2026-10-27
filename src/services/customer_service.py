@@ -1,5 +1,6 @@
 import repositories.customer_repository as cr
-import error_handling.error_main as em
+
+
 # Validates customer information and coordinates the creation of a new customer record.
 def add_customer(first_name:str,last_name:str, email:str, phone_number:str):
     #See if customer username exists

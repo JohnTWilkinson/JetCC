@@ -1,17 +1,33 @@
 #imports and from
+from sqlalchemy import Uuid
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy import select
-from database.database_engine import Session
-from db_models import equipment
 
+from database.database_engine import Session
+from db_models import Equipment
+from error_handling.error_main import *
 
 
 # Creates and stores a new equipment record in the database with its customer relationship.
-def add_equipment_repo():
-    pass
+def add_equipment_repo(customer_id:Uuid):
+    #addEquipment
+    with Session() as session:
+        # Add the equipment to the database
+        addEquipment = Equipment(customer_id=customer_id)
+
+        session.add(addEquipment)
+
+        session.flush()
+        session.commit()
+            
+        addEquipment_id = addEquipment.id
+
+        if addEquipment != []:
+            return addEquipment_id
+        else:
+            raise DuplicateError("Failed to add equipment") from e
 
 # Retrieves a single equipment record using its unique equipment ID, including the information needed to review its relationships.
-def get_equipment_by_id_repo():
+def get_equipment_by_id_repo(id:Uuid):
     pass
 
 # Retrieves equipment records matching the provided search criteria.
