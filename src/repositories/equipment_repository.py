@@ -27,13 +27,13 @@ def add_equipment_repo(customer_id:Uuid):
             raise DuplicateError("Failed to add equipment") from e
 
 # Retrieves a single equipment record using its unique equipment ID, including the information needed to review its relationships.
-def get_equipment_by_id_repo(id:Uuid):
+def get_equipment_by_id_repo(model:str|None=None, year:str/None=None, vin:str/None=None):
     pass
 
 # Retrieves equipment records matching the provided search criteria.
-def search_equipment_repo():
+def search_equipment_repo(id:Uuid):
     pass
 
 # Deletes an equipment record from the database after the service layer has determined that removal is permitted
-def delete_equipment():
+def delete_equipment(id:Uuid):
     pass
