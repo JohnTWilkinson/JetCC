@@ -1,5 +1,6 @@
 import enum
 
+
 class PreferredContactMethod(str, enum.Enum):
     EMAIL='Email'
     HOME_PHONE='Home_Phone'
