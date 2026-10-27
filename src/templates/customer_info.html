@@ -1,147 +1,81 @@
-# Customer info page
 
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>Customer Info</title>
+{% block title %}Customer Info{% endblock %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% block content %}
 
+<!-- Customer information form. -->
+<div class="input">
+    <form action="/add_customer" method="POST">
 
-    <body>
+        <br>
+        <br>
 
-        <!-- -----------------------------------------------------------
-             HEADER
-             -----------------------------------------------------------
-
-             Displays the dashboard title and header image.
-        ------------------------------------------------------------ -->
-
-        <div class="header">
-
-            <!-- Displays the title of the inventory dashboard. -->
-            <h1>Welcome to the Dashboard</h1>
-
-            <!-- Displays the wrench image from the static image folder. -->
-            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
-
-        </div>
-
-
-        <!-- -----------------------------------------------------------
-             NAVIGATION
-             -----------------------------------------------------------
-
-             Provides a link for returning to the application's
-             homepage.
-        ------------------------------------------------------------ -->
-
-        <div class="options">
-
-            <ul>
-
-                            <li>
-                <a href="/auto_repair_website">Log Out</a>
-            </li>
-
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
-
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-
-            </ul>
-
-        </div>
-
-
-        <div class="input">
-
-            <!-- Sends inventory information to the /add_part route. -->
-            <form action="/add_customer" method="POST">
-
-                <br>
-                <br>
-
-                <p>Customer Name:</p>
-                <label for="name">First Name</label>
-                <input type="text" name="customer_name_first" required placeholder=" ex. John">
-                <label for="name">Last Name</label>
-                <input type="text" name="customer_name_last" required placeholder=" ex. Doe">
-
-                <br>
-                <br>
-
-                <label for="phone">Customer Phone Number:</label>
-                <input type="tel" name="customer_number" required placeholder=" ex. +1-800-555-1234" pattern="[0-9]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}">
-
-                <br>
-                <br>
-
-                <label for="email">Customer Email:</label>
-                <input type="email" name="customer_email" required  placeholder=" ex. email@gmail.com" >
-
-                <br>
-                <br>
-
-                <label for="address">Customer Address:</label>
-                <input type="text" name="customer_address_street" required placeholder=" ex. 123 Street Name"> 
-                <input type="customer_address_city" required placeholder="City Name">
-                <input type="text" name="customer_address_state" required placeholder="State Name"> 
-                <input type="number" name="customer_address_zip" required placeholder="Area Code">
-
-                <br>
-                <br>
-
-                <label for="address">Secondary Address</label>
-                <input type="text" name="customer_address_second" placeholder=" ex. Apt 123">
-
-                <br>
-                <br>
-
-                <!-- Submits the inventory information to Flask. -->
-                <button type="submit">Add Customer</button>
-
-            </form>
-
-        </div>
+        <p>Customer Name:</p>
 
         <br>
 
-        <!-- Sends the user to the /view_inventory route. -->
-        <form class="view_button" action="/" method="GET">
+        <label for="customer_name_first">First Name</label>
+        <input type="text" id="customer_name_first" name="customer_name_first"
+               required placeholder=" ex. John">
 
-            <!-- Opens the inventory database view. -->
-            <button type="submit">View Customers</button>
+        <label for="customer_name_last">Last Name</label>
+        <input type="text" id="customer_name_last" name="customer_name_last"
+               required placeholder=" ex. Doe">
 
-        </form>
+        <br>
+        <br>
 
-    </body>
+        <label for="customer_number">Customer Phone Number:</label>
+        <input type="tel" id="customer_number" name="customer_number"
+               required placeholder=" ex. 1-800-555-1234"
+               pattern="[0-9]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}">
 
+        <br>
+        <br>
 
-    <!-- ---------------------------------------------------------------
-         FOOTER
-         ---------------------------------------------------------------
+        <label for="customer_email">Customer Email:</label>
+        <input type="email" id="customer_email" name="customer_email"
+               required placeholder=" ex. email@gmail.com">
 
-         Displays the application's support phone number.
-    ---------------------------------------------------------------- -->
+        <br>
+        <br>
 
-    <footer>
+        <label for="customer_address_street">Customer Address:</label>
+        <input type="text" id="customer_address_street" name="customer_address_street"
+               required placeholder=" ex. 123 Street Name">
 
-        <p>For support call 1-800-555-1234</p>
+        <input type="text" id="customer_address_city" name="customer_address_city"
+               required placeholder="City Name">
 
-    </footer>
+        <input type="text" id="customer_address_state" name="customer_address_state"
+               required placeholder="State Name">
 
-</html>
+        <input type="number" id="customer_address_zip" name="customer_address_zip"
+               required placeholder="ZIP Code">
+
+        <br>
+        <br>
+
+        <label for="customer_address_second">Secondary Address</label>
+        <input type="text" id="customer_address_second" name="customer_address_second"
+               placeholder=" ex. Apt 123">
+
+        <br>
+        <br>
+
+        <!-- Submits customer information to Flask. -->
+        <button type="submit">Add Customer</button>
+
+    </form>
+</div>
+
+<br>
+
+<!-- Opens the customer database view. -->
+<form class="view_button" action="/view_customer_db" method="GET">
+    <button type="submit">View Customers</button>
+</form>
+
+{% endblock %}

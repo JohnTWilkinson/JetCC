@@ -1,159 +1,47 @@
-<!DOCTYPE html>
-<html>
 
-    <head>
+{% extends "base.html" %}
 
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>View Equipment Database</title>
+{% block title %}View Equipment Database{% endblock %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
+{% block content %}
 
-    </head>
+<!-- Search input for the equipment database. -->
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
 
+<!-- Displays equipment database information. -->
+<div class="inventory">
 
-    <body>
+    <table>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Equipment Number</th>
+            <th>Equipment Condition</th>
+            <th>Equipment Notes</th>
+        </tr>
 
-        <!-- -----------------------------------------------------------
-             HEADER
-             -----------------------------------------------------------
+        <!-- Access equipment data from the database and display it in the table. -->
+        {% for equipment in equipment_data %}
 
-             Displays the title of the inventory database page.
-        ------------------------------------------------------------ -->
+        <tr>
+            <td>{{ equipment[0] }}</td>
+            <td>{{ equipment[1] }}</td>
+            <td>{{ equipment[2] }}</td>
+            <td>{{ equipment[3] }}</td>
+        </tr>
 
-        <div class="header">
+        {% endfor %}
 
-            <!-- Displays the page title. -->
-            <h1>Equipment Database</h1>
+    </table>
 
-        </div>
+</div>
 
-    <div class="options">
-        <ul>
-            <!-- Takes the user to the login page. -->
-            <li>
-                <a href="/auto_repair_website">Log Out</a>
-            </li>
+<br>
 
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
+<!-- Sends the user back to the inventory dashboard. -->
+<form class="view_button" action="/inventory_dashboard" method="GET">
+    <button type="submit">Back to Dashboard</button>
+</form>
 
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-        </ul>
-    </div>
-
-    <div class="search">
-        <input type="text" placeholder="Search...">
-    </div>
-
-        <!-- -----------------------------------------------------------
-             INVENTORY TABLE
-             -----------------------------------------------------------
-
-             Displays inventory records retrieved from the
-             auto_parts_inventory table in inventory.db.
-
-             The inventory_data variable is passed to this template
-             by the /view_inventory route in inventory.py.
-        ------------------------------------------------------------ -->
-
-        <div class="inventory">
-
-            <table>
-
-                <!-- ---------------------------------------------------
-                     TABLE HEADINGS
-                     ---------------------------------------------------
-
-                     Defines the columns used to organize the inventory
-                     information.
-                ---------------------------------------------------- -->
-
-                <tr>
-                    <th>Equipment ID</th>
-                    <th>Equipment Number</th>
-                    <th>Equipment Condition</th>
-                    <th>Equipment Notes</th>
-                </tr>
-
-
-                <!-- ---------------------------------------------------
-                     INVENTORY RECORDS
-                     ---------------------------------------------------
-
-                     Loops through each inventory record returned from
-                     the SQLite database.
-
-                     Each "part" represents one row from the
-                     auto_parts_inventory table.
-                ---------------------------------------------------- -->
-
-                {% for equipment in equipment_data %}
-
-                <tr>
-
-                    <!-- Displays the equipment ID from the database. -->
-                    <td>{{ equipment[0] }}</td>
-
-                    <!-- Displays the equipment number from the database. -->
-                    <td>{{ equipment[1] }}</td>
-
-                    <!-- Displays the equipment condition from the database. -->
-                    <td>{{ equipment[2] }}</td>
-
-                    <!-- Displays the equipment notes from the database. -->
-                    <td>{{ equipment[3] }}</td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
-
-
-        <!-- -----------------------------------------------------------
-             RETURN TO DASHBOARD
-             -----------------------------------------------------------
-
-             Provides a button for returning to the inventory dashboard
-             where the user can add additional inventory.
-        ------------------------------------------------------------ -->
-
-        <br>
-
-        <!-- Sends the user back to the application's homepage/dashboard. -->
-        <form class="view_button" action="/inventory_dashboard" method="GET">
-
-            <button type="submit">Back to Dashboard</button>
-
-        </form>
-
-    </body>
-
-
-    <!-- ---------------------------------------------------------------
-         FOOTER
-         ---------------------------------------------------------------
-
-         Displays the application's support phone number.
-    ---------------------------------------------------------------- -->
-
-    <footer>
-
-        <p>For support call 1-800-555-1234</p>
-
-    </footer>
-
-
-</html>
+{% endblock %}
