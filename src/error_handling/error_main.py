@@ -1,21 +1,16 @@
 class AppError(Exception):
-    def __init__(self, code, message, field=None):
+    def __init__(self, message):
         super().__init__(message)
-        self.code = code
         self.message = message
-        self.field = field
 
+# No input or incorrect input into a field(logic error as well)
+class WrongFieldError(AppError):
+    pass
+
+# wrong password, wrong username and so on
 class ValidationError(AppError):
-    status_code = 400
+    pass
 
-
-class NotFoundError(AppError):
-    status_code = 404
-
-
-class ConflictError(AppError):
-    status_code = 409
-
-
-class BusinessRuleError(AppError):
-    status_code = 422
+# it already exists in the database
+class DuplicateError(AppError):
+    pass
