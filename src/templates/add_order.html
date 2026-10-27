@@ -1,150 +1,49 @@
-<!DOCTYPE html>
-<html>
 
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>Add Order Dashboard</title>
+{% extends "base.html" %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
+{% block title %}Add Order Dashboard{% endblock %}
 
+{% block content %}
 
-    <body>
+<!-- Order information form. -->
+<div class="input">
+    <form action="/add_part" method="POST">
 
-        <!-- -----------------------------------------------------------
-             HEADER
-             -----------------------------------------------------------
-
-             Displays the dashboard title and header image.
-        ------------------------------------------------------------ -->
-
-        <div class="header">
-
-            <!-- Displays the title of the inventory dashboard. -->
-            <h1>Welcome to the Dashboard</h1>
-
-            <!-- Displays the wrench image from the static image folder. -->
-            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
-
-        </div>
-
-
-        <!-- -----------------------------------------------------------
-             NAVIGATION
-             -----------------------------------------------------------
-
-             Provides a link for returning to the application's
-             homepage.
-        ------------------------------------------------------------ -->
-
-        <div class="options">
-
-            <ul>
-
-                            <li>
-                <a href="/auto_repair_website">Log Out</a>
-            </li>
-
-            <!-- Services dropdown -->
-            <li class="dropdown">
-                <a href="/create_page">Services</a>
-
-                <div class="dropdown_content">
-                    <a href="/inventory_dashboard">Inventory Dashboard</a>
-                    <a href="/view_database">View Database</a>
-                    <a href="/customer_dashboard">Customer Dashboard</a>
-                    <a href="/orders_dashboard">Orders Dashboard</a>
-                    <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                    <a href="/equipment_dashboard">Equipment Dashboard</a>
-                </div>
-            </li>
-
-            </ul>
-
-        </div>
-
-
-        <!-- -----------------------------------------------------------
-             ADD INVENTORY FORM
-             -----------------------------------------------------------
-
-             Collects information about an auto part and sends the
-             submitted information to the /add_part route in
-             inventory.py.
-
-             The form uses POST because the submitted information will
-             be inserted into the inventory database.
-        ------------------------------------------------------------ -->
-
-        <div class="input">
-
-            <!-- Sends inventory information to the /add_part route. -->
-            <form action="/add_part" method="POST">
-
-                <!-- Part name input. -->
-                <p>Order Number:</p>
-                <input type="text" name="order_number"required>
-
-                <br>
-
-                <!-- Part serial number input. -->
-                <p>Order Contents:</p>
-                <input type="text" name="order_contents" required>
-
-                <br>
-
-                <!-- Order status input. -->
-                <p>Order Status:</p>
-                <select required>
-                    <option value="" disabled selected hidden>Select a status</option>
-                    <option value ="CREATED">Created</option>
-                    <option value="PENDING">Pending</option>
-                    <option value="SHIPPED">Shipped</option>
-                    <option value="DELIVERED">Delivered</option>
-                    <option value="RECEIVED">Received</option>
-                    <option value="COMPLETED">Completed</option>
-                </select>
-
-                <p>Notes:</p>
-                <input type="text" name="notes">
-
-                <br>
-                <br>
-
-
-                <!-- Submits the inventory information to Flask. -->
-                <button type="submit">Add/Update Order</button>
-
-            </form>
-
-        </div>
-
+        <p>Order Number:</p>
 
         <br>
 
-        <!-- Sends the user to the /view_inventory route. -->
-        <form class="view_button" action="/view_order_db" method="GET">
+        <input type="text" name="order_number" required>
 
-            <!-- Opens the inventory database view. -->
-            <button type="submit">View Order Database</button>
+        <p>Order Contents:</p>
+        <input type="text" name="order_contents" required>
 
-        </form>
+        <p>Order Status:</p>
+        <select name="order_status" required>
+            <option value="" disabled selected hidden>Select a status</option>
+            <option value="CREATED">Created</option>
+            <option value="PENDING">Pending</option>
+            <option value="SHIPPED">Shipped</option>
+            <option value="DELIVERED">Delivered</option>
+            <option value="RECEIVED">Received</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
 
-    </body>
+        <p>Notes:</p>
+        <input type="text" name="notes">
 
+        <br>
 
-    <!-- ---------------------------------------------------------------
-         FOOTER
-         ---------------------------------------------------------------
+        <button type="submit">Add/Update Order</button>
 
-         Displays the application's support phone number.
-    ---------------------------------------------------------------- -->
+    </form>
+</div>
 
-    <footer>
+<br>
 
-        <p>For support call 1-800-555-1234</p>
+<!-- Opens the orders database view. -->
+<form class="view_button" action="/view_order_db" method="GET">
+    <button type="submit">View Order Database</button>
+</form>
 
-    </footer>
-
-</html>
+{% endblock %}

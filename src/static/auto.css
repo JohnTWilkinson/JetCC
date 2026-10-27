@@ -1,39 +1,33 @@
+
 /* ============================================================
    GENERAL PAGE
    ============================================================ */
 
 html, body {
-    height: 100%;
-    margin: 0;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    background: radial-gradient(circle, #3b3b3b, black);
+    min-height: 100%;
     margin: 0;
     padding: 0;
 }
 
-.page {
-    margin-bottom: 20%;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle, #3b3b3b, black);
 }
 
 /* ============================================================
    HEADINGS
    ============================================================ */
 
-h2 {
+h2, h3 {
     font-family: 'Courier New', Courier, monospace;
     text-align: center;
     font-weight: 500;
-    color: white;
-}
-
-h3 {
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 500;
-    text-align: center;
     color: white;
 }
 
@@ -64,15 +58,24 @@ a {
     margin: 0;
     padding: 5px;
     color: white;
-    border: 1px solid black;
+    border: none;
     gap: 1%;
+}
+
+.header h1 {
+    margin: 0.67em 0;
 }
 
 .header_image {
     width: 70px;
     height: 70px;
+    object-fit: contain;
+    display: block;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
     mix-blend-mode: screen;
-    background: linear-gradient(180deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
 }
 
 /* ============================================================
@@ -86,31 +89,27 @@ a {
     padding: 0;
     border: 1px solid black;
     background: linear-gradient(90deg, #242424 0%, #818589 25%, silver 48%, silver 52%, #818589 75%, #242424 100%);
-    height: 55px;
+    min-height: 55px;
+    box-sizing: border-box;
     position: relative;
     z-index: 1000;
 }
 
-/* Main navigation list */
-
 .options ul {
     display: flex;
+    justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* Main navigation list items */
-
 .options > ul > li {
-    list-style: none;
     margin: 0;
     padding: 0;
     position: relative;
 }
-
-/* Navigation links */
 
 .options > ul > li > a {
     display: block;
@@ -122,33 +121,18 @@ a {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Navigation hover */
-
 .options > ul > li > a:hover {
     background-color: #333;
     color: white;
 }
 
-
 /* ============================================================
    SERVICES DROPDOWN
    ============================================================ */
 
-/*
-   The dropdown is positioned relative to the Services
-   navigation item.
-*/
-
 .dropdown {
     position: relative;
 }
-
-/*
-   Dropdown menu.
-
-   display: none means it is hidden until the user
-   hovers over Services.
-*/
 
 .dropdown_content {
     display: none;
@@ -157,7 +141,9 @@ a {
     left: 50%;
     transform: translateX(-50%);
     width: 500px;
+    max-width: 90vw;
     padding: 20px;
+    box-sizing: border-box;
     background-color: white;
     border: 1px solid #dddddd;
     border-radius: 0 0 5px 5px;
@@ -165,18 +151,9 @@ a {
     z-index: 2000;
 }
 
-/*
-   This makes the dropdown appear when
-   the mouse is over Services.
-*/
-
 .dropdown:hover .dropdown_content {
     display: block;
 }
-
-/* ============================================================
-   DROPDOWN LINKS
-   ============================================================ */
 
 .dropdown_content a {
     display: block;
@@ -192,29 +169,24 @@ a {
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/*
-   Remove the border from the final dropdown item.
-*/
-
 .dropdown_content a:last-child {
     border-bottom: none;
 }
-
-/*
-   Dropdown hover effect.
-*/
 
 .dropdown_content a:hover {
     background-color: #eeeeee;
     color: #c45500;
 }
 
+/* ============================================================
+   SEARCH
+   ============================================================ */
+
 .search {
-    
     background-color: whitesmoke;
 }
 
-.search input[type=text] {
+.search input[type="text"] {
     padding: 5px;
     margin: 10px;
     border: none;
@@ -228,29 +200,55 @@ a {
 img {
     max-width: 100%;
     height: auto;
-    display: block;
-    justify-content: center;
-    align-items: center;
 }
 
 /* ============================================================
-   MAIN BODY IMAGE
+   LANDING PAGE
    ============================================================ */
+
+.page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+}
 
 .body_image {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 5%;
-    margin-bottom: 11.5%;
-    margin-left: 10%;
-    margin-right: 10%;
+    width: 80%;
+    max-width: 1000px;
+    margin: 10%;
+    padding: 0;
     box-shadow: 2px 2px 30px 2px white;
     background-color: black;
 }
 
+.body_image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
 /* ============================================================
-   FORMS
+   GENERAL BODY CONTENT
+   ============================================================ */
+
+.body {
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: 50px;
+    color: white;
+}
+
+/* ============================================================
+   GENERAL FORMS
    ============================================================ */
 
 form {
@@ -259,27 +257,111 @@ form {
 }
 
 .form {
-    justify-content: center;
     display: flex;
-    margin: 15%;
+    justify-content: center;
+    margin: 5%;
 }
 
-.body {
-    margin: auto;
-    padding: 50px;
+.form form label {
+    display: inline-block;
+    min-width: 100px;
 }
+
+.form form input {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 200px;
+    max-width: 100%;
+    padding: 6px;
+    vertical-align: middle;
+}
+
+.form form button {
+    display: block;
+    margin: 15px auto 0;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+/* ============================================================
+   CUSTOMER ENTRY / DASHBOARD FORM
+   ============================================================ */
 
 .input {
     display: grid;
     place-items: center;
     justify-content: center;
     min-height: 50vh;
+    padding: 50px;
 }
+
+.input form {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: white;
+}
+
+.input form label {
+    display: inline-block;
+    width: auto;
+    min-width: 0;
+    margin: 10px 10px 10px 0;
+    vertical-align: middle;
+}
+
+.input form p {
+    width: 100%;
+    margin: 10px 0;
+    text-align: left;
+    color: white;
+}
+
+.input form input,
+.input form select,
+.input form textarea {
+    display: inline-block;
+    width: 210px;
+    max-width: 100%;
+    margin: 5px 8px 5px 0;
+    padding: 5px 7px;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.input form button {
+    display: block;
+    margin: 15px 0 0 50%;
+    transform: translateX(-50%);
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+/* ============================================================
+   VIEW DATABASE BUTTON
+   ============================================================ */
 
 .view_button {
     display: grid;
     place-items: center;
-    padding-bottom: 200px;
+    padding-bottom: 50px;
+}
+
+.view_button form {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.view_button button,
+.view_button input[type="submit"] {
+    padding: 3px 8px;
+    cursor: pointer;
 }
 
 /* ============================================================
@@ -290,14 +372,11 @@ table {
     background-color: white;
     border-collapse: collapse;
     width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 5%;
-    margin-bottom: 5%;
+    margin: 5% auto;
+    color: black;
 }
 
-th,
-td {
+th, td {
     border: 1px solid black;
     padding: 10px;
     text-align: left;
@@ -316,14 +395,131 @@ tr {
    ============================================================ */
 
 footer {
-    position: fixed;
+    position: static;
+    margin-top: auto;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
     text-align: center;
-    padding: 20px;
+    padding: 35px;
     font-family: 'Courier New', Courier, monospace;
     font-weight: 800;
     background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
     color: white;
-    right: 0;
-    left: 0;
-    bottom: 0;
 }
+
+footer p {
+    margin: 0;
+}
+
+/* ============================================================
+   SMALL SCREENS
+   ============================================================ */
+
+@media (max-width: 500px) {
+    .page {
+        padding: 15px;
+    }
+
+    .body_image {
+        width: 100%;
+    }
+
+    .body {
+        padding: 20px;
+    }
+
+    .form {
+        margin: 10% 0;
+    }
+
+    .form form label {
+        min-width: 85px;
+    }
+
+    .form form input {
+        width: 160px;
+    }
+
+    .options > ul > li > a {
+        padding: 15px 12px;
+    }
+
+    .input {
+        padding: 20px 15px;
+    }
+
+    .input form input,
+    .input form select,
+    .input form textarea {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .dropdown_content {
+        width: 300px;
+    }
+
+    .view_button {
+        padding-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+
+/* ============================================================
+   FLASH MESSAGES 
+============================================================ */
+   
+/* Flash message container */
+.flash-messages {
+    width: 80%;
+    max-width: 600px;
+    margin: 15px auto;
+    text-align: center;
+}
+
+/* General flash message styling */
+.flash-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+}
+
+/* Error messages */
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Success messages */
+.flash-message.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Warning messages */
+.flash-message.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+/* Informational messages */
+.flash-message.info {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #b6effb;
+}
+
