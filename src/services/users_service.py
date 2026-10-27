@@ -1,19 +1,22 @@
 import repositories.users_repository as ur
+from werkzeug.security import check_password_hash
+from db_models import User
 
 # Validates a user's login credentials, retrieves their assigned roles and permissions, and allows access when authentication is successful.
-def login_user(username:str, password:str|None=None) -> bool |None:
-    if password == None:
+def login_user(username:str, password:str|None=None) -> User |None:
+    if not username or not password:
         return None
-    user=ur.user_login_repo(username=username,password=password)
-    if user is True:
-        return True
-    else:
-        return False
-    pass
+    
+    user=ur.user_login_repo(username=username)
 
-# Ends the user's current authenticated session and removes access to protected application functions under that session.
-def logout_user():
-    pass
+    if user is None:
+        return None
+    if check_password_hash(user.password_hash,password) is False:
+        return None
+    if user.is_active is False:
+        return None
+    return user
+
 
 # Validates new-user information, protects the user's password, creates the account, and coordinates assignment of the user's initial role or roles.
 def add_user(firstName:str, lastName:str, username:str, password:str):
