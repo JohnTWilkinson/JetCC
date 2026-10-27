@@ -28,10 +28,6 @@ def add_work_order_repo(customer_complaint: str, equipement_id: Uuid):
         else:
             raise DuplicateError("Failed to add work order") from e
 
-# Retrieves a single work order using its unique work order ID.
-def get_work_order_by_id_repo():
-    #getting a work order by id
-    pass
 
 # Retrieves one or more work orders that match the provided search or filter criteria.
 def search_work_orders_repo(equipment):
@@ -45,7 +41,7 @@ def search_work_orders_repo(equipment):
             raise WrongFieldError("Failed to search work order") from e
     
 # Saves changes made to an existing work order record in the database.%
-def update_work_order_repo():
-
+def update_work_order_repo(id:Uuid,status, priority, customer_complaint, diagnosis, reoair_notes):
+    #ONly id is required
     #update work order information
     pass
