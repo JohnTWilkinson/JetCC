@@ -12,11 +12,15 @@
 # render_template displays HTML pages.
 # request retrieves information submitted through HTML forms.
 # redirect sends the user to another route after successful login.
-from flask import render_template, request, redirect, Blueprint
+import os
+
+from flask import render_template, request, redirect, Blueprint, url_for, flash
 
 # Imports the SQLite library so the application can communicate with
 # the users.db database.
-import sqlite3
+import sqlite3, os
+
+from psutil import users
 
 # Imports the shared Flask application from app.py.
 # This allows this module to register its routes with the main Flask
@@ -40,8 +44,10 @@ def login():
     if request.method == 'GET':
         return render_template('login_page.html')
 
+    DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'users.db')
+    
     # Opens a connection to the SQLite database that stores user accounts.
-    connect = sqlite3.connect('users.db')
+    connect = sqlite3.connect(DB_PATH)
 
     # Creates a cursor that allows SQL commands to be executed against
     # the users database.
@@ -75,7 +81,7 @@ def login():
 
         # Displays a message in the terminal indicating that the
         # submitted username was not found.
-        print("Username does not exist. Please check your spelling or create a new account.")
+        flash("Username does not exist. Please check your spelling or create a new account.", "error")
 
         # Closes the database connection before returning the response.
         connect.close()
