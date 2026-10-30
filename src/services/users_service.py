@@ -26,6 +26,14 @@ def add_user(firstName:str, lastName:str, username:str, password:str):
     else:
         return False
 
+# Takes a user id (string) as input, and returns either:
+#   - A User with the selected ID
+#   - None if a user isn't found in the database
+# Will raise an AppError if multiple ids were found
+def get_user_by_id(user_id: str):
+    return ur.get_user_by_id_repo(user_id)
+
+
 # Verifies that the user may be removed without causing an administrative lockout and coordinates removal or disabling of the account.
 def remove_user():
     pass
