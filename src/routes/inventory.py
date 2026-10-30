@@ -17,6 +17,7 @@
 # application instead of creating a separate Flask server
 
 #Imports
+from flask_login import login_required
 from flask import render_template, request, Blueprint
 import sqlite3
 
@@ -34,6 +35,7 @@ inventory_bp=Blueprint('inventory',__name__,url_prefix='')
 # POST requests process the inventory information submitted through
 # the Add Inventory form.
 @inventory_bp.route('/add_part', methods=['GET', 'POST'])
+@login_required
 def add_part():
     # Opens a connection to the SQLite database containing
     # the auto parts inventory.
@@ -87,6 +89,7 @@ def add_part():
 # Retrieves inventory records from the database and displays them
 # on the View Inventory page.
 @inventory_bp.route('/view_inventory')
+@login_required
 def view_inventory():
 
     # Opens a connection to the SQLite inventory database.
@@ -119,6 +122,7 @@ def view_inventory():
 # This route is used after a successful account creation or login.
 # It displays the HTML page containing the inventory management options.
 @inventory_bp.route('/inventory_dashboard')
+@login_required
 def inventory_dashboard():
 
     # Loads and displays the inventory dashboard template.

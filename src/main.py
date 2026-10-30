@@ -17,22 +17,25 @@
 from flask import Flask
 from routes.inventory import inventory_bp
 from routes.home import home_bp
-from routes.login import login_bp
-from routes.users import user_bp
+from routes.users import user_bp, login_manager
+from error_handling.flask_error_handling import error_handling_bp
 from database.database_engine import init_db
 
 
 # creates flask object main
 app = Flask(__name__)
 
+
 app.register_blueprint(home_bp)
 app.register_blueprint(inventory_bp)
-app.register_blueprint(login_bp)
 app.register_blueprint(user_bp)
+app.register_blueprint(error_handling_bp)
 
+login_manager.init_app(app)
 
 # Starts the Flask development server when this file is executed directly
 # They are imported above so their routes can use this same application.
 if __name__ == "__main__":
     init_db()
+    # TODO: Remove debug=True when complete
     app.run(debug=True)

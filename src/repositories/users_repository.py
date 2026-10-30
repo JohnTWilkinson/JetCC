@@ -1,5 +1,6 @@
 #from's and imports
-from sqlalchemy.exc import SQLAlchemyError
+from error_handling.error_main import AppError
+from sqlalchemy.exc import MultipleResultsFound, SQLAlchemyError
 from sqlalchemy import select
 from database.database_engine import Session
 from db_models import User, UserRole
@@ -101,3 +102,19 @@ def list_roles_repo():
 # Returns the number of users assigned to a particular role and can be used to determine whether removing an Administrator would leave the system without administrative access.
 def count_users_by_role_repo():
     pass
+
+# Takes a user id (string) as input, and returns either:
+#   - A User with the selected ID
+#   - None if a user isn't found in the database
+# Will raise an AppError if multiple ids were found
+def get_user_by_id_repo(user_id: str):
+    with Session() as session:
+        userIdSearch=select(User).where(User.id == user_id)
+
+        try:
+            user = session.execute(userIdSearch).scalar_one_or_none()
+        except MultipleResultsFound:
+            raise AppError("Duplicate user IDs in database.")
+
+        # Returns none if the user isn't found in the database. This is required functionality by Flask-Login.
+        return user
