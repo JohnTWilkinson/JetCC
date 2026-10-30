@@ -22,7 +22,7 @@ class Customer_Address(Base):
     city: Mapped[str] = mapped_column(String(), nullable=False)
     state_province: Mapped[str] = mapped_column(String(), nullable=False)
     postal_code: Mapped[str] = mapped_column(String(), nullable=False)
-    county: Mapped[str] = mapped_column(String(), nullable=False)
+    county: Mapped[str] = mapped_column(String(), nullable=True)
     created_on: Mapped[datetime.datetime]=mapped_column(
         DateTime(timezone=True),
         server_default=func.now()
