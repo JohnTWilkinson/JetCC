@@ -3,96 +3,73 @@
 # This module handles new user account creation and provides access to
 # the inventory dashboard. It connects to the users.db SQLite database
 # to check for existing usernames and store new user account information.
-#
-# This module uses the shared Flask application from app.py. It does not
-# create or run a separate Flask application.
 
+import flask_login
+from flask import render_template, request, redirect, Blueprint, url_for
+from flask_login import LoginManager, logout_user, login_required
+from services import users_service
+from services.users_service import add_user, get_user_by_id
 
-# Imports Flask functions used by the application.
-# render_template displays HTML pages.
-# request retrieves information submitted through HTML forms.
-# redirect sends the user to another route after an action is completed.
-from flask import render_template, request, redirect, Blueprint
+login_manager = LoginManager()
+# type checker complains unnecessarily here, ignoring that specific error
+login_manager.login_view = "users.login" # pyright: ignore[reportAttributeAccessIssue]
 
-# Imports the SQLite library so the application can communicate with
-# the users.db database.
-import sqlite3
-
-# Imports the shared Flask application from app.py.
-# This allows this module to register its routes with the main Flask
-# application instead of creating a separate Flask server.
 
 user_bp=Blueprint('user',__name__,url_prefix='')
 
-# ---------------------------------------------------------------------
 # CREATE USER ROUTE
-# ---------------------------------------------------------------------
-
 # Handles the Create Account page and processes new user registrations.
-#
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
 @user_bp.route('/create_page', methods=['GET', 'POST'])
 def create_new_user():
-
-    # Opens a connection to the SQLite database containing user accounts.
-    connect = sqlite3.connect('users.db')
-
-    # Creates a cursor that allows SQL commands to be executed against
-    # the users database.
-    cursor = connect.cursor()
-
-    # Checks whether the user submitted the account creation form.
     if request.method == 'POST':
 
         # Retrieves the username and password submitted through the
         # HTML form.
+        #first_name = request.form['first_name']
+        #last_name = request.form['last_name']
+
+        #TODO: Replace with the above lines when the new user page is updated to include first and last name.
+        first_name = "John"
+        last_name = "Doe"
         username = request.form['username']
         password = request.form['password']
 
-        # Searches the user_list table for an account that already
-        # contains the submitted username.
-        #
-        # The question mark is a parameter placeholder. The username
-        # is passed separately to help prevent SQL injection.
-        cursor.execute(
-            'SELECT * FROM user_list WHERE username = ?',
-            (username,)
-        )
+        
+        # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
+        add_user(first_name, last_name, username, password)
+        return redirect(url_for("login"))
 
-        # Retrieves the first matching user record.
-        # If no matching username is found, fetchone() returns None.
-        user_data = cursor.fetchone()
-
-        # Checks whether the username is available.
-        if user_data is None:
-
-            # Adds the new username and password to the user_list table.
-            cursor.execute(
-                'INSERT INTO user_list (username, password) VALUES (?, ?)',
-                (username, password)
-            )
-
-            # Saves the new account permanently to the database.
-            connect.commit()
-
-            # Closes the database connection before redirecting the user.
-            connect.close()
-
-            # Sends the newly registered user to the inventory dashboard.
-            return redirect('/inventory_dashboard')
-
-        else:
-
-            # Displays a message in the terminal when the username
-            # is already associated with an existing account.
-            print("Username already exists. Please create a new account or login.")
-
-    # Closes the database connection after the database operations
-    # have finished.
-    connect.close()
 
     # Displays the account creation page.
     # This occurs when the page is initially opened with a GET request
     # or when an existing username was submitted.
     return render_template('create_new_account.html')
+
+@user_bp.route('/login_page', methods=['GET', 'POST'])
+def login():
+    # Display the login form without accessing the database.
+    if request.method == 'GET':
+        return render_template('login_page.html')
+
+    username = request.form['username']
+    password = request.form['password']
+    
+    user = users_service.login_user(username, password)
+    #TODO: Add remember check
+    flask_login.login_user(user)
+
+    return redirect('/inventory_dashboard')
+
+
+@user_bp.route("/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect("/")
+
+@login_manager.user_loader
+def load_user(user_id):
+    return get_user_by_id(user_id)
+
