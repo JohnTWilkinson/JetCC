@@ -1,11 +1,12 @@
-from repositories.customer_repository import *
 from error_handling.error_main import *
+from repositories.customer_repository import *
+
 
 # Validates customer information and coordinates the creation of a new customer record.
-def add_customer(first_name:str,last_name:str, email:str, phone_number:str):
+def add_customer(first_name:str,last_name:str, email:str, phone_number:str, street:str, city:str, state:str, zip:str):
     #See if customer username exists
     if (search_customers_repo(email) == []):
-        return print("Customer ID is: ",add_customer_repo(first_name,last_name,email,phone_number))
+        return print("Customer ID is: ",add_customer_repo(first_name,last_name,email,phone_number,street,city,state,zip))
     else:
         raise DuplicateError("This customer already exists")
 
@@ -16,9 +17,9 @@ def list_customers():
 # Locates one or more customer records using the supported customer search criteria.
 def search_customers(first_name: str|None =None, last_name: str|None = None, email:str|None = None, phone_number:str|None = None):
     if first_name == "" and last_name == "" and email == "" and phone_number == "":
-        raise WrongFieldError("Feild must be provided")
+        raise WrongFieldError("Field must be provided")
     else:
-        return print("Customer Information is: ",search_customers_repo(email))
+        return print("Customer Information is: ", search_customers_repo(email))
 
 # Verifies that the user is authorized and that the customer can be removed under the system's data-integrity rules before coordinating the removal
 def remove_customer(customer_id:str):
