@@ -2,6 +2,7 @@
 
 import importlib
 import uuid
+
 import pytest
 from sqlalchemy import select
 
@@ -12,12 +13,15 @@ def test_add_customer_returns_id_and_commits(db, load_repository):
     """
     from db_models import Customer
     repository = load_repository("customer")
-    customer_id = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100")
+    customer_id = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100", 
+                                                "1234 Cool Rd","Springs", "Colorado", "80907" )
     assert isinstance(customer_id, uuid.UUID)
     with db.Session() as session:
         customer = session.get(Customer, customer_id)
-        assert (customer.first_name, customer.last_name, customer.email, customer.phone_number) == (
-            "Alex", "Rivera", "email@email.com", "555-0100"
+        assert (customer.first_name, customer.last_name, customer.email, customer.phone_number,
+                customer.street_address, customer.city, customer.state, customer.zip_code) == (
+            "Alex", "Rivera", "email@email.com", "555-0100", 
+            "1234 Cool Rd","Springs", "Colorado", "80907"
         )
 
 
@@ -136,44 +140,3 @@ def test_customer_service_rejects_blank_required_values(first, last, phone, db, 
     with db.Session() as session:
         assert session.scalars(select(Customer)).all() == []
 
-
-def test_address_round_trip_and_customer_delete_cascade(db):
-    """Reload an address, preserve its leading-zero postal code and optional second line,
-    then check that deleting its customer deletes the address.
-    """
-    from db_models import Customer, Customer_Address
-    with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
-        address = Customer_Address(address_line_1="1 Main St", city="Denver",
-                    state_province="CO", postal_code="08021", county="Denver", customer=customer)
-        session.add(customer)
-        session.flush()
-        customer_id, address_id = customer.id, address.id
-    with db.Session.begin() as session:
-        customer = session.get(Customer, customer_id)
-        assert customer.addresses[0].postal_code == "08021", "Leading zero must survive"
-        assert customer.addresses[0].address_line_2 is None
-        session.delete(customer)
-    with db.Session() as session:
-        assert session.get(Customer_Address, address_id) is None
-
-
-def test_removing_address_from_customer_deletes_orphan(db):
-    """Remove an address from a customer's collection and check that the address disappears
-    while the customer remains.
-    """
-    from db_models import Customer, Customer_Address
-    with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
-        address = Customer_Address(address_line_1="1 Main St", city="Denver",
-                    state_province="CO", postal_code="80201", county="Denver", customer=customer)
-        session.add(customer)
-        session.flush()
-        customer_id, address_id = customer.id, address.id
-    with db.Session.begin() as session:
-        # Keep the owner alive while its collection fires ORM back-reference events.
-        customer = session.get(Customer, customer_id)
-        customer.addresses.clear()
-    with db.Session() as session:
-        assert session.get(Customer, customer_id) is not None
-        assert session.get(Customer_Address, address_id) is None

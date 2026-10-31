@@ -1,16 +1,18 @@
 import datetime
 import uuid
 from typing import TYPE_CHECKING
+
 from . import junction_table_models
 
 if TYPE_CHECKING:
     from .user import User
 
-from sqlalchemy import String, Uuid, DateTime
+from sqlalchemy import DateTime, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from .base import Base
-from typing import List
+
 
 class UserRole(Base):
     __tablename__= 'user_roles'
@@ -29,7 +31,7 @@ class UserRole(Base):
     )
     
     #Relationships
-    users: Mapped[List['User']] = relationship(
+    users: Mapped[list['User']] = relationship(
         secondary=junction_table_models.role_user_table,
         back_populates='roles'
     )
