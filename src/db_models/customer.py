@@ -1,18 +1,18 @@
 import datetime
 import uuid
 from typing import TYPE_CHECKING
+
 from . import enum_models
 
 if TYPE_CHECKING:
-    from .customer_address import Customer_Address
     from .equipment import Equipment
 
 #Imports
-from sqlalchemy import String, Uuid, DateTime, Enum
+from sqlalchemy import DateTime, Enum, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from db_models.base import Base
-from typing import List
 
 
 class Customer(Base):
@@ -24,7 +24,11 @@ class Customer(Base):
     last_name: Mapped[str]=mapped_column(String(), nullable=False)
     phone_number: Mapped[str]=mapped_column(String(), nullable=False)
     other_phone_number: Mapped[str | None]=mapped_column(String(), nullable=True)
-    email: Mapped[str | None]=mapped_column(String(), nullable=True)
+    email: Mapped[str | None]=mapped_column(String(), nullable=False, unique=True)
+    street_address: Mapped[str| None]=mapped_column(String(), nullable=False)
+    city: Mapped[str| None]=mapped_column(String(), nullable=False)
+    state: Mapped[str| None]=mapped_column(String(), nullable=False)
+    zip_code: Mapped[str| None]=mapped_column(String(), nullable=False)
     contact_method: Mapped[enum_models.PreferredContactMethod | None] = mapped_column(
         Enum(enum_models.PreferredContactMethod, name='preferred_contact_method'), nullable=True)
     
@@ -39,5 +43,4 @@ class Customer(Base):
     )
 
     # Relationships
-    addresses: Mapped[List['Customer_Address']] = relationship(back_populates='customer', cascade='all, delete-orphan')
-    equipment: Mapped[List['Equipment']] = relationship(back_populates='customer')
+    equipment: Mapped[list['Equipment']] = relationship(back_populates='customer')

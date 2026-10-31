@@ -114,7 +114,7 @@ def test_repository_search_excludes_unrelated_equipment(db, order_factory, load_
         order_factory(session, suffix="unrelated")
     with db.Session() as session:
         equipment = session.get(Equipment, equipment_id)
-        assert [order.id for order in repository.search_work_orders(equipment)] == expected
+        assert [order.id for order in repository.search_work_orders_repo(equipment)] == expected
 
 
 def test_repository_search_with_no_orders_returns_empty(db, equipment_factory, load_repository):
@@ -125,7 +125,7 @@ def test_repository_search_with_no_orders_returns_empty(db, equipment_factory, l
         equipment_id = equipment_factory(session).id
     with db.Session() as session:
         equipment = session.get(Equipment, equipment_id)
-        assert repository.search_work_orders(equipment) == []
+        assert repository.search_work_orders_repo(equipment) == []
 
 
 def test_equipment_with_work_history_cannot_be_silently_deleted(db, order_factory):
