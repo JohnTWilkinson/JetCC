@@ -1,9 +1,9 @@
 """Small HTML and SQLite helpers shared by assertions."""
 
+import sqlite3
 from contextlib import closing
 from html.parser import HTMLParser
 from pathlib import Path
-import sqlite3
 
 SRC = Path(__file__).resolve().parents[1]
 
