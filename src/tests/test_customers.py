@@ -6,6 +6,8 @@ import uuid
 import pytest
 from sqlalchemy import select
 
+from error_handling.error_main import WrongFieldError
+
 
 def test_add_customer_returns_id_and_commits(db, load_repository):
     """Create a customer through the repository, require a UUID, and read back the
@@ -143,7 +145,7 @@ def test_customer_service_rejects_blank_required_values(first, last, email, phon
     from db_models import Customer
     load_repository("customer")
     service = importlib.import_module("services.customer_service")
-    with pytest.raises(ValueError):
+    with pytest.raises(WrongFieldError):
         service.add_customer(first, last, email, phone_number,street,city,state,zip)
     with db.Session() as session:
         assert session.scalars(select(Customer)).all() == []

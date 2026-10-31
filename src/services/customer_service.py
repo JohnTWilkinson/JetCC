@@ -15,6 +15,9 @@ def add_customer(first_name:str,last_name:str, email:str, phone_number:str, stre
         city=(city or "").strip()
         state=(state or "").strip()
         zip=(zip or "").strip()
+
+        if not all((first_name,last_name,email,phone_number,street,city,state,zip)):
+            raise WrongFieldError("All fields must be provided")
     
     #See if customer username exists
         if (get_customer_by_email_repo(email)):
