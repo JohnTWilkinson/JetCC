@@ -13,12 +13,15 @@ def test_add_customer_returns_id_and_commits(db, load_repository):
     """
     from db_models import Customer
     repository = load_repository("customer")
-    customer_id = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100", "1234 Cool Rd")
+    customer_id = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100", 
+                                                "1234 Cool Rd","Springs", "Colorado", "80907" )
     assert isinstance(customer_id, uuid.UUID)
     with db.Session() as session:
         customer = session.get(Customer, customer_id)
-        assert (customer.first_name, customer.last_name, customer.email, customer.phone_number,customer.address) == (
-            "Alex", "Rivera", "email@email.com", "555-0100", "1234 Cool Rd"
+        assert (customer.first_name, customer.last_name, customer.email, customer.phone_number,
+                customer.street_address, customer.city, customer.state, customer.zip_code) == (
+            "Alex", "Rivera", "email@email.com", "555-0100", 
+            "1234 Cool Rd","Springs", "Colorado", "80907"
         )
 
 
