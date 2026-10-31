@@ -6,11 +6,12 @@ from error_handling.error_main import *
 
 
 # Creates and stores a new customer record in the database.
-def add_customer_repo(first_name: str, last_name: str, email: str, phone: str, address:str):
+def add_customer_repo(first_name: str, last_name: str, email: str, phone: str, street:str, city:str, state:str, zip:str):
     with Session() as session:
         # Create the customer record first
         customer = Customer(first_name=first_name, last_name=last_name, 
-                                email=email, phone_number=phone, address=address)
+                                email=email, phone_number=phone,
+                                street_address=street, city=city, state=state,zip_code=zip)
         session.add(customer)
 
         session.commit()
@@ -44,10 +45,10 @@ def list_customers_repo():
             raise WrongFieldError("Failed to list customers")
     
 # Retrieves customer records matching the provided search criteria.
-def search_customers_repo(email: str):
+def search_customers_repo(email: str) -> Customer | None:
     with Session() as session:
         #change for where it search for the last name; then look for the first name that matches = same
-        # #if statement for quesry 1, all query 2 if quety 1 is not null. Query 2 is go9int to be first name
+        #if statement for query 1, all query 2 if query 1 is not null. Query 2 is going to be first name
         customerSearch=select(Customer).where(Customer.email == email)
 
         if customerSearch != []:
