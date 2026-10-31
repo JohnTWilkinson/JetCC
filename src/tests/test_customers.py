@@ -35,10 +35,10 @@ def test_search_requires_both_names_to_match(load_repository):
     returns only the full match.
     """
     repository = load_repository("customer")
-    expected = repository.add_customer_repo("Alex", "Rivera", "555-0100")
-    repository.add_customer_repo("Alex", "Other", "555-0101")
-    repository.add_customer_repo("Jamie", "Rivera", "555-0102")
-    assert [customer.id for customer in repository.search_customers_name_repo("Alex", "Rivera")] == [expected]
+    expected = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
+    repository.add_customer_repo("Alex", "Other", "email1@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
+    repository.add_customer_repo("Jamie", "Rivera", "email2@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
+    assert [customer.id for customer in repository.search_customers_repo("Alex", "Rivera")] == [expected]
 
 
 def test_search_returns_all_same_name_customers_in_id_order(db, load_repository):
@@ -49,10 +49,12 @@ def test_search_returns_all_same_name_customers_in_id_order(db, load_repository)
     repository = load_repository("customer")
     with db.Session.begin() as session:
         session.add_all([
-            Customer(id=uuid.UUID(int=2), first_name="Alex", last_name="Rivera", phone_number="555-0100"),
-            Customer(id=uuid.UUID(int=1), first_name="Alex", last_name="Rivera", phone_number="555-0101"),
+            Customer(id=uuid.UUID(int=2), first_name="Alex", last_name="Rivera", email="email@email.com", phone_number="555-0100", 
+                    street_address="1234 Cool Rd", city= "Colorado Springs", state="Colorado",zip_code= "80907"),
+            Customer(id=uuid.UUID(int=1), first_name="Alex", last_name="Rivera", email="email1@email.com", phone_number="555-0100", 
+                    street_address="1234 Cool Rd", city= "Colorado Springs", state="Colorado",zip_code= "80907"),
         ])
-    assert [customer.id for customer in repository.search_customers_name_repo("Alex", "Rivera")] == [
+    assert [customer.id for customer in repository.search_customers_repo(firstName="Alex", lastName="Rivera")] == [
         uuid.UUID(int=1), uuid.UUID(int=2),
     ]
 
