@@ -12,9 +12,9 @@ from error_handling.error_main import AppError, DuplicateError, ValidationError
 
 # Creates and stores a new user account in the database. Returns user ID
 # TODO: Add in error handling
-def add_user_repo(first_name:str, last_name:str, username:str, password_hash:str) -> UUID:
+def add_user_repo(firstName:str, lastName:str, username:str, password_hash:str) -> UUID:
     with Session() as session:
-        user = User(first_name=first_name, last_name=last_name, 
+        user = User(first_name=firstName, last_name=lastName, 
                     username=username, password_hash=password_hash)
         query= session.scalars(select(User).where(User.username==user.username)).all()
         if query == []:
