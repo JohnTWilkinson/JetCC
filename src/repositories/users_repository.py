@@ -3,10 +3,11 @@ from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import MultipleResultsFound
 
 from database.database_engine import Session
 from db_models import User, UserRole
-from error_handling.error_main import DuplicateError, ValidationError
+from error_handling.error_main import AppError, DuplicateError, ValidationError
 
 
 # Creates and stores a new user account in the database. Returns user ID
@@ -130,3 +131,19 @@ def count_users_in_role_repo(role:str) -> int | None:
         else:
             return num_users
         
+
+# Takes a user id (string) as input, and returns either:
+#   - A User with the selected ID
+#   - None if a user isn't found in the database
+# Will raise an AppError if multiple ids were found
+def get_user_by_id_repo(user_id: str):
+    with Session() as session:
+        userIdSearch=select(User).where(User.id == user_id)
+
+        try:
+            user = session.execute(userIdSearch).scalar_one_or_none()
+        except MultipleResultsFound:
+            raise AppError("Duplicate user IDs in database.")
+
+        # Returns none if the user isn't found in the database. This is required functionality by Flask-Login.
+        return user
