@@ -31,6 +31,9 @@ app.register_blueprint(inventory_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(error_handling_bp)
 
+#TODO: Use an actual secret key....
+app.config["SECRET_KEY"] = "super-uber-duper-top-secret-key-no-one-is-allowed-to-know-REPLACE-ME-FOR-GODS-SAKE"
+
 login_manager.init_app(app)
 
 # Starts the Flask development server when this file is executed directly

@@ -4,9 +4,12 @@
 # the inventory dashboard. It connects to the users.db SQLite database
 # to check for existing usernames and store new user account information.
 
+import uuid
+
 import flask_login
-from flask import render_template, request, redirect, Blueprint, url_for
-from flask_login import LoginManager, logout_user, login_required
+from flask import Blueprint, redirect, render_template, request, url_for
+from flask_login import LoginManager, login_required, logout_user
+
 from services import users_service
 from services.users_service import add_user, get_user_by_id
 
@@ -27,19 +30,15 @@ def create_new_user():
 
         # Retrieves the username and password submitted through the
         # HTML form.
-        #first_name = request.form['first_name']
-        #last_name = request.form['last_name']
-
-        #TODO: Replace with the above lines when the new user page is updated to include first and last name.
-        first_name = "John"
-        last_name = "Doe"
+        first_name = request.form['first_name']
+        last_name = request.form['last_name']
         username = request.form['username']
         password = request.form['password']
 
         
         # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
         add_user(first_name, last_name, username, password)
-        return redirect(url_for("login"))
+        return redirect(url_for("user.login"))
 
 
     # Displays the account creation page.
@@ -71,5 +70,5 @@ def logout():
 
 @login_manager.user_loader
 def load_user(user_id):
-    return get_user_by_id(user_id)
+    return get_user_by_id(uuid.UUID(user_id))
 
