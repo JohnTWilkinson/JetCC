@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
 from db_models import Customer
-from error_handling.error_main import DuplicateError, ValidationError, WrongFieldError
+from error_handling.error_main import DuplicateError, WrongFieldError
 from repositories.customer_repository import *
 
 
