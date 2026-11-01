@@ -1,7 +1,6 @@
 from collections.abc import Sequence
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session as SQLAlchemySession
 
 from database.database_engine import Session
 from db_models import Customer
@@ -27,7 +26,7 @@ def add_customer_repo(firstName: str, lastName: str, email: str, phone: str, str
             raise DuplicateError ("Failed to add customer")
 
 # Retrieves a single customer record using its unique customer ID.
-def get_customer_by_email_repo(customerEmail):
+def get_customer_by_email_repo(customerEmail:str):
     with Session() as session:
         customer=select(Customer).where(Customer.email == customerEmail)
 

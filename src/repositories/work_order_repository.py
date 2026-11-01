@@ -3,8 +3,9 @@ from sqlalchemy import Uuid, select
 
 from database.database_engine import Session
 from db_models import WorkOrder
-from error_handling.error_main import *
 from db_models.enum_models import PriorityLevel, WorkOrderStatus
+from error_handling.error_main import *
+
 
 # Creates and stores a new work order record in the database.
 def add_work_order_repo(customer_complaint: str, equipement_id: Uuid):

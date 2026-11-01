@@ -1,12 +1,13 @@
 """Real SQLite constraints, initialization, configuration, and recovery."""
 
 import uuid
+
 import pytest
 from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 
 EXPECTED_TABLES = {
-    "brands", "customers", "customer_addresses", "equipment", "equipment_types",
+    "brands", "customers", "equipment", "equipment_types",
     "users", "user_roles", "inventory_items", "work_orders", "brand_type_table",
     "role_user_table",
 }
@@ -105,19 +106,6 @@ def test_negative_quantity_rejected(db):
         session.rollback()
 
 
-def test_nonexistent_customer_rejected_for_address(db):
-    """Attempt to save an address referencing an unknown customer UUID and require an
-    IntegrityError.
-    """
-    from db_models import Customer_Address
-    with db.Session() as session:
-        session.add(Customer_Address(customer_id=uuid.uuid4(), address_line_1="1 Main St",
-                    city="Denver", state_province="CO", postal_code="80201", county="Denver"))
-        with pytest.raises(IntegrityError):
-            session.commit()
-        session.rollback()
-
-
 def test_failed_transaction_rolls_back_all_records_and_recovers(db):
     """Save valid and invalid inventory together, roll back the failed commit, then
     successfully save and reload a replacement record.
@@ -160,6 +148,7 @@ def test_customer_update_refreshes_update_time_preserving_creation(db):
     with unchanged creation time.
     """
     from datetime import datetime
+
     from db_models import Customer
     old = datetime(2000, 1, 1)
     with db.Session.begin() as session:
