@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 from . import junction_table_models
 
 if TYPE_CHECKING:
-    from .equipment import Equipment
     from .equipment_type import EquipmentType
 
 from sqlalchemy import String, Uuid
@@ -23,4 +22,3 @@ class Brand(Base):
         secondary=junction_table_models.brand_type_table,
         back_populates='brands'
     )
-    equipment: Mapped[list['Equipment']] = relationship(back_populates='brand')

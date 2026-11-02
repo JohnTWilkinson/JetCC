@@ -25,4 +25,3 @@ class EquipmentType(Base):
         secondary=junction_table_models.brand_type_table,
         back_populates='equipment_types'
     )
-    equipment: Mapped[list['Equipment']] = relationship(back_populates='equipment_type')
