@@ -22,7 +22,7 @@ def add_user_repo(firstName:str, lastName:str, username:str, password_hash:str) 
         
         session.add(user)            
         session.commit()
-    return user.id
+        return user.id
 
 
 # Retrieves a user account using the user first name, last name, username or role it will return none
@@ -51,8 +51,6 @@ def list_all_users() -> Sequence[User]:
 def user_login_repo(username:str) -> User | None:
     with Session() as session:
         user=session.scalar(select(User).where(User.username==username))
-        if user is None:
-            raise ValueError("User does not exist")
     return user
 
 
