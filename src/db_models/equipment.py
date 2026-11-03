@@ -9,9 +9,7 @@ from sqlalchemy.sql import func
 from db_models.base import Base
 
 if TYPE_CHECKING:
-    from .brands import Brand
     from .customer import Customer
-    from .equipment_type import EquipmentType
     from .work_orders import WorkOrder
 
 

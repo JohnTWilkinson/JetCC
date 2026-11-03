@@ -64,16 +64,14 @@ def load_repository(db, monkeypatch):
 @pytest.fixture
 def equipment_factory():
     """Return a factory for valid equipment with an owner, brand, and type."""
-    from db_models import Brand, Customer, Equipment, EquipmentType
+    from db_models import Customer, Equipment
 
     def create(session, suffix="one"):
         """Flush equipment and its dependencies without committing the caller's session."""
-        equipment_type = EquipmentType(equipment_type="Vehicle", equipment_sub_type="Car")
-        brand = Brand(name=f"Test brand {suffix}", equipment_types=[equipment_type])
         customer = Customer(first_name="Alex", last_name=suffix, phone_number="555-0100")
         equipment = Equipment(
-            model="Test model", customer=customer, brand=brand,
-            equipment_type=equipment_type, serial_number=f"SN-{suffix}",
+            model="Test model", customer=customer,
+            serial_number=f"SN-{suffix}",
         )
         session.add(equipment)
         session.flush()
