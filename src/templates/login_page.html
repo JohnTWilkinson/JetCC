@@ -13,15 +13,23 @@
         <!-- Submits the login information to Flask. -->
         <form action="/login_page" method="POST">
 
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username">
+            <div class="login-row">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username">
+            </div>
 
-            <br><br>
+            <div class="login-row">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password">
+            </div>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password">
-
-            <br><br><br>
+            <div class="login-row remember-row">
+                <span></span>
+                <div class="remember-me">
+                    <input type="checkbox" id="remember_me" name="remember_me" value="yes">
+                    <label for="remember_me">Remember Me</label>
+                </div>
+            </div>
 
             <button type="submit">Submit</button>
 

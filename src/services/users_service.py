@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from werkzeug.security import check_password_hash, generate_password_hash
+from error_handling.error_main import *
 
 from db_models import User
 from repositories.users_repository import *
@@ -8,20 +9,20 @@ from repositories.users_repository import *
 
 # Validates a user's login credentials, retrieves their assigned roles and permissions, and allows access when authentication is successful.
 # Function calls a user and then the service checks the password hash against the password.
-def login_user(username:str, password:str|None=None) -> User |None:
+def login_user(username:str, password:str|None=None) -> User:
     if not username or not password:
-        return None
+        raise WrongFieldError("Must input username and password.")
+        
     
     user=user_login_repo(username=username)
 
     if user is None:
-        return None
+        raise ValidationError("That username isn't found.")
     if check_password_hash(user.password_hash,password) is False:
-        return None
+        raise ValidationError("Incorrect Passwork.")
     if user.is_active is False:
-        return None
+        raise AppError("That user has been deactivated.")
     return user
-
 
 # Validates new-user information, protects the user's password, creates the account, and returns the users id.
 def add_user(firstName:str, lastName:str, username:str, password:str) -> UUID:

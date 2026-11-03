@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING
 
 from . import junction_table_models
 
+from flask_login import UserMixin
+
 if TYPE_CHECKING:
     from .user_roles import UserRole
     from .work_orders import WorkOrder
@@ -16,7 +18,7 @@ from sqlalchemy.sql import func
 from .base import Base
 
 
-class User(Base):
+class User(UserMixin, Base):
     __tablename__: str= 'users'
 
     id: Mapped[uuid.UUID]=mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
@@ -50,3 +52,6 @@ class User(Base):
         secondary=junction_table_models.role_user_table,
         back_populates='users'
     )
+
+    def get_id(self):
+        return str(self.id)
