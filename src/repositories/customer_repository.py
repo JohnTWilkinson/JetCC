@@ -49,7 +49,7 @@ def list_customers_repo():
 # Retrieves customer records matching the provided search criteria.
 def search_customers_repo(firstName: str|None =None, lastName: str|None = None, phoneNumber:str|None = None) -> Sequence[Customer] | None:
     with Session() as session:
-        query=select(Customer)
+        query=select(Customer).order_by(Customer.id)
         if firstName is None and lastName is None and phoneNumber is None:
             return session.scalars(query).all()
         if firstName is not None:

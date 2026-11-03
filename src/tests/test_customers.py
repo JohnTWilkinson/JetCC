@@ -124,7 +124,7 @@ def test_customer_search_rejects_no_meaningful_criteria(first, last, load_reposi
     """Require ValueError when both string search criteria are empty or whitespace-only."""
     load_repository("customer")
     service = importlib.import_module("services.customer_service")
-    with pytest.raises(ValueError):
+    with pytest.raises(WrongFieldError):
         service.search_customers(first, last)
 
 
