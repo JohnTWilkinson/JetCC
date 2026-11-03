@@ -6,7 +6,7 @@ from repositories.equipment_repository import *
 
 
 # Validates the equipment information and coordinates creation of a new equipment record associated with the correct customer.
-def add_equipment(make:str,model:str,year:int,vin:str, customerEmail:str):
+def add_equipment(make:str,model:str,year:int,vin:str, customerEmail:str) -> UUID:
     make=(make or "").strip()
     model=(model or "").strip()
     vin=(vin or "").strip()
@@ -26,7 +26,7 @@ def add_equipment(make:str,model:str,year:int,vin:str, customerEmail:str):
         return add_equipment_repo(make,model,year, vin, customer)
 
 # Locates one or more equipment records using the supported equipment search criteria.
-def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentId: UUID|None =None):
+def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentId: UUID|None =None) -> Sequence[Equipment] | Equipment | None:
 
     make=(make or "").strip() or None
     model=(model or "").strip() or None

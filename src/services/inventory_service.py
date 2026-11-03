@@ -4,7 +4,7 @@ from repositories.inventory_repository import *
 
 # Locates one or more inventory parts using supported search information such as part name or part number.
 def search_inventory_parts(part_name: str):
-    if part_name is None or "":
+    if part_name is None or not part_name.strip():
         raise WrongFieldError("Must provide part Name")
     else:
         return search_inventory_parts_repo(part_name)

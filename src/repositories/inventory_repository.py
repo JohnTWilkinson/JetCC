@@ -19,6 +19,8 @@ def get_inventory_part_by_id_repo(id: Uuid):
 
 # Retrieves inventory parts matching the provided search criteria.
 def search_inventory_parts_repo(part_name: str):
+    if part_name is None or not part_name.strip():
+        raise WrongFieldError("Part name must be provided")
     #search by part name
     with Session() as session:
         nameSearch=select(Inventory).where(Inventory.part_name == part_name).order_by(Inventory.id)
