@@ -1,6 +1,7 @@
 """Work-order persistence, enum values, associations, searches, and history."""
 
 import uuid
+
 import pytest
 from sqlalchemy.exc import IntegrityError
 
