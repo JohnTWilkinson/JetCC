@@ -8,12 +8,12 @@ from error_handling.error_main import *
 
 
 # Creates and stores a new work order record in the database.
-def add_work_order_repo(customer_complaint: str, equipement_id: Uuid):
+def add_work_order_repo(customer_complaint: str, equipment_id: Uuid):
     #adding a work order to the database
     with Session() as session:
 
         #Create the customer record first
-        addWork = WorkOrder(customer_complaint=customer_complaint, equipement_id=equipement_id)
+        addWork = WorkOrder(customer_complaint=customer_complaint, equipment_id=equipment_id)
 
         session.add(addWork)
 
@@ -40,7 +40,9 @@ def search_work_orders_repo(equipment):
             raise WrongFieldError("Failed to search work order")
     
 # Saves changes made to an existing work order record in the database.%
-def update_work_order_repo(id:Uuid, status:WorkOrderStatus|None=None, priority:PriorityLevel|None=None, customer_complaint:str|None=None, diagnosis:str|None=None, repair_notes:str|None=None):
+def update_work_order_repo(id:Uuid, status:WorkOrderStatus|None=None, 
+                            priority:PriorityLevel|None=None, customer_complaint:str|None=None, 
+                            diagnosis:str|None=None, repair_notes:str|None=None):
     #ONly id is required
     #update work order information
     with Session() as session:
