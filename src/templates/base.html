@@ -21,11 +21,40 @@
                  class="header_image">
         </div>
 
-        <!-- Navigation bar for the application. -->
+        <!-- navigation bar -->
         <div class="options">
             <ul>
                 <!-- Takes the user to the home page. -->
-                <li><a href="/home_page">Home</a></li>
+				<li><a href="{% url_for("home.index") %}">Home</a></li>
+				{% if current_user.is_authenticated %}
+					<!-- Services dropdown -->
+					<li class="dropdown">
+						<a href="#">Services</a>
+
+						<div class="dropdown_content">
+							<a href="{{ url_for('inventory.index') }}">Inventory</a>
+							<a href="{{ url_for('customers.index') }}">Customers</a>
+							<a href="{{ url_for('work_orders.index') }}">Work Orders</a>
+							<a href="{{ url_for('equipment.index') }}">Equipment</a>
+						</div>
+					</li>
+
+					<li>
+						<a href="{{ url_for('users.logout') }}">Log Out</a>
+					</li>
+
+				{% else %}
+					<li><a href="{{ url_for('users.login') }}">Login</a></li>
+					<li><a href="{{ url_for('users.register') }}">Register</a></li>
+				{% endif %}
+            </ul>
+        </div>
+
+
+        <!-- Navigation bar for the application. -->
+        <div class="options">
+            <ul>
+
 
                 <!-- Takes the user to the login page. -->
                 <li><a href="/login_page">Login</a></li>
@@ -47,7 +76,6 @@
                 {% endif %}
             {% endwith %}
         </div>
-
         <!-- Main content area for each individual page. -->
         <div class="page">
             {% block content %}{% endblock %}
