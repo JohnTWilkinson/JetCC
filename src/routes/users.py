@@ -18,13 +18,13 @@ login_manager = LoginManager()
 login_manager.login_view = "users.login" # pyright: ignore[reportAttributeAccessIssue]
 
 
-user_bp=Blueprint('user',__name__,url_prefix='')
+users_bp=Blueprint('users',__name__,url_prefix='')
 
 # CREATE USER ROUTE
 # Handles the Create Account page and processes new user registrations.
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
-@user_bp.route('/create_page', methods=['GET', 'POST'])
+@users_bp.route('/create_page', methods=['GET', 'POST'])
 def create_new_user():
     if request.method == 'POST':
 
@@ -38,7 +38,7 @@ def create_new_user():
         
         # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
         add_user(first_name, last_name, username, password)
-        return redirect(url_for("user.login"))
+        return redirect(url_for("users.login"))
 
 
     # Displays the account creation page.
@@ -46,7 +46,7 @@ def create_new_user():
     # or when an existing username was submitted.
     return render_template('create_new_account.html')
 
-@user_bp.route('/login_page', methods=['GET', 'POST'])
+@users_bp.route('/login_page', methods=['GET', 'POST'])
 def login():
     # Display the login form without accessing the database.
     if request.method == 'GET':
@@ -62,7 +62,7 @@ def login():
     return redirect('/inventory_dashboard')
 
 
-@user_bp.route("/logout")
+@users_bp.route("/logout")
 @login_required
 def logout():
     logout_user()

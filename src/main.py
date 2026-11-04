@@ -17,7 +17,7 @@
 from flask import Flask
 from routes.inventory import inventory_bp
 from routes.home import home_bp
-from routes.users import user_bp, login_manager
+from routes.users import users_bp, login_manager
 from error_handling.flask_error_handling import error_handling_bp
 from database.database_engine import init_db
 
@@ -28,7 +28,7 @@ app = Flask(__name__)
 
 app.register_blueprint(home_bp)
 app.register_blueprint(inventory_bp)
-app.register_blueprint(user_bp)
+app.register_blueprint(users_bp)
 app.register_blueprint(error_handling_bp)
 
 #TODO: Use an actual secret key....
