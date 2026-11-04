@@ -7,8 +7,8 @@ from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 
 EXPECTED_TABLES = {
-    "brands", "customers", "equipment", "equipment_types",
-    "users", "user_roles", "inventory_items", "work_orders", "brand_type_table",
+    "customers", "equipment",
+    "users", "user_roles", "inventory_items", "work_orders",
     "role_user_table",
 }
 
@@ -27,7 +27,10 @@ def test_initialization_preserves_existing_data(db):
     """
     from db_models import Customer
     with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
+        customer = Customer(first_name="Alex", last_name="Rivera", 
+                            email="email@email.com",phone_number="555-0100",
+                            street_address="1234 Cool Rd", city="Colorado Springs",
+                            state="Colorado",zip_code="80907")
         session.add(customer)
         session.flush()
         customer_id = customer.id
@@ -53,14 +56,27 @@ def test_foreign_keys_enabled_on_independent_connections(db):
 
 
 @pytest.mark.parametrize("model_name,values", [
-    ("Customer", dict(first_name=None, last_name="Rivera", phone_number="555-0100")),
-    ("Customer", dict(first_name="Alex", last_name=None, phone_number="555-0100")),
-    ("Customer", dict(first_name="Alex", last_name="Rivera", phone_number=None)),
-    ("Inventory", dict(part_name=None, part_number="P1", quantity=0)),
-    ("Inventory", dict(part_name="Pad", part_number=None, quantity=0)),
-    ("Inventory", dict(part_name="Pad", part_number="P1", quantity=None)),
-    ("User", dict(first_name="Alex", last_name="Rivera", username=None, password_hash="hash")),
-    ("User", dict(first_name="Alex", last_name="Rivera", username="alex", password_hash=None)),
+    ("Customer", {"first_name": None, "last_name": "Rivera", "email": "email@email.com", "phone_number": "555-0100","street_address":"1234 Cool Rd", 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": None, "email": "email@email.com", "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": None, "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "email@email.com", "phone_number": None, "street_address":"1234 Cool Rd", 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "email@email.com", "phone_number": "555-0100", "street_address":None, 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "email@email.com", "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                    "city":None,"state":"Colorado", "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "email@email.com", "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                        "city":"Colorado Springs","state": None, "zip_code":"80907"}),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "email@email.com", "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                        "city":"Colorado Springs","state":"Colorado", "zip_code":None}),
+    ("Inventory", {"part_name": None, "part_number": "P1", "quantity": 0}),
+    ("Inventory", {"part_name": "Pad", "part_number": None, "quantity": 0}),
+    ("Inventory", {"part_name": "Pad", "part_number": "P1", "quantity": None}),
+    ("User", {"first_name": "Alex", "last_name": "Rivera", "username": None, "password_hash": "hash"}),
+    ("User", {"first_name": "Alex", "last_name": "Rivera", "username": "alex", "password_hash": None}),
 ])
 def test_required_fields_reject_null(db, model_name, values):
     """Try null required customer, inventory, and user fields and require an IntegrityError
@@ -76,10 +92,10 @@ def test_required_fields_reject_null(db, model_name, values):
 
 
 @pytest.mark.parametrize("model_name,values", [
-    ("Brand", dict(name="Unique brand")),
-    ("UserRole", dict(role_name="Administrator")),
-    ("Inventory", dict(part_name="Pad", part_number="UNIQUE", quantity=1)),
-    ("User", dict(first_name="Alex", last_name="Rivera", username="unique", password_hash="hash")),
+    ("Customer", {"first_name": "Alex", "last_name": "Rivera", "email": "UNIQUE", "phone_number": "555-0100", "street_address":"1234 Cool Rd", 
+                    "city":"Colorado Springs","state":"Colorado", "zip_code":"80907" }),
+    ("Inventory", {"part_name": "Pad", "part_number": "UNIQUE", "quantity": 1}),
+    ("User", {"first_name": "Alex", "last_name": "Rivera", "username": "UNIQUE", "password_hash": "hash"}),
 ])
 def test_unique_values_rejected(db, model_name, values):
     """Commit a record, then attempt a duplicate brand name, role name, part number, or
@@ -132,7 +148,10 @@ def test_created_customer_has_uuid_and_timestamps(db):
     """
     from db_models import Customer
     with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100")
+        customer = Customer(first_name="Alex", last_name="Rivera", 
+                            email="email@email.com", phone_number="555-0100", 
+                            street_address="1234 Cool Rd", city="Colorado Springs",
+                            state="Colorado", zip_code="80907")
         session.add(customer)
         session.flush()
         customer_id = customer.id
@@ -152,7 +171,10 @@ def test_customer_update_refreshes_update_time_preserving_creation(db):
     from db_models import Customer
     old = datetime(2000, 1, 1)
     with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100",
+        customer = Customer(first_name="Alex", last_name="Rivera", 
+                            email="email@email.com", phone_number="555-0100", 
+                            street_address="1234 Cool Rd", city="Colorado Springs",
+                            state="Colorado", zip_code="80907",
                             created_on=old, updated_on=old)
         session.add(customer)
         session.flush()
@@ -171,7 +193,10 @@ def test_contact_method_round_trip(db, contact):
     from db_models import Customer
     from db_models.enum_models import PreferredContactMethod
     with db.Session.begin() as session:
-        customer = Customer(first_name="Alex", last_name="Rivera", phone_number="555-0100",
+        customer = Customer(first_name="Alex", last_name="Rivera", 
+                            email="email@email.com", phone_number="555-0100", 
+                            street_address="1234 Cool Rd", city="Colorado Springs",
+                            state="Colorado", zip_code="80907",
                             contact_method=PreferredContactMethod[contact])
         session.add(customer)
         session.flush()
