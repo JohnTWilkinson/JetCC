@@ -1,77 +1,112 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
     <head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>{% block title %}JETCC{% endblock %}</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
         <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="{{ url_for('static', filename='auto.css') }}">
+		<link rel="stylesheet" href="{{ url_for('static', filename='auto.css') }}">
+
+        <!-- Defines the title displayed in the browser tab. -->
+		<title>{% block title %}JETCC{% endblock %}</title>
     </head>
 
+
+
+
     <body>
-        <div class="header">
-            <!-- Displays the name of the application. -->
-			<h1>{% block header %}Welcome to JETCC{% endblock %}</h1>
+		{# 
+			Topbar with logo, title, and user information/buttons
+		#}
+		<header class="topbar">
+			{#
+			Logo & Title
+			#}
+			<a class="brand" href="{{url_for('home.index')}}">
+				<img src="{{ url_for('static', filename='images/header_image.png') }}"
+				 alt="mountain"
+				 class="header_image">
+				<h1 class="title">JETCC</h1>
+			</a>
 
-            <!-- Displays the mountain image from the static image folder. -->
-            <img src="{{ url_for('static', filename='images/header_image.png') }}"
-                 alt="mountain"
-                 class="header_image">
-        </div>
 
-        <!-- navigation bar -->
-        <div class="options">
-            <ul>
-                <!-- Takes the user to the home page. -->
-				<li><a href="{{ url_for("home.index") }}">Home</a></li>
-				{% if current_user.is_authenticated %}
-					<!-- Services dropdown -->
-					<li class="dropdown">
-						<a href="#">Services</a>
+			{#
+			User Links like login, logout, register
+			#}
+			{% if current_user.is_authenticated %}
+			<span class="username">{{current_user.username}}</span>
+			<a class="btn-dark" href="{{url_for('users.logout')}}">Logout</a>
+			{% else %}
+				<a class="btn-dark" href="{{url_for('users.register')}}">Register</a>
+				<a class="btn-dark" href="{{url_for('users.login')}}">Login</a>
+			{% endif %}
+		</header>
 
-						<div class="dropdown_content">
-							<a href="{{ url_for('inventory.index') }}">Inventory</a>
-							<a href="{{ url_for('customers.index') }}">Customers</a>
-							<a href="{{ url_for('work_orders.index') }}">Work Orders</a>
-							<a href="{{ url_for('equipment.index') }}">Equipment</a>
-						</div>
-					</li>
 
-					<li>
-						<a href="{{ url_for('users.logout') }}">Log Out</a>
-					</li>
 
-				{% else %}
-					<li><a href="{{ url_for('users.login') }}">Login</a></li>
-					<li><a href="{{ url_for('users.register') }}">Register</a></li>
+		{#
+		Everything below the top bar
+		#}
+		<div class="layout">
+			{#
+			Sidebar with navigation links
+			#}
+			{% if current_user.is_authenticated %}
+				<nav class="sidebar">
+					<ul>
+						<li><a href="{{url_for('inventory.index')}}">Inventory</a></li>
+						<li><a href="{{url_for('work_orders.index')}}">Work Orders</a></li>
+						<li><a href="{{url_for('equipment.index')}}">Equipment</a></li>
+						<li><a href="{{url_for('customers.index')}}">Customers</a></li>
+					</ul>
+				</nav>
+			{% endif %}
+
+
+			{#
+			Main Content Area of the Page
+			#}
+			<main class="content">
+				{#
+				Flask Messages
+				#}
+				{% with messages = get_flashed_messages(with_categories=true) %}
+				{% if messages %}
+				<div class="flash-messages">
+					{% for category, message in messages %}
+					<div class="flash-message {{ category }}">
+						{{ message }}
+					</div>
+					{% endfor %}
+				</div>
 				{% endif %}
-            </ul>
-        </div>
+				{% endwith %}
+				
 
-        <!-- Displays Flask flash messages. -->
-        <div class="flash-messages">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                        <div class="flash-message {{ category }}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
-        </div>
-        <!-- Main content area for each individual page. -->
-        <div class="page">
-            {% block content %}{% endblock %}
-        </div>
+				{#
+				Page Header (Title and Actions)
+				#}
+				{% block page_header %}
+				<div class="page-header">
+					<h2 class="page-title">{% block page_title %}{% endblock %}</h2>					
+					{% block page_actions %}{% endblock %}
+				</div>
+				{% endblock %}
 
+
+				{#
+				Main Content
+				#}
+				{% block content %}{% endblock %}
+			</main>
+		</div>
+
+		{#
+		Footer
+		#}
         <footer>
             <p>For support call 1-800-555-1234</p>
         </footer>
-
     </body>
 </html>
