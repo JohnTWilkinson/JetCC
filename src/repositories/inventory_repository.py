@@ -5,6 +5,34 @@ from database.database_engine import Session
 from db_models import Inventory
 from error_handling.error_main import *
 
+from sqlalchemy.exc import IntegrityError
+
+
+def add_inventory_repo(part_name:str, part_num:str,quantity:int):
+    if part_name is None or part_num is None or quantity is None:
+        raise WrongFieldError("Part information is needed")
+    with Session() as session:
+        part=Inventory(part_name=part_name,part_number=part_num,quantity=quantity)
+
+        try:
+            session.add(part)
+            session.flush()
+            part_id = part.id
+            session.commit()
+
+        except IntegrityError as exc:
+            session.rollback()
+            
+            if str(exc.orig) == "UNIQUE constraint failed: part.part_number":
+                            raise DuplicateError(
+                                "Part Number already exists"
+                            ) from exc
+            
+            raise
+            
+        return part_id
+
+
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
 def get_inventory_part_by_id_repo(id: Uuid):
