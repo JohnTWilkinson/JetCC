@@ -24,8 +24,8 @@ users_bp=Blueprint('users',__name__,url_prefix='')
 # Handles the Create Account page and processes new user registrations.
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
-@users_bp.route('/create_page', methods=['GET', 'POST'])
-def create_new_user():
+@users_bp.route('/register', methods=['GET', 'POST'])
+def register():
     if request.method == 'POST':
 
         # Retrieves the username and password submitted through the
@@ -44,13 +44,13 @@ def create_new_user():
     # Displays the account creation page.
     # This occurs when the page is initially opened with a GET request
     # or when an existing username was submitted.
-    return render_template('create_new_account.html')
+    return render_template('register.html')
 
-@users_bp.route('/login_page', methods=['GET', 'POST'])
+@users_bp.route('/login', methods=['GET', 'POST'])
 def login():
     # Display the login form without accessing the database.
     if request.method == 'GET':
-        return render_template('login_page.html')
+        return render_template('login.html')
 
     username = request.form['username']
     password = request.form['password']
@@ -59,14 +59,14 @@ def login():
     #TODO: Add remember check
     flask_login.login_user(user)
 
-    return redirect('/inventory_dashboard')
+    return redirect(url_for("index"))
 
 
 @users_bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return redirect("/")
+    return redirect(url_for("index"))
 
 @login_manager.user_loader
 def load_user(user_id):
