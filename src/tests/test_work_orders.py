@@ -14,7 +14,7 @@ def order_factory(equipment_factory):
         """Add and flush a work order and its dependencies, applying any supplied status or
         priority overrides.
         """
-        equipment = equipment_factory(session, suffix)
+        equipment = equipment_factory(session)
         creator = User(first_name="Alex", last_name="Advisor", username="advisor-" + suffix,
                         password_hash="not-a-real-credential")
         order = WorkOrder(equipment=equipment, created_by=creator,

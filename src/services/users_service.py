@@ -1,9 +1,9 @@
 from uuid import UUID
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from error_handling.error_main import *
 
 from db_models import User
+from error_handling.error_main import *
 from repositories.users_repository import *
 
 
@@ -19,7 +19,7 @@ def login_user(username:str, password:str|None=None) -> User:
     if user is None:
         raise ValidationError("That username isn't found.")
     if check_password_hash(user.password_hash,password) is False:
-        raise ValidationError("Incorrect Passwork.")
+        raise ValidationError("Incorrect Password.")
     if user.is_active is False:
         raise AppError("That user has been deactivated.")
     return user

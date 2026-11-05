@@ -37,15 +37,15 @@ def add_equipment_repo(make:str,model:str,year:int,vin:str, customer_id:UUID):
 
 
 # Retrieves a single equipment record using its unique equipment ID, including the information needed to review its relationships.
-def get_equipment_by_id_repo(id:UUID):
+def get_equipment_by_vin_repo(vin:str):
         #search by id
     with Session() as session:
-        getEquipment = session.get(Equipment, id)
+        equipment = session.scalar(select(Equipment).where(Equipment.vin==vin))
 
-        if getEquipment is None:
+        if equipment is None:
             raise WrongFieldError("Equipment doesn't exist")
         
-        return getEquipment
+        return equipment
 
 # Retrieves equipment records matching the provided search criteria.
 def search_equipment_repo(make: str|None=None,model:str|None=None, year:int|None=None, vin:str|None=None) -> Sequence[Equipment] | None:
