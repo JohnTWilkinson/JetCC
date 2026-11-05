@@ -3,6 +3,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	background: whitesmoke;
+	flex: 1;
 }
 
 
@@ -12,6 +13,14 @@ body {
 	background: darkred;
 }
 
+.topbar-left {
+
+}
+
+.topbar-right {
+	margin-left: auto;
+}
+
 .brand {
 	display: flex;
 	flex-direction: row;
@@ -19,6 +28,44 @@ body {
 
 .title {
 	color: White;
+}
+
+.user {
+	color: white;
+}
+
+
+.btn-dark:hover { background: slategray; }
+
+.layout {
+	display: flex;
+	flex-direction: row;
+	flex: 1;
+}
+
+.sidebar {
+	display: flex;
+	flex-direction: column;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.page-header {
+	display: flex;
+	flex-direction: row;
+	flex: 1;
+}
+
+.page-title {
+	color: black;
+}
+
+.page-actions {
+	margin-left: auto;
 }
 
 .btn {
@@ -46,32 +93,6 @@ body {
     font-weight: 800;
     cursor: pointer;
 }
-
-.btn-dark:hover { background: slategray; }
-
-.layout {
-	display: flex;
-	flex-direction: row;
-}
-
-.sidebar {
-	display: flex;
-	flex-direction: column;
-}
-
-.content {
-	display: flex;
-	flex-direction: column;
-}
-
-.page-header {
-	
-}
-
-.page-title {
-
-}
-
 
 /* ============================================================
    GENERAL PAGE

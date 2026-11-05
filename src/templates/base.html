@@ -23,24 +23,28 @@
 			{#
 			Logo & Title
 			#}
-			<a class="brand" href="{{url_for('home.index')}}">
-				<img src="{{ url_for('static', filename='images/header_image.png') }}"
-				 alt="mountain"
-				 class="header_image">
-				<h1 class="title">JETCC</h1>
-			</a>
+			<div class="topbar-left">
+				<a class="brand" href="{{url_for('home.index')}}">
+					<img src="{{ url_for('static', filename='images/header_image.png') }}"
+					alt="mountain"
+					class="header_image">
+					<h1 class="title">JETCC</h1>
+				</a>
+			</div>
 
 
 			{#
 			User Links like login, logout, register
 			#}
-			{% if current_user.is_authenticated %}
-			<span class="username">{{current_user.username}}</span>
-			<a class="btn-dark" href="{{url_for('users.logout')}}">Logout</a>
-			{% else %}
+			<div class="topbar-right">
+				{% if current_user.is_authenticated %}
+				<span class="user">{{current_user.first_name}} {{current_user.last_name}}</span>
+				<a class="btn-dark" href="{{url_for('users.logout')}}">Logout</a>
+				{% else %}
 				<a class="btn-dark" href="{{url_for('users.register')}}">Register</a>
 				<a class="btn-dark" href="{{url_for('users.login')}}">Login</a>
-			{% endif %}
+				{% endif %}
+			</div>
 		</header>
 
 
@@ -90,7 +94,7 @@
 				{% block page_header %}
 				<div class="page-header">
 					<h2 class="page-title">{% block page_title %}{% endblock %}</h2>					
-					{% block page_actions %}{% endblock %}
+					<div class="page-actions">{% block page_actions %}{% endblock %}</div>
 				</div>
 				{% endblock %}
 
