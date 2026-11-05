@@ -184,11 +184,14 @@ a {
 
 .search {
     background-color: whitesmoke;
+	padding: 10px;
+    margin-bottom: 20px;
 }
 
 .search input[type="text"] {
-    padding: 5px;
-    margin: 10px;
+	width: 100%;
+    padding: 8px;
+    margin: 0;
     border: none;
     font-size: 15px;
 }
@@ -208,11 +211,9 @@ img {
 
 .page {
     flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 100%;
-    margin: 0;
+	max-width: 1200px;
+    margin: 0 auto;
     padding: 20px;
 }
 
