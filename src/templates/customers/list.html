@@ -2,12 +2,20 @@
 
 {% block title %}View Customers{% endblock %}
 
+
+
+{% block page_title%}
+Customers
+{% endblock %}
+{% block page_actions %}
+<a class="btn" href="{{ url_for("customers.add") }}">Add Customer</a>
+{% endblock %}
+
+
+
 {% block content %}
 
-<div class="page-header">
-	<h2>Customers</h2>
-	<a class="btn" href="{{ url_for("customers.add") }}">Add Customer</a>
-</div>
+
 
 <div class="search">
     <input type="text" placeholder="Search...">
