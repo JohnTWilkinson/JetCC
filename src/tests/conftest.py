@@ -66,12 +66,15 @@ def equipment_factory():
     """Return a factory for valid equipment with an owner, brand, and type."""
     from db_models import Customer, Equipment
 
-    def create(session, suffix="one"):
+    def create(session):
         """Flush equipment and its dependencies without committing the caller's session."""
-        customer = Customer(first_name="Alex", last_name=suffix, phone_number="555-0100")
+        customer = Customer(first_name="Alex", last_name="Riviera",
+                            email="email@email.com", phone_number="555-0100",
+                            street_address="1234 Cool Rd",city="Colorado Springs", 
+                            state="Colorado", zip_code="80907" )
         equipment = Equipment(
-            model="Test model", customer=customer,
-            serial_number=f"SN-{suffix}",
+            make="Test Make",model="Test model", year=2026,customer=customer,
+            vin="C00lVin123",
         )
         session.add(equipment)
         session.flush()
