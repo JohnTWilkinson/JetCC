@@ -1,47 +1,44 @@
-
 {% extends "base.html" %}
 
-{% block title %}View Customer Database{% endblock %}
+{% block title %}View Customers{% endblock %}
 
 {% block content %}
 
-<!-- Displays customer database information. -->
+<div class="page-header">
+	<h2>Customers</h2>
+	<a class="btn" href="{{ url_for("customers.add") }}">Add Customer</a>
+</div>
+
 <div class="search">
     <input type="text" placeholder="Search...">
 </div>
 
-<div class="inventory">
-
+<div class="table-wrapper">
     <table>
         <tr>
-            <th>Customer ID</th>
-            <th>Customer Name</th>
-            <th>Customer Number</th>
-            <th>Customer Address</th>
-            <th>Customer Notes</th>
+            <th>Name</th>
+			<th>Equipment</th>
+            <th>Phone</th>
+            <th>Email</th>
         </tr>
 
         <!-- Access customer data from the database and display it in the table. -->
-        {% for customer in customer_data %}
+        {% for customer in customers %}
 
         <tr>
-            <td>{{ customer[0] }}</td>
-            <td>{{ customer[1] }}</td>
-            <td>{{ customer[2] }}</td>
-            <td>{{ customer[3] }}</td>
-            <td>{{ customer[4] }}</td>
+			<td>
+				<a href="{{ url_for("customers.detail", customer_id=customer.id) }}">
+					{{ customer.first_name }} {{ customer.last_name }}</td>
+				</a>
+            <td>{{ customer.equipment }}</td>
+            <td>{{ customer.phone_number }}</td>
+            <td>{{ customer.email }}</td>
         </tr>
 
+		{% else %}
+		<tr><td colspan="4">No customers found.</td></tr>
         {% endfor %}
 
     </table>
 </div>
-
-<br>
-
-<!-- Returns the user to the inventory dashboard. -->
-<form class="view_button" action="/inventory_dashboard" method="GET">
-    <button type="submit">Back to Dashboard</button>
-</form>
-
 {% endblock %}
