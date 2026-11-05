@@ -11,7 +11,7 @@
 
     <div class="form">
         <!-- Submits the login information to Flask. -->
-        <form action="/login_page" method="POST">
+		<form action="{{ url_for("users.login") }}" method="POST">
 
             <div class="login-row">
                 <label for="username">Username:</label>
