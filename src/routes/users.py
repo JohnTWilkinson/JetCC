@@ -59,14 +59,14 @@ def login():
     #TODO: Add remember check
     flask_login.login_user(user)
 
-    return redirect(url_for("index"))
+    return redirect(url_for("home.index"))
 
 
 @users_bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for("index"))
+    return redirect(url_for("home.index"))
 
 @login_manager.user_loader
 def load_user(user_id):

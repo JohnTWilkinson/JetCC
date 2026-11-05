@@ -16,7 +16,7 @@
 
     <!-- Form for creating a new account. -->
     <div class="form">
-        <form action="/create_page" method="POST">
+		<form action="{{ url_for("users.register") }}" method="POST">
 
             <!-- First name input field. -->
             <label for="user_first_name">First Name:</label>

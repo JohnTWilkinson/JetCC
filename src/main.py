@@ -23,6 +23,7 @@ from routes.equipment import equipment_bp
 from routes.home import home_bp
 from routes.inventory import inventory_bp
 from routes.users import login_manager, users_bp
+from routes.work_orders import work_orders_bp
 
 # creates flask object main
 app = Flask(__name__)
@@ -37,6 +38,7 @@ app.register_blueprint(users_bp)
 app.register_blueprint(inventory_bp)
 app.register_blueprint(customers_bp)
 app.register_blueprint(equipment_bp)
+app.register_blueprint(work_orders_bp)
 
 
 #TODO: Use an actual secret key....
