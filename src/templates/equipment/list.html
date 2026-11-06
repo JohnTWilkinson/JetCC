@@ -1,7 +1,18 @@
 
 {% extends "base.html" %}
 
-{% block title %}View Equipment Database{% endblock %}
+{% block title %}View Equipment{% endblock %}
+
+
+{% block page_title %}
+Equipment
+{% endblock page_title %}
+
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for("equipment.add") }}">Add Equipment</a>
+{% endblock page_actions %}
+
 
 {% block content %}
 
@@ -11,7 +22,7 @@
 </div>
 
 <!-- Displays equipment database information. -->
-<div class="inventory">
+<div class="table-wrapper">
 
     <table>
         <tr>
@@ -30,18 +41,10 @@
             <td>{{ equipment[2] }}</td>
             <td>{{ equipment[3] }}</td>
         </tr>
-
+		{% else %}
+		<tr><td colspan="4">No equipment found.</td></tr>
         {% endfor %}
-
     </table>
 
 </div>
-
-<br>
-
-<!-- Sends the user back to the inventory dashboard. -->
-<form class="view_button" action="/inventory_dashboard" method="GET">
-    <button type="submit">Back to Dashboard</button>
-</form>
-
 {% endblock %}

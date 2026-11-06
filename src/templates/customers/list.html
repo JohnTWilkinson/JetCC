@@ -7,16 +7,16 @@
 {% block page_title%}
 Customers
 {% endblock %}
+
+
+
 {% block page_actions %}
-<a class="btn" href="{{ url_for("customers.add") }}">Add Customer</a>
+<a class="btn btn-header" href="{{ url_for("customers.add") }}">Add Customer</a>
 {% endblock %}
 
 
 
 {% block content %}
-
-
-
 <div class="search">
     <input type="text" placeholder="Search...">
 </div>
@@ -32,7 +32,6 @@ Customers
 
         <!-- Access customer data from the database and display it in the table. -->
         {% for customer in customers %}
-
         <tr>
 			<td>
 				<a href="{{ url_for("customers.detail", customer_id=customer.id) }}">
@@ -42,7 +41,6 @@ Customers
             <td>{{ customer.phone_number }}</td>
             <td>{{ customer.email }}</td>
         </tr>
-
 		{% else %}
 		<tr><td colspan="4">No customers found.</td></tr>
         {% endfor %}
