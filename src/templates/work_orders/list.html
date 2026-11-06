@@ -1,7 +1,17 @@
 
 {% extends "base.html" %}
 
-{% block title %}View Work Order Database{% endblock %}
+{% block title %}View Work Orders{% endblock %}
+
+
+{% block page_title %}
+Work Orders
+{% endblock page_title %}
+
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for("work_orders.add") }}">Add Work Order</a>
+{% endblock page_actions %}
 
 {% block content %}
 
@@ -11,7 +21,7 @@
 </div>
 
 <!-- Displays work orders database information. -->
-<div class="inventory">
+<div class="table-wrapper">
     <table>
         <tr>
             <th>Work Order Number</th>
@@ -28,16 +38,11 @@
             <td>{{ work_order[2] }}</td>
             <td>{{ work_order[3] }}</td>
         </tr>
+		{% else %}
+		<tr><td colspan="4">No work orders found.</td></tr>
         {% endfor %}
 
     </table>
 </div>
-
-<br>
-
-<!-- Returns the user to the inventory dashboard. -->
-<form class="view_button" action="/inventory_dashboard" method="GET">
-    <button type="submit">Back to Dashboard</button>
-</form>
 
 {% endblock %}

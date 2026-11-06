@@ -1,113 +1,262 @@
-body {
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
-	background: whitesmoke;
-	flex: 1;
+:root {
+	/* Red (lightest → darkest) */
+	--red-100: #E56B73;
+	--red-300: #D1343F;
+	--red-500: #BD0A16; /* base */
+	--red-700: #9C0812;
+	--red-900: #6B050C;
+
+	/* Charcoal (lightest → darkest) */
+	--charcoal-100: #5C5C5C;
+	--charcoal-300: #404040;
+	--charcoal-500: #242424; /* base */
+	--charcoal-700: #1B1B1B;
+	--charcoal-900: #121212;
+
+	/* Whitish */
+	--white: #FFFFFF;
+	--whitesmoke: #F5F5F5;
+	--off-white: #E8E8E8;
+
+	/* Muted teal (lightest → darkest) */
+	--teal-100: #8FA9A9;
+	--teal-500: #5B7B7B; /* base */
+	--teal-900: #3A5252;
+
+	--shadow: rgba(0, 0, 0, 0.6);
+
+    --space: 20px;
 }
 
+body {
+    min-height: 100vh;
+	margin: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--whitesmoke);
+    color: var(--charcoal-500);
+    font-family: 'Courier New', Courier, monospace;
+}
 
 .topbar {
-	display: flex;
-	flex-direction: row;
-	background: darkred;
-}
-
-.topbar-left {
-
-}
-
-.topbar-right {
-	margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    padding: 5px var(--space);
+	background: var(--red-500);
 }
 
 .brand {
 	display: flex;
-	flex-direction: row;
+	align-items: center;
+	gap: 10px;
 }
 
 .title {
-	color: White;
+	margin: 0;
+	color: var(--white);
+	text-shadow: 0 1px 2px var(--shadow);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
 }
 
 .user {
-	color: white;
+    color: var(--white);
+    font-weight: 800;
+    text-shadow: 0 1px 2px var(--shadow);
 }
-
-
-.btn-dark:hover { background: slategray; }
 
 .layout {
 	display: flex;
-	flex-direction: row;
 	flex: 1;
 }
 
 .sidebar {
-	display: flex;
-	flex-direction: column;
+	flex-shrink: 0;
+	width: 220px;
+	padding: var(--space) 0;
+	background: var(--charcoal-500);
+}
+
+.sidebar ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.sidebar a {
+	display: block;
+	padding: 12px var(--space);
+	color: var(--white);
+}
+
+.sidebar a:hover {
+	background: var(--charcoal-300);
 }
 
 .content {
-	display: flex;
-	flex-direction: column;
 	flex: 1;
+	min-width: 0;
+	padding: var(--space);
 }
 
 .page-header {
 	display: flex;
-	flex-direction: row;
-	flex: 1;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 15px;
+	margin-bottom: var(--space);
+	border-bottom: 2px solid var(--red-500);
 }
 
-.page-title {
-	color: black;
+.page-header h2 {
+	margin: 0;
+	text-align: left;
+	color: var(--charcoal-500);
+}
+
+footer {
+    position: static;
+    margin-top: auto;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    padding: 35px;
+    font-weight: 800;
+    /* background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%); */
+	background: var(--red-500);
+    color: var(--white);
+}
+
+footer p {
+    margin: 0;
+	text-shadow: 0 1px 2px var(--shadow);
 }
 
 .page-actions {
 	margin-left: auto;
 }
 
+.table-wrapper {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	margin: 0;
+}
+
 .btn {
+    --btn-bg: var(--red-500);
+    --btn-bg-hover: var(--red-300);
+
     display: inline-block;
     padding: 8px 16px;
-    background: darkred;       
-    color: white;              
+    background: var(--btn-bg);
+    color: white;
     border: none;
     border-radius: 4px;
-    font-family: 'Courier New', Courier, monospace;
     font-weight: 800;
     cursor: pointer;
 }
-
-.btn:hover { background: red; }
+.btn:hover { background: var(--btn-bg-hover); }
 
 .btn-dark {
-    display: inline-block;
-    padding: 8px 16px;
-    background: #450000;
-    color: white;              
+	--btn-bg: var(--charcoal-500);
+	--btn-bg-hover: var(--charcoal-300);
+}
+
+
+/* Made to look like a folder tab. On a whim */
+.btn-header {
+	border-radius: 0px;
+	clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+	border-top-left-radius: 14px;
+	border-top-right-radius: 14px;
+	/* border-bottom-left-radius: 0px; */
+	/* border-bottom-right-radius: 0px; */
+}
+
+.btn-teal{
+	--btn-bg: var(--teal-500);
+	--btn-bg-hover: var(--teal-100);
+}
+
+.search {
+    background-color: whitesmoke;
+	padding: 10px;
+	width: 100%;
+	margin: 0;
+}
+
+.search input[type="text"] {
+    padding: 8px;
+	width: 100%;
+    margin: 0;
     border: none;
-    border-radius: 4px;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 800;
-    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Flash message container */
+.flash-messages {
+    width: 80%;
+    max-width: 600px;
+    margin: 15px auto;
+    text-align: center;
+}
+
+/* General flash message styling */
+.flash-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+}
+
+/* Error messages */
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Success messages */
+.flash-message.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Warning messages */
+.flash-message.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+/* Informational messages */
+.flash-message.info {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #b6effb;
 }
 
 /* ============================================================
    GENERAL PAGE
    ============================================================ */
 
-html, body {
-    min-height: 100%;
-    margin: 0;
-    padding: 0;
-}
 
 * {
     box-sizing: border-box;
 }
-
 
 /* ============================================================
    HEADINGS
@@ -115,9 +264,7 @@ html, body {
 
 h2, h3 {
     font-family: 'Courier New', Courier, monospace;
-    text-align: center;
     font-weight: 500;
-    color: white;
 }
 
 /* ============================================================
@@ -155,7 +302,7 @@ a {
     margin: 0.67em 0;
 }
 
-.header_image {
+.title_image{
     width: 70px;
     height: 70px;
     object-fit: contain;
@@ -442,28 +589,6 @@ form {
     margin: 20px auto 0;
 }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-
-
-
-/* ============================================================
-   TOOLBAR / HEADER 
-   ============================================================ */
-
-.page-header h2 { margin: 0; }
-/* ============================================================
-   TABLES
-   ============================================================ */
-
-.table-wrapper {
-	overflow-x: auto
-}
-
-/* underline links in tables*/
-td a { text-decoration: underline; }
-
 
 /* ============================================================
    CUSTOMER ENTRY / DASHBOARD FORM
@@ -576,23 +701,7 @@ tr {
    FOOTER
    ============================================================ */
 
-footer {
-    position: static;
-    margin-top: auto;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    width: 100%;
-    text-align: center;
-    padding: 35px;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 800;
-    background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
-    color: white;
-}
 
-footer p {
-    margin: 0;
-}
 
 /* ============================================================
    SMALL SCREENS
@@ -656,51 +765,3 @@ footer p {
     }
 }
 
-/* ============================================================
-   FLASH MESSAGES 
-============================================================ */
-   
-/* Flash message container */
-.flash-messages {
-    width: 80%;
-    max-width: 600px;
-    margin: 15px auto;
-    text-align: center;
-}
-
-/* General flash message styling */
-.flash-message {
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    font-family: "Courier New", monospace;
-    font-weight: bold;
-}
-
-/* Error messages */
-.flash-message.error {
-    background-color: #f8d7da;
-    color: #842029;
-    border: 1px solid #f5c2c7;
-}
-
-/* Success messages */
-.flash-message.success {
-    background-color: #d1e7dd;
-    color: #0f5132;
-    border: 1px solid #badbcc;
-}
-
-/* Warning messages */
-.flash-message.warning {
-    background-color: #fff3cd;
-    color: #664d03;
-    border: 1px solid #ffecb5;
-}
-
-/* Informational messages */
-.flash-message.info {
-    background-color: #cff4fc;
-    color: #055160;
-    border: 1px solid #b6effb;
-}
