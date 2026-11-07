@@ -26,17 +26,17 @@ def add_equipment(make:str,model:str,year:int,vin:str, customerEmail:str) -> UUI
         return add_equipment_repo(make,model,year, vin, customer)
 
 # Locates one or more equipment records using the supported equipment search criteria.
-def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentId: UUID|None =None) -> Sequence[Equipment] | Equipment | None:
+def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentVin: str|None =None) -> Sequence[Equipment] | Equipment | None:
 
     make=(make or "").strip() or None
     model=(model or "").strip() or None
     vin=(vin or "").strip() or None
     
-    if all (value is None for value in (make,model,year,vin,equipmentId)):
+    if all (value is None for value in (make,model,year,vin,equipmentVin)):
         raise WrongFieldError("No information provided")
     
-    if equipmentId is not None:
-        return get_equipment_by_id_repo(equipmentId)
+    if equipmentVin is not None:
+        return get_equipment_by_vin_repo(equipmentVin)
     else:
         return search_equipment_repo(make=make,model=model, year=year, vin=vin)
 
