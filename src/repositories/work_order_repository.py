@@ -31,15 +31,27 @@ def add_work_order_repo(customer_complaint: str, equipment_id: UUID):
 
 
 # Retrieves one or more work orders that match the provided search or filter criteria.
-def search_work_orders_repo(equipment):
+def search_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityLevel|None=None, workOrderId:UUID|None=None, equipmentId:UUID|None=None):
+    if all(value is None for value in(status,priority,workOrderId,equipmentId)):
+        raise WrongFieldError("Information was not provided")
     #search for a work order by customer name
     with Session() as session:
-        workOrderSearch=select(WorkOrder).where(WorkOrder.equipment == equipment).order_by(WorkOrder.id)
+        query=select(WorkOrder).order_by(WorkOrder.id)
+        if workOrderId is not None:
+            query=query.where(WorkOrder.id==workOrderId)
+            return session.scalars(query).all()
+        if equipmentId is not None:
+            query=query.where(WorkOrder.equipment_id==equipmentId)
+        if status is not None:
+            query=query.where(WorkOrder.status==status)
+        if priority is not None:
+            query=query.where(WorkOrder.priority==priority)
 
-        if workOrderSearch != []:
-            return session.scalars(workOrderSearch).all()
+        results=session.scalars(query).all()
+        if results is None:
+            raise ValidationError("No Equipment found with the provided information")
         else:
-            raise WrongFieldError("Failed to search work order")
+            return results
     
 # Saves changes made to an existing work order record in the database.%
 def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None, 
