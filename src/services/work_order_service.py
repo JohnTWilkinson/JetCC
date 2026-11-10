@@ -10,9 +10,13 @@ from repositories.work_order_repository import *
 
 
 # create a new work order
-def create_work_order(customer_complaint:str, vin:str):
-    if customer_complaint is None or vin is None:
-        raise WrongFieldError("Customer Complaint or Vin is empty")
+def create_work_order(customer_complaint:str, vin:str, username:str):
+    customer_complaint=(customer_complaint or "").strip()
+    vin=(vin or "").strip()
+    username=(username or "").strip()
+
+    if not all((customer_complaint,vin,username)):
+        raise WrongFieldError("Customer Complaint, Vin or created by username is empty")
     matches=search_equipment_repo(vin=vin)
     
     if not matches:
@@ -21,7 +25,7 @@ def create_work_order(customer_complaint:str, vin:str):
         raise ValidationError("Multiple equipment items found")
     else:
         equipment_id=matches[0].id
-        return add_work_order_repo(customer_complaint,equipment_id)
+        return add_work_order_repo(customer_complaint,equipment_id,username)
 
 
 # get a specific work order if they have the equipment information
@@ -40,7 +44,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
             return search_work_orders_repo(equipmentId=equipment.id)
     else:
         equipment=search_equipment_repo(make=make,model=model,year=year)
-        if equipment is None:
+        if not equipment:
             raise ValidationError("equipment could not be found with the provided Make, Model and Year")
         elif len(equipment)>1:
             raise ValidationError("multiple matches were found with the provided Make, Model and Year")
@@ -55,7 +59,7 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
         raise WrongFieldError("No information was provided")
 
     workOrders=search_work_orders_repo(status=status,priority=priority,workOrderId=workOrderId)
-    if workOrders is None:
+    if not workOrders:
         raise ValidationError("No work order found with the provided information")
     else:
         return workOrders
@@ -63,15 +67,21 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
 # update the information of the work_order. Used for everything except the status and the close out the work order
 def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=None, status:WorkOrderStatus|None=None,  priority:PriorityLevel|None=None, customer_complaint:str|None=None, 
                             diagnosis:str|None=None, repair_notes:str|None=None) -> None:
+    if customer_complaint is not None:
+        customer_complaint=(customer_complaint).strip() or None
+    if diagnosis is not None:
+        diagnosis=(diagnosis).strip() or None
+    if repair_notes is not None:
+        repair_notes=(repair_notes or "").strip() or None
+
+    if workOrderId is None and equipmentId is None:
+        raise WrongFieldError("Work Order Id or Equipment Id must be provided")
     
-    customer_complaint=(customer_complaint or "").strip() or None
-    diagnosis=(diagnosis or "").strip() or None
-    repair_notes=(repair_notes or "").strip() or None
+    
+    if all(values is None for values in(status,priority,customer_complaint,diagnosis,repair_notes)):
+        raise WrongFieldError("At least one field must be provided")
 
-    if all(values is None for values in(workOrderId,status,priority,customer_complaint,diagnosis,repair_notes)):
-        raise WrongFieldError("Fields must be provided")
-
-    if workOrderId is not None:
+    if workOrderId:
         update_work_order_repo(workOrderId, status=status,priority=priority,customer_complaint=customer_complaint,
                                 diagnosis=diagnosis,repair_notes=repair_notes)
         return
@@ -89,29 +99,33 @@ def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=
 
 # change the work_order status
 def change_work_order_status(newStatus:WorkOrderStatus,workOrderId:UUID|None=None,equipmentId:UUID|None=None):
-    if workOrderId is None and equipmentId is None:
+    
+    if not isinstance(newStatus,WorkOrderStatus):
+        raise WrongFieldError("A valid work order status must be provided")
+    
+    if not workOrderId and not equipmentId :
         raise WrongFieldError("Work order id or equipment id must be provided")
-    if workOrderId is not None:
+    if workOrderId:
         workOrder=search_work_orders_repo(workOrderId=workOrderId)
-        if workOrder is None:
+        if not workOrder:
             raise ValidationError("Work order could not be found with that ID")
         elif len(workOrder) >1:
             raise ValidationError("More than 1 work order was found with that ID")
         else:
-            workOrder[0].status=newStatus
+            update_work_order_repo(id=workOrder[0].id, status=newStatus)
             return
-    if equipmentId is not None:
+    if equipmentId:
             workOrder=search_work_orders_repo(equipmentId=equipmentId)
-            if workOrder is None:
+            if not workOrder:
                 raise ValidationError("Work order could not be found with that ID")
             elif len(workOrder) >1:
                 raise ValidationError("More than 1 work order was found with that ID")
             else:
-                workOrder[0].status=newStatus
+                update_work_order_repo(id=workOrder[0].id,status=newStatus)
                 return
 
-# check work_order against completion validation and then close out work order
+# close out work order
 def complete_work_order(workOrderId:UUID|None=None,equipmentId:UUID|None=None):
-    if workOrderId is None and equipmentId is None:
+    if not workOrderId and not equipmentId:
         raise ValidationError("Work order id or equipment id is necessary")
     change_work_order_status(WorkOrderStatus.CLOSED_OUT,workOrderId=workOrderId,equipmentId=equipmentId)
