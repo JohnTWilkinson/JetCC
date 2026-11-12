@@ -1,80 +1,48 @@
-
 {% extends "base.html" %}
 
-{% block title %}Add Equipment Dashboard{% endblock %}
+{% block title %}New Equipment{% endblock %}
+
+
+{% block page_title %}
+New Equipment
+{% endblock page_title %}
+
 
 {% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="make">Make</label>	
+			<input type="text" name="make" id="make" required>
+		</div>
 
-<!-- Equipment and customer information form. -->
-<div class="input">
-    <form action="/add_part" method="POST">
+		<div class="form-field">
+			<label for="model">Model</label>	
+			<input type="text" name="model" id="model" required>
+		</div>
+	</div>
 
-        <p>Equipment Information:</p>
+	<div class="form-row">
+		<div class="form-field">
+			<label for="year">Year</label>	
+			<input type="text" name="year" id="year" required>
+		</div>
+		<div class="form-field">
+			<label for="vin">VIN</label>	
+			<input type="text" name="vin" id="vin" required>
+		</div>
+		<div class="form-field">
+			<label for="customer_email">Customer's Email</label>	
+			<input type="email" name="customer_email" id="customer_email[]" required>
+		</div>
+	</div>
 
-        <label for="equipment_name">Equipment Name:</label>
-        <input type="text" id="equipment_name" name="equipment_name"
-               required placeholder=" ex. Hydraulic Lift">
 
-        <label for="equipment_id">Equipment ID:</label>
-        <input type="text" id="equipment_id" name="equipment_id"
-               required placeholder=" ex. EQ123">
-
-        <br>
-        <br>
-        <br>
-
-        <p>Customer Information:</p>
-
-        <label for="customer_name">Customer Name:</label>
-        <input type="text" id="customer_name" name="customer_name"
-               required placeholder=" ex. John Doe">
-
-        <label for="customer_id">Customer ID:</label>
-        <input type="text" id="customer_id" name="customer_id"
-               required placeholder=" ex. CUST456">
-
-        <br>
-        <br>
-        <br>
-
-        <div class="status_notes">
-            <div class="status_field">
-                <label for="order_status">Repair Status:</label>
-
-                <select name="order_status" id="order_status" required>
-                    <option value="" disabled selected hidden>Select a status</option>
-                    <option value="EVALUATING">Evaluating</option>
-                    <option value="QUOTE">Quote</option>
-                    <option value="PENDING">Pending</option>
-                    <option value="IN PROGRESS">In Progress</option>
-                    <option value="WAITING ON PARTS">Waiting on Parts</option>
-                    <option value="COMPLETED">Completed</option>
-                </select>
-            </div>
-
-            <br>
-
-            <div class="notes_field">
-                <label for="notes">Notes:</label>
-                <input type="text" id="notes" name="notes"
-                       placeholder="Additional information">
-            </div>
-        </div>
-
-        <br>
-        <br>
-        <br>
-
-        <button type="submit">Add/Update Order</button>
-
-    </form>
-</div>
-
-<br>
-
-<!-- Opens the order database view. -->
-<form class="view_button" action="/view_order_db" method="GET">
-    <button type="submit">View Order Database</button>
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('equipment.index') }}">Cancel</a>
+	</div>
 </form>
 
-{% endblock %}
+
+{% endblock content %}
