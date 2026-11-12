@@ -1,15 +1,69 @@
-{% extends base.html %}
+{% extends "base.html" %}
 
-{% block title %}Add Customer{% endblock %}
+{% block title %}New Customer{% endblock %}
 
 
 {% block page_title %}
-Add Customers
+New Customer
 {% endblock page_title %}
 
 
 {% block content %}
-<ul class="form-content">
-	<li></li>
-</ul>
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="first_name">First Name</label>	
+			<input type="text" name="first_name" id="first_name" required>
+		</div>
+
+		<div class="form-field">
+			<label for="last_name">Last Name</label>	
+			<input type="text" name="last_name" id="last_name" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="email_address">Email Address</label>	
+			<input type="email" name="email_address" id="email_address" required>
+		</div>
+
+		<div class="form-field">
+			<label for="phone_number">Phone Number</label>	
+			<input type="tel" name="phone_number" id="phone_number" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="street">Street</label>	
+			<input type="text" name="street" id="street" required>
+		</div>
+	</div>
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="city">City</label>	
+			<input type="text" name="city" id="city" required>
+		</div>
+
+		<div class="form-field narrow">
+			<label for="state">State</label>	
+			<input type="text" name="state" id="state" required>
+		</div>
+		
+		<div class="form-field narrow">
+			<label for="zip_code">Zip Code</label>	
+			<input type="text" name="zip_code" id="zip_code" required>
+		</div>
+	</div>
+
+
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('customers.index') }}">Cancel</a>
+	</div>
+</form>
+
+
 {% endblock content %}
