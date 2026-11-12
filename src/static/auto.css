@@ -271,8 +271,8 @@ table {
     flex: 1 1 110px;
     min-width: 0;
 }
-.form-field.wide   { flex: 3 1 240px; }
-.form-field.narrow { flex: 0 1 110px; }
+.form-field.narrow { flex: 0 1 220px; }
+.form-field.tall { flex: 1 1 220px; }
 
 .form-field label { font-weight: 600; font-size: 14px; }
 
