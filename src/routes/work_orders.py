@@ -1,5 +1,7 @@
 from flask import Blueprint, redirect, render_template, request, url_for
-from flask_login import login_required
+from flask_login import current_user, login_required
+
+from services.work_order_service import create_work_order
 
 work_orders_bp=Blueprint('work_orders',__name__,url_prefix='/work-orders')
 
@@ -15,5 +17,9 @@ def add():
         return render_template("work_orders/add.html")
 
 
-    # TODO: Implement form functionality once the backend is done
+    vin = request.form["vin"]
+    customer_complaint = request.form["customer_complaint"]
+    username = current_user.username
+
+    create_work_order(vin, customer_complaint, username)
     return redirect(url_for("work_orders.add"))
