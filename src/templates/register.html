@@ -1,55 +1,41 @@
 
 {% extends "base.html" %}
 
-{% block title %}Create Account Page{% endblock %}
+{% block title %}Register{% endblock %}
+
+{% block page_title %}
+Register
+{% endblock page_title %}
 
 {% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="first_name">First Name</label>			
+			<input type="text" name="first_name" id="first_name" required>
+		</div>
+		<div class="form-field">
+			<label for="last_name">Last Name</label>			
+			<input type="text" name="last_name" id="last_name" required>
+		</div>
+	</div>
+	<div class="form-row">
+		<div class="form-field">
+			<label for="username">Username</label>			
+			<input type="text" name="username" id="username" required>
+		</div>
+	</div>
 
-<!-- Main content area of the create account page. -->
-<div class="body">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="password">Password</label>			
+			<input type="password" name="password" id="password" required>
+		</div>
+	</div>
 
-    <!-- Displays the account creation heading. -->
-    <h2>Welcome New User!</h2>
+	<div class="form-actions">
+		<button class="btn" type="submit">Login</button>
+	</div>
+</form>
 
-    <!-- Provides instructions for creating an account. -->
-    <h3>Please choose a username and password</h3>
-
-    <!-- Form for creating a new account. -->
-    <div class="form">
-		<form action="{{ url_for("users.register") }}" method="POST">
-
-            <!-- First name input field. -->
-            <label for="user_first_name">First Name:</label>
-            <input type="text" id="user_first_name" name="first_name"
-                   required placeholder=" ex. John">
-
-            <!-- Last name input field. -->
-            <label for="user_last_name">Last Name:</label>
-            <input type="text" id="user_last_name" name="last_name"
-                   required placeholder=" ex. Doe">
-
-            <br>
-            <br>
-
-            <!-- Username input field. -->
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username"
-                   required placeholder=" ex. johndoe">
-
-            <!-- Password input field. -->
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password"
-                   required placeholder=" ex. password123">
-
-            <br>
-            <br>
-            <br>
-
-            <!-- Submits the new account information. -->
-            <button type="submit">Submit</button>
-
-        </form>
-    </div>
-</div>
-
-{% endblock %}
+{% endblock content%}
