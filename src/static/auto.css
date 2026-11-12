@@ -168,7 +168,7 @@ table {
 }
 .btn:hover { background: var(--btn-bg-hover); }
 
-.btn-dark {
+.btn.dark {
 	--btn-bg: var(--charcoal-500);
 	--btn-bg-hover: var(--charcoal-300);
 }
@@ -184,7 +184,7 @@ table {
 	/* border-bottom-right-radius: 0px; */
 }
 
-.btn-teal{
+.btn.teal{
 	--btn-bg: var(--teal-500);
 	--btn-bg-hover: var(--teal-100);
 }
