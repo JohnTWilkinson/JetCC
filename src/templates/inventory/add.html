@@ -1,105 +1,41 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-    <head>
-        <!-- Defines the title displayed in the browser tab. -->
-        <title>Database Dashboard</title>
+{% block title %}Add Part{% endblock %}
 
-        <!-- Loads the shared stylesheet used throughout the application. -->
-        <link rel="stylesheet" href="../static/auto.css">
-    </head>
 
-    <body>
-        <div class="header">
-            <!-- Displays the title of the inventory dashboard. -->
-            <h1>Welcome to the Inventory Dashboard</h1>
+{% block page_title %}
+Add Part 
+{% endblock page_title %}
 
-            <!-- Displays the wrench image from the static image folder. -->
-            <img src="../static/images/header_image.png" alt="wrench" class="header_image">
-        </div>
 
-        <!-- navigation bar for the inventory dashboard, allowing users to log out or access various services. -->
-        <div class="options">
-            <ul>
-                <li>
-                    <a href="/home_page">Log Out</a>
-                </li>
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="part_name">Part Name</label>	
+			<input type="text" name="part_name" id="part_name" required>
+		</div>
+	</div>
 
-                <!-- Services dropdown -->
-                <li class="dropdown">
-                    <a href="/create_page">Services</a>
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="part_number">Part Number</label>	
+			<input type="text" name="part_number" id="part_number" required>
+		</div>
+	</div>
 
-                    <div class="dropdown_content">
-                        <a href="/inventory_dashboard">Inventory Dashboard</a>
-                        <a href="/view_database">View Database</a>
-                        <a href="/customer_dashboard">Customer Dashboard</a>
-                        <a href="/orders_dashboard">Orders Dashboard</a>
-                        <a href="/work_orders_dashboard">Work Orders Dashboard</a>
-                        <a href="/equipment_dashboard">Equipment Dashboard</a>
-                    </div>
-                </li>
-            </ul>
-        </div>
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="quantity">Quantity</label>	
+			<input type="number" name="quantity" id="quantity" required>
+		</div>
+	</div>
 
-        <!-- main content area of the inventory dashboard, displaying a form for adding new inventory items. -->
-        <div class="input">
-            <!-- Sends inventory information to the /add_part route. -->
-            <form action="/add_part" method="POST">
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('inventory.index') }}">Cancel</a>
+	</div>
+</form>
 
-                <!-- Part name input. -->
-                <p>Part Name:</p>
-                <input type="text" name="part_name"required>
 
-                <br>
-
-                <!-- Part serial number input. -->
-                <p>Part Serial Number:</p>
-                <input type="text" name="part_number" required>
-
-                <br>
-
-                <!-- Quantity input. -->
-                <p>Quantity:</p>
-                <input type="number" name="quantity" required>
-
-                <br>
-
-                <!-- Condition input. -->
-                <p>Condition:</p>
-                <select required>
-                    <option value="" disabled selected hidden>Select Condition</option>
-                    <option value ="NEW">New</option>
-                    <option value="USED">Used</option>
-                    <option value="REBUILT">Rebuilt</option>
-                </select>
-
-                <br>
-
-                <!-- Vehicle type input. -->
-                <p>Vehicle Type:</p>
-                <input type="text" name="vehicle_type" required>
-
-                <br>
-                <br>
-
-                <!-- Submits the inventory information to Flask. -->
-                <button type="submit">Add Inventory</button>
-            </form>
-        </div>
-
-        <br>
-
-        <!-- Sends the user to the /view_inventory route. -->
-        <form class="view_button" action="/view_inventory" method="GET">
-
-            <!-- Opens the inventory database view. -->
-            <button type="submit">View Inventory</button>
-        </form>
-
-    <footer>
-        <p>For support call 1-800-555-1234</p>
-    </footer>
-
-    </body>
-
-</html>
+{% endblock content %}

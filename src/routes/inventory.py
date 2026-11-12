@@ -1,6 +1,7 @@
 # INVENTORY MODULE
 from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import login_required
+from services.inventory_service import add_inventory
 
 inventory_bp=Blueprint('inventory',__name__,url_prefix='/inventory')
 
@@ -16,7 +17,12 @@ def add():
         return render_template("inventory/add.html")
 
 
-    # TODO: Implement form functionality once the backend is done
+    part_name = request.form["part_name"]
+    part_number = request.form["part_number"]
+    quantity = request.form["quantity"]
+
+    add_inventory(part_name, part_number, quantity)
+
     return redirect(url_for("inventory.add"))
 
 
