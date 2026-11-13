@@ -60,5 +60,5 @@ def remove_customer(customer_email:str):
     return deactivate_customer_repo(customer_email)
     
 
-def get_customer_by_id(customer_id:str):
-    return get_customer_by_id_repo(customer_id)
+def get_customer_by_email(email:str):
+    return get_customer_by_email_repo(email)
