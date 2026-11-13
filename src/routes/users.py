@@ -7,7 +7,7 @@
 import uuid
 
 import flask_login
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import LoginManager, login_required, logout_user
 
 from services import users_service
@@ -38,6 +38,9 @@ def register():
         
         # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
         add_user(first_name, last_name, username, password)
+
+        flash("Registration successful. Welcome to JetCC!", "success")
+
         return redirect(url_for("users.login"))
 
 

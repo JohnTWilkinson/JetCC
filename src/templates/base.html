@@ -73,6 +73,14 @@
 			#}
 			<main class="content {% block content_class %}{% endblock %}">
 				{#
+				Pre-header Content
+				#}
+				{% block pre_header %}
+				{% endblock pre_header %}
+
+
+
+				{#
 				Page Header (Title and Actions)
 				#}
 				{% block page_header %}
