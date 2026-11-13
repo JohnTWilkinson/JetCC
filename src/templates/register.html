@@ -1,14 +1,13 @@
-
-{% extends "base.html" %}
+{% extends "alt_layout_base.html" %}
 
 {% block title %}Register{% endblock %}
 
-{% block page_title %}
+{% block centered_page_title %}
 Register
-{% endblock page_title %}
+{% endblock centered_page_title %}
 
-{% block content %}
-<form class="form-card" method="post">
+{% block card_content %}
+<form method="post">
 	<div class="form-row">
 		<div class="form-field">
 			<label for="first_name">First Name</label>			
@@ -38,4 +37,4 @@ Register
 	</div>
 </form>
 
-{% endblock content%}
+{% endblock card_content %}
