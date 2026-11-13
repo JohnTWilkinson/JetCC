@@ -1,7 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from services.customer_service import add_customer, get_customer_by_id, list_customers
+from services.customer_service import add_customer, get_customer_by_email, list_customers
 
 customers_bp=Blueprint('customers',__name__,url_prefix='/customers')
 
@@ -31,8 +31,8 @@ def add():
 
     return redirect(url_for("customers.index"))
 
-@customers_bp.route('/<uuid:customer_id>', methods=['GET'])
+@customers_bp.route('/<email>', methods=['GET'])
 @login_required
-def detail(customer_id):
-    return render_template('customers/detail.html', customer=get_customer_by_id(customer_id))
+def detail(email):
+    return render_template('customers/detail.html', customer=get_customer_by_email(email))
 
