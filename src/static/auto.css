@@ -106,6 +106,13 @@ body {
 	padding: var(--space);
 }
 
+.content-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
 .page-header {
 	display: flex;
 	align-items: center;
@@ -206,16 +213,15 @@ table {
 
 /* Flash message container */
 .flash-messages {
-    width: 80%;
+    width: 100%;
     max-width: 600px;
-    margin: 15px auto;
+    margin: 0 var(--space) var(--space);
     text-align: center;
 }
 
 /* General flash message styling */
 .flash-message {
     padding: 12px;
-    margin-bottom: 10px;
     border-radius: 5px;
     font-family: "Courier New", monospace;
     font-weight: bold;
@@ -249,12 +255,21 @@ table {
     border: 1px solid #b6effb;
 }
 
+.content-centered .flash-messages {
+    max-width: 420px;
+}
+
 .form-card {
     max-width: 720px;
     padding: 24px;
-    /* background: white; */
-    /* border: 1px solid #ddd; */
-    /* border-radius: 8px; */
+}
+
+.centered-card {
+	width: 100%;
+	max-width: 420px;
+	background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
 }
 
 .form-row {
@@ -272,7 +287,6 @@ table {
     min-width: 0;
 }
 .form-field.narrow { flex: 0 1 220px; }
-.form-field.tall { flex: 1 1 220px; }
 
 .form-field label { font-weight: 600; font-size: 14px; }
 
@@ -288,11 +302,16 @@ table {
     border-radius: 4px;
 }
 
+.form-field textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-    outline: 2px solid var(--color-primary);
-    border-color: var(--color-primary);
+    outline: 1.5px solid var(--red-500);
+    border-color: var(--red-500);
 }
 
 .form-check {

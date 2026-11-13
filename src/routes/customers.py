@@ -1,5 +1,3 @@
-from turtle import st
-
 from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import login_required
 
@@ -29,7 +27,6 @@ def add():
 
     add_customer(first_name, last_name, email_address, phone_number, street, city, state, zip_code)
 
-    # TODO: Implement form functionality once the backend is done
     return redirect(url_for("customers.add"))
 
 @customers_bp.route('/<uuid:customer_id>', methods=['GET'])
