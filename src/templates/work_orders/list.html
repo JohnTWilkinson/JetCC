@@ -24,19 +24,15 @@ Work Orders
 <div class="table-wrapper">
     <table>
         <tr>
-            <th>Work Order Number</th>
-            <th>Work Order Contents</th>
-            <th>Work Order Status</th>
-            <th>Work Order Notes</th>
+            <th>Equipment</th>
+            <th>Status</th>
         </tr>
 
         <!-- Access work order data from the database and display it in the table. -->
-        {% for work_order in work_order_data %}
+        {% for work_order in work_orders %}
         <tr>
-            <td>{{ work_order[0] }}</td>
-            <td>{{ work_order[1] }}</td>
-            <td>{{ work_order[2] }}</td>
-            <td>{{ work_order[3] }}</td>
+            <td>{{ work_order.equipment }}</td>
+            <td>{{ work_order.status }}</td>
         </tr>
 		{% else %}
 		<tr><td colspan="4">No work orders found.</td></tr>
