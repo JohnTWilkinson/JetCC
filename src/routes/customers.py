@@ -1,14 +1,14 @@
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from services.customer_service import add_customer
+from services.customer_service import add_customer, get_customer_by_id, list_customers
 
 customers_bp=Blueprint('customers',__name__,url_prefix='/customers')
 
 @customers_bp.route('/', methods=['GET'])
 @login_required
 def index():
-    return render_template("customers/list.html")
+    return render_template("customers/list.html", customers=list_customers())
 
 @customers_bp.route('/add', methods=['GET', 'POST'])
 @login_required
@@ -27,12 +27,12 @@ def add():
 
     add_customer(first_name, last_name, email_address, phone_number, street, city, state, zip_code)
 
-    return redirect(url_for("customers.add"))
+    flash("Customer added successfully.", "success")
+
+    return redirect(url_for("customers.index"))
 
 @customers_bp.route('/<uuid:customer_id>', methods=['GET'])
 @login_required
 def detail(customer_id):
-    # TODO: Get a specific customer from the database once the backend has that
-    customer = "bob"
-    return render_template('customers/detail.html', customer=customer)
+    return render_template('customers/detail.html', customer=get_customer_by_id(customer_id))
 
