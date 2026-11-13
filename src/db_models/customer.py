@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from .equipment import Equipment
 
 #Imports
-from sqlalchemy import DateTime, Enum, String, Uuid
+from sqlalchemy import Boolean, DateTime, Enum, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -31,6 +31,8 @@ class Customer(Base):
     zip_code: Mapped[str| None]=mapped_column(String(), nullable=False)
     contact_method: Mapped[enum_models.PreferredContactMethod | None] = mapped_column(
         Enum(enum_models.PreferredContactMethod, name='preferred_contact_method'), nullable=True)
+
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     
     created_on: Mapped[datetime.datetime]=mapped_column(
         DateTime(timezone=True),
