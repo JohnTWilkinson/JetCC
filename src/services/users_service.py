@@ -1,10 +1,10 @@
 from uuid import UUID
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from error_handling.error_main import *
 
-import repositories.users_repository as ur
 from db_models import User
+from error_handling.error_main import *
+from repositories.users_repository import *
 
 
 # Validates a user's login credentials, retrieves their assigned roles and permissions, and allows access when authentication is successful.
@@ -14,12 +14,12 @@ def login_user(username:str, password:str|None=None) -> User:
         raise WrongFieldError("Must input username and password.")
         
     
-    user=ur.user_login_repo(username=username)
+    user=user_login_repo(username=username)
 
     if user is None:
         raise ValidationError("That username isn't found.")
     if check_password_hash(user.password_hash,password) is False:
-        raise ValidationError("Incorrect Passwork.")
+        raise ValidationError("Incorrect Password.")
     if user.is_active is False:
         raise AppError("That user has been deactivated.")
     return user
@@ -27,7 +27,7 @@ def login_user(username:str, password:str|None=None) -> User:
 # Validates new-user information, protects the user's password, creates the account, and returns the users id.
 def add_user(firstName:str, lastName:str, username:str, password:str) -> UUID:
     password_hash=generate_password_hash(password)
-    user=ur.add_user_repo(first_name=firstName, last_name=lastName,username=username,password_hash=password_hash)
+    user=add_user_repo(firstName=firstName, lastName=lastName,username=username,password_hash=password_hash)
     return user
 
 
@@ -36,20 +36,22 @@ def add_user(firstName:str, lastName:str, username:str, password:str) -> UUID:
 #   - None if a user isn't found in the database
 # Will raise an AppError if multiple ids were found
 def get_user_by_id(user_id: str):
-    return ur.get_user_by_id_repo(user_id)
+    return get_user_by_id_repo(user_id)
 
 
 # Verifies that the user may be removed without causing an administrative lockout and coordinates removal or disabling of the account.
-def remove_user():
-    pass
+def deactivate_user(username:str):
+    deactivate_user_repo(username)
 
 # Validates and changes the roles assigned to an existing user so their system access reflects their current responsibilities.
-def update_user_roles():
-    pass
+def update_user_roles(roleNames: list[str], username:str):
+    set_user_roles_repo(roleNames=roleNames, username=username)
 
 # Creates the first Administrator account during initial system setup after verifying that an Administrator account does not already exist.
-def create_initial_administrator():
-    pass
+def create_initial_administrator(username):
+    numUsers=count_users_in_role_repo("Admin")
+    if numUsers == 0:
+        raise ValidationError("There is already an administrator")
 
 # Retrieves users using the supported search and filter criteria. When no criteria are provided, it can also be used to return the available user list.
 def search_users():
