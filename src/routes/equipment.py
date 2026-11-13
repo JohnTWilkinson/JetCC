@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
 from services.equipment_service import add_equipment, list_all_equipment
@@ -24,5 +24,6 @@ def add():
     customer_email = request.form["customer_email"]
 
     add_equipment(make, model, int(year), vin, customer_email)   
-    # TODO: Implement form functionality once the backend is done
-    return redirect(url_for("equipment.add"))
+
+    flash("Equipment added successfully.", "success")
+    return redirect(url_for("equipment.index"))
