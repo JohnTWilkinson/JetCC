@@ -63,3 +63,11 @@ def deactivate_equipment(make:str|None=None, model:str|None=None, year:int|None=
 
     deactivate_equipment_repo(matches[0].id)
 
+
+# Deletes equipment by calling delete customer repo
+def delete_equipment(vin:str|None=None, equipmentId: UUID|str| None=None) -> None:
+
+    if vin is None and equipmentId is None:
+        raise WrongFieldError("Customer Email or Customer Id is required")
+
+    delete_equipment_repo(vin=vin, equipmentId=equipmentId)

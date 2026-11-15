@@ -93,3 +93,52 @@ def deactivate_equipment_repo(id:UUID|None=None,vin:str|None=None):
                 raise ValidationError("Equipment was not deactivated")
 
         session.commit()
+
+
+# Delete Equipment repository function called when needed to delete an equipment item.
+def delete_equipment_repo(equipmentId: UUID|str|None=None,vin:str|None=None):
+    if vin is not None and not isinstance(vin, str):
+        raise WrongFieldError("vin must be a string")
+
+    vin=(vin or "").strip() or None
+
+    if isinstance(equipmentId, str):
+            try:
+                equipmentId = UUID(equipmentId.strip())
+            except ValueError as exc:
+                raise WrongFieldError("Customer ID must be a UUID") from exc
+    elif equipmentId is not None and not isinstance(equipmentId, UUID):
+        raise WrongFieldError("Equipment ID must be a UUID")
+
+        if vin is None and equipmentId is None:
+            raise WrongFieldError(
+            "Must provide either Customer ID or Customer Email"
+        )
+
+    with Session() as session:
+        if equipmentId is not None:
+                    equipment=session.get(Equipment,equipmentId)
+                    if equipment is None:
+                        raise ValidationError("No Customer found with that ID")
+                    if vin is not None:
+                        if equipment.work_orders:
+                            raise ValidationError("Cannot delete equipment with linked work order, Deactivate instead")
+                        if equipment.id != equipmentId:
+                            raise ValidationError("equipment id does not match the id on equipment profile")
+                        session.delete(equipment)
+                        session.commit()
+                        return
+                    else:
+                        if equipment.work_orders:
+                            raise ValidationError("Cannot delete customer with linked Equipment, Deactivate instead")
+                        session.delete(equipment)
+                        session.commit()
+        else:
+            query=select(Equipment).where(Equipment.vin==vin)
+            equipment = session.scalar(query)
+            if equipment is None:
+                raise WrongFieldError("No equipment found with that vin")
+            if equipment.work_orders:
+                raise ValidationError("Cannot delete customer with linked work order, Deactivate instead")
+            session.delete(equipment)
+            session.commit()

@@ -59,3 +59,11 @@ def remove_customer(customer_email:str):
 
     return deactivate_customer_repo(customer_email)
     
+
+# Deletes customer by calling delete customer repo
+def delete_customer(customerEmail:str|None=None, customerId: UUID|str| None=None) -> None:
+
+    if customerEmail is None and customerId is None:
+        raise WrongFieldError("Customer Email or Customer Id is required")
+
+    delete_customer_repo(customerEmail=customerEmail,customerId=customerId)
