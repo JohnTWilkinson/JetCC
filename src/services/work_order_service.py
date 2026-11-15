@@ -64,6 +64,10 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
     else:
         return workOrders
 
+
+def list_all_work_orders():
+    return list_all_work_orders_repo()
+
 # update the information of the work_order. Used for everything except the status and the close out the work order
 def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=None, status:WorkOrderStatus|None=None,  priority:PriorityLevel|None=None, customer_complaint:str|None=None, 
                             diagnosis:str|None=None, repair_notes:str|None=None) -> None:
