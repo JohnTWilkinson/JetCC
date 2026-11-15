@@ -1,11 +1,10 @@
 #imports
 from sqlalchemy import Uuid, select
+from sqlalchemy.exc import IntegrityError
 
 from database.database_engine import Session
 from db_models import Inventory
 from error_handling.error_main import *
-
-from sqlalchemy.exc import IntegrityError
 
 
 def add_inventory_repo(part_name:str, part_num:str,quantity:int):
