@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}New Equipment{% endblock %}
+
+
+{% block page_title %}
+New Equipment
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="make">Make</label>	
+			<input type="text" name="make" id="make" required>
+		</div>
+
+		<div class="form-field">
+			<label for="model">Model</label>	
+			<input type="text" name="model" id="model" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="year">Year</label>	
+			<input type="number" name="year" id="year" required>
+		</div>
+		<div class="form-field">
+			<label for="vin">VIN</label>	
+			<input type="text" name="vin" id="vin" required>
+		</div>
+		<div class="form-field">
+			<label for="customer_email">Customer's Email</label>	
+			<input type="email" name="customer_email" id="customer_email[]" required>
+		</div>
+	</div>
+
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn teal" href="{{ url_for('equipment.index') }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}

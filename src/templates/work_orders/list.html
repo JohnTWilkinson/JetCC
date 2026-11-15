@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Work Orders{% endblock %}
+
+
+{% block page_title %}
+Work Orders
+{% endblock page_title %}
+
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for("work_orders.add") }}">Add Work Order</a>
+{% endblock page_actions %}
+
+{% block content %}
+
+<!-- Search input for the work orders database. -->
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
+
+<!-- Displays work orders database information. -->
+<div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Equipment</th>
+            <th>Status</th>
+        </tr>
+
+        <!-- Access work order data from the database and display it in the table. -->
+        {% for work_order in work_orders %}
+        <tr>
+            <td>{{ work_order.equipment }}</td>
+            <td>{{ work_order.status }}</td>
+        </tr>
+		{% else %}
+		<tr><td colspan="4">No work orders found.</td></tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+{% endblock %}
