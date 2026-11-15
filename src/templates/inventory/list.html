@@ -1,7 +1,18 @@
 
 {% extends "base.html" %}
 
-{% block title %}View Inventory Database{% endblock %}
+{% block title %}View Inventory{% endblock %}
+
+
+{% block page_title %}
+Inventory
+{% endblock page_title %}
+
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for("inventory.add") }}">Add Inventory</a>
+{% endblock page_actions %}
+
 
 {% block content %}
 
@@ -11,35 +22,25 @@
 </div>
 
 <!-- Displays inventory database information. -->
-<div class="inventory">
+<div class="table-wrapper">
     <table>
         <tr>
             <th>Part Name</th>
             <th>Part Number</th>
             <th>Quantity</th>
-            <th>Condition</th>
-            <th>Vehicle Type</th>
         </tr>
 
         <!-- Access inventory data from the database and display it in the table. -->
         {% for part in inventory_data %}
         <tr>
-            <td>{{ part[0] }}</td>
-            <td>{{ part[1] }}</td>
-            <td>{{ part[2] }}</td>
-            <td>{{ part[3] }}</td>
-            <td>{{ part[4] }}</td>
+            <td>{{ part.part_name }}</td>
+            <td>{{ part.part_number }}</td>
+            <td>{{ part.quantity }}</td>
         </tr>
+		{% else %}
+		<tr><td colspan="5">No inventory found.</td></tr>
         {% endfor %}
-
     </table>
 </div>
-
-<br>
-
-<!-- Sends the user back to the inventory dashboard. -->
-<form class="view_button" action="/inventory_dashboard" method="GET">
-    <button type="submit">Back to Dashboard</button>
-</form>
 
 {% endblock %}

@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 from database.database_engine import Session
 from db_models import Customer
@@ -40,7 +41,7 @@ def get_customer_by_email_repo(customerEmail:str):
 def list_customers_repo():
     #This should list all customers sorted by customer id
     with Session() as session:
-        customerList=select(Customer).order_by(Customer.id)
+        customerList=select(Customer).options(selectinload(Customer.equipment)).order_by(Customer.id)
 
         if customerList is None:
             raise WrongFieldError("Failed to list customers")

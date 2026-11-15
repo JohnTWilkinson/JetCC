@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import query, selectinload
 
 from database.database_engine import Session
 from db_models import WorkOrder
@@ -60,6 +61,10 @@ def search_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityL
 
         return session.scalars(query).all()
 
+def list_all_work_orders_repo():
+    with Session() as session:
+        query=select(WorkOrder).options(selectinload(WorkOrder.equipment)).order_by(WorkOrder.id)
+        return session.scalars(query).all()
 
 # Saves changes made to an existing work order record in the database.%
 def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None, 
