@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Add Part{% endblock %}
+
+
+{% block page_title %}
+Add Part 
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="part_name">Part Name</label>	
+			<input type="text" name="part_name" id="part_name" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="part_number">Part Number</label>	
+			<input type="text" name="part_number" id="part_number" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="quantity">Quantity</label>	
+			<input type="number" name="quantity" id="quantity" required>
+		</div>
+	</div>
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn teal" href="{{ url_for('inventory.index') }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}

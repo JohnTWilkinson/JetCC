@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}View Customers{% endblock %}
+
+
+
+{% block page_title%}
+Customers
+{% endblock %}
+
+
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for("customers.add") }}">Add Customer</a>
+{% endblock %}
+
+
+
+{% block content %}
+<div class="search">
+    <input type="text" placeholder="Search...">
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Name</th>
+			<th>Equipment</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+
+        <!-- Access customer data from the database and display it in the table. -->
+        {% for customer in customers %}
+        <tr>
+			<td>
+				<a class="plain-link" href="{{ url_for("customers.detail", email=customer.email) }}">
+					{{ customer.first_name }} {{ customer.last_name }}</td>
+				</a>
+            <td>{{ customer.equipment }}</td>
+            <td>{{ customer.phone_number }}</td>
+            <td>{{ customer.email }}</td>
+        </tr>
+		{% else %}
+		<tr><td colspan="4">No customers found.</td></tr>
+        {% endfor %}
+
+    </table>
+</div>
+{% endblock %}

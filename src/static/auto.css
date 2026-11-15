@@ -1,23 +1,355 @@
+:root {
+	/* Red (lightest → darkest) */
+	--red-100: #E56B73;
+	--red-300: #D1343F;
+	--red-500: #BD0A16; /* base */
+	--red-700: #9C0812;
+	--red-900: #6B050C;
 
-/* ============================================================
-   GENERAL PAGE
-   ============================================================ */
+	/* Charcoal (lightest → darkest) */
+	--charcoal-100: #5C5C5C;
+	--charcoal-300: #404040;
+	--charcoal-500: #242424; /* base */
+	--charcoal-700: #1B1B1B;
+	--charcoal-900: #121212;
 
-html, body {
-    min-height: 100%;
-    margin: 0;
-    padding: 0;
-}
+	/* Whitish */
+	--white: #FFFFFF;
+	--whitesmoke: #F5F5F5;
+	--off-white: #E8E8E8;
 
-* {
-    box-sizing: border-box;
+	/* Muted teal (lightest → darkest) */
+	--teal-100: #8FA9A9;
+	--teal-500: #5B7B7B; /* base */
+	--teal-900: #3A5252;
+
+	--shadow: rgba(0, 0, 0, 0.6);
+
+    --space: 20px;
 }
 
 body {
     min-height: 100vh;
+	margin: 0;
     display: flex;
     flex-direction: column;
-    background: radial-gradient(circle, #3b3b3b, black);
+    margin: 0;
+    background: var(--whitesmoke);
+    color: var(--charcoal-500);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    padding: 5px var(--space);
+	background: var(--red-500);
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.title {
+	margin: 0;
+	color: var(--white);
+	text-shadow: 0 1px 2px var(--shadow);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.user {
+    color: var(--white);
+    font-weight: 800;
+    text-shadow: 0 1px 2px var(--shadow);
+}
+
+.layout {
+	display: flex;
+	flex: 1;
+}
+
+.sidebar {
+	flex-shrink: 0;
+	width: 220px;
+	padding: var(--space) 0;
+	background: var(--charcoal-500);
+}
+
+.sidebar ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.sidebar a {
+	display: block;
+	padding: 12px var(--space);
+	color: var(--white);
+}
+
+.sidebar a:hover {
+	background: var(--charcoal-300);
+}
+
+.content {
+	flex: 1;
+	min-width: 0;
+	padding: var(--space);
+}
+
+.content-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-header {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 15px;
+	margin-bottom: var(--space);
+	border-bottom: 2px solid var(--red-500);
+}
+
+.page-header h2 {
+	margin: 0;
+	text-align: left;
+	color: var(--charcoal-500);
+}
+
+footer {
+    position: static;
+    margin-top: auto;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    padding: 35px;
+    font-weight: 800;
+    /* background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%); */
+	background: var(--red-500);
+    color: var(--white);
+}
+
+footer p {
+    margin: 0;
+	text-shadow: 0 1px 2px var(--shadow);
+}
+
+.page-actions {
+	margin-left: auto;
+}
+
+.table-wrapper {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	margin: 0;
+}
+
+.btn {
+    --btn-bg: var(--red-500);
+    --btn-bg-hover: var(--red-300);
+
+    font-family: 'Courier New', Courier, monospace;
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--btn-bg);
+    color: white;
+	text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-weight: 800;
+	font-size: 16px;
+    cursor: pointer;
+}
+.btn:hover { background: var(--btn-bg-hover); }
+
+.btn.dark {
+	--btn-bg: var(--charcoal-500);
+	--btn-bg-hover: var(--charcoal-300);
+}
+
+
+/* Made to look like a folder tab. On a whim */
+.btn-header {
+	border-radius: 0px;
+	clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+	border-top-left-radius: 14px;
+	border-top-right-radius: 14px;
+	/* border-bottom-left-radius: 0px; */
+	/* border-bottom-right-radius: 0px; */
+}
+
+.btn.teal{
+	--btn-bg: var(--teal-500);
+	--btn-bg-hover: var(--teal-100);
+}
+
+.search {
+    background-color: whitesmoke;
+	padding: 10px;
+	width: 100%;
+	margin: 0;
+}
+
+.search input[type="text"] {
+    padding: 8px;
+	width: 100%;
+    margin: 0;
+    border: none;
+    font-size: 15px;
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 24px;
+    margin: 0;
+}
+.detail-list dt { font-weight: 700; }
+.detail-list dd { margin: 0; }
+
+
+@media (max-width: 500px) {
+    .detail-list { grid-template-columns: 1fr; gap: 2px; }
+    .detail-list dd { margin-bottom: 12px; }
+}
+/* Flash message container */
+.flash-messages {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 var(--space) var(--space);
+    text-align: center;
+}
+
+/* General flash message styling */
+.flash-message {
+    padding: 12px;
+    border-radius: 5px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+}
+
+/* Error messages */
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Success messages */
+.flash-message.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Warning messages */
+.flash-message.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+/* Informational messages */
+.flash-message.info {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #b6effb;
+}
+
+.content-centered .flash-messages {
+    max-width: 420px;
+}
+
+.form-card {
+    max-width: 720px;
+    padding: 24px;
+}
+
+.centered-card {
+	width: 100%;
+	max-width: 420px;
+	background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 110px;
+    min-width: 0;
+}
+.form-field.narrow { flex: 0 1 220px; }
+
+.form-field label { font-weight: 600; font-size: 14px; }
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 9px 10px;
+    font: inherit;
+    color: #222;
+    background: white;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.form-field textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 1.5px solid var(--red-500);
+    border-color: var(--red-500);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.form-check input { width: auto; }
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+/* ============================================================
+   GENERAL PAGE
+   ============================================================ */
+
+
+* {
+    box-sizing: border-box;
 }
 
 /* ============================================================
@@ -26,9 +358,7 @@ body {
 
 h2, h3 {
     font-family: 'Courier New', Courier, monospace;
-    text-align: center;
     font-weight: 500;
-    color: white;
 }
 
 /* ============================================================
@@ -37,9 +367,12 @@ h2, h3 {
 
 a {
     font-family: 'Courier New', Courier, monospace;
-    font-weight: 800;
-    color: black;
+    color: var(--teal-500);
     text-decoration: none;
+}
+
+.plain-link {
+	text-decoration: underline;
 }
 
 /* ============================================================
@@ -66,7 +399,7 @@ a {
     margin: 0.67em 0;
 }
 
-.header_image {
+.title_image{
     width: 70px;
     height: 70px;
     object-fit: contain;
@@ -184,11 +517,14 @@ a {
 
 .search {
     background-color: whitesmoke;
+	padding: 10px;
+    margin-bottom: 20px;
 }
 
 .search input[type="text"] {
-    padding: 5px;
-    margin: 10px;
+	width: 100%;
+    padding: 8px;
+    margin: 0;
     border: none;
     font-size: 15px;
 }
@@ -208,11 +544,9 @@ img {
 
 .page {
     flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 100%;
-    margin: 0;
+	max-width: 1200px;
+    margin: 0 auto;
     padding: 20px;
 }
 
@@ -251,166 +585,6 @@ img {
    GENERAL FORMS
    ============================================================ */
 
-form {
-    font-family: 'Courier New', Courier, monospace;
-    color: white;
-}
-
-.form {
-    display: flex;
-    justify-content: center;
-    margin: 5%;
-}
-
-.form form label {
-    display: inline-block;
-    min-width: 100px;
-}
-
-.form form input {
-    display: inline-block;
-    box-sizing: border-box;
-    width: 200px;
-    max-width: 100%;
-    padding: 6px;
-    vertical-align: middle;
-}
-
-.form form button {
-    display: block;
-    margin: 15px auto 0;
-    padding: 3px 8px;
-    cursor: pointer;
-}
-
-
-/* LOGIN FORM ALIGNMENT */
-
-.form form {
-    width: 390px;
-    max-width: 100%;
-}
-
-.form form .login-row {
-    display: grid;
-    grid-template-columns: 120px 250px;
-    align-items: center;
-    column-gap: 17px;
-    margin-bottom: 23px;
-}
-
-.form form .login-row > label {
-    width: auto;
-    min-width: 0;
-    margin: 0;
-    text-align: right;
-    white-space: nowrap;
-}
-
-.form form .login-row input[type="text"],
-.form form .login-row input[type="password"] {
-    display: inline-block;
-    width: 200px;
-    max-width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 6px;
-    box-sizing: border-box;
-    vertical-align: middle;
-}
-
-.form form .remember-row {
-    margin-top: 55px;
-    margin-bottom: 20px;
-}
-
-.form form .remember-me {
-    display: flex;
-    align-items: left;
-    justify-content: flex-start;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.form form .remember-me input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    padding: 0;
-}
-
-.form form .remember-me label {
-    width: auto;
-    min-width: 0;
-    margin: 0;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.form form button {
-    display: block;
-    margin: 20px auto 0;
-}
-
-
-/* ============================================================
-   CUSTOMER ENTRY / DASHBOARD FORM
-   ============================================================ */
-
-.input {
-    display: grid;
-    place-items: center;
-    justify-content: center;
-    min-height: 50vh;
-    padding: 50px;
-}
-
-.input form {
-    display: block;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    font-family: 'Courier New', Courier, monospace;
-    color: white;
-}
-
-.input form label {
-    display: inline-block;
-    width: auto;
-    min-width: 0;
-    margin: 10px 10px 10px 0;
-    vertical-align: middle;
-}
-
-.input form p {
-    width: 100%;
-    margin: 10px 0;
-    text-align: left;
-    color: white;
-}
-
-.input form input,
-.input form select,
-.input form textarea {
-    display: inline-block;
-    width: 210px;
-    max-width: 100%;
-    margin: 5px 8px 5px 0;
-    padding: 5px 7px;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 15px;
-    vertical-align: middle;
-}
-
-.input form button {
-    display: block;
-    margin: 15px 0 0 50%;
-    transform: translateX(-50%);
-    padding: 3px 8px;
-    cursor: pointer;
-}
 
 /* ============================================================
    VIEW DATABASE BUTTON
@@ -464,23 +638,7 @@ tr {
    FOOTER
    ============================================================ */
 
-footer {
-    position: static;
-    margin-top: auto;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    width: 100%;
-    text-align: center;
-    padding: 35px;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 800;
-    background: linear-gradient(0deg, #75070C 0%, #BD0A16 50%, #D00E1C 100%);
-    color: white;
-}
 
-footer p {
-    margin: 0;
-}
 
 /* ============================================================
    SMALL SCREENS
@@ -544,51 +702,3 @@ footer p {
     }
 }
 
-/* ============================================================
-   FLASH MESSAGES 
-============================================================ */
-   
-/* Flash message container */
-.flash-messages {
-    width: 80%;
-    max-width: 600px;
-    margin: 15px auto;
-    text-align: center;
-}
-
-/* General flash message styling */
-.flash-message {
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    font-family: "Courier New", monospace;
-    font-weight: bold;
-}
-
-/* Error messages */
-.flash-message.error {
-    background-color: #f8d7da;
-    color: #842029;
-    border: 1px solid #f5c2c7;
-}
-
-/* Success messages */
-.flash-message.success {
-    background-color: #d1e7dd;
-    color: #0f5132;
-    border: 1px solid #badbcc;
-}
-
-/* Warning messages */
-.flash-message.warning {
-    background-color: #fff3cd;
-    color: #664d03;
-    border: 1px solid #ffecb5;
-}
-
-/* Informational messages */
-.flash-message.info {
-    background-color: #cff4fc;
-    color: #055160;
-    border: 1px solid #b6effb;
-}
