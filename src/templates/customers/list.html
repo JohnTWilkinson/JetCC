@@ -35,9 +35,13 @@ Customers
         <tr>
 			<td>
 				<a class="plain-link" href="{{ url_for("customers.detail", email=customer.email) }}">
-					{{ customer.first_name }} {{ customer.last_name }}</td>
-				</a>
-            <td>{{ customer.equipment }}</td>
+					{{ customer.first_name }} {{ customer.last_name }}</a></td>
+			<td>
+				{% for equipment in customer.equipment %}
+					{{ equipment.year }} {{ equipment.make }} {{ equipment.model }}
+					<br>
+				{% endfor %}
+			</td>
             <td>{{ customer.phone_number }}</td>
             <td>{{ customer.email }}</td>
         </tr>
