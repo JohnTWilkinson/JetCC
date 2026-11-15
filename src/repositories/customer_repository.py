@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from uuid import UUID
 
 from sqlalchemy import select
 
@@ -61,7 +62,7 @@ def search_customers_repo(firstName: str|None =None, lastName: str|None = None, 
         
         return session.scalars(query).all()
 
-# Deletes a customer record from the database after the service layer has determined that removal is permitted.
+# Deactivate a customer record from the database after the service layer has determined that removal is permitted.
 def deactivate_customer_repo(customerEmail) -> None:
     with Session() as session:
         # Saying that we want to delete a customer record based on the provided customer ID
@@ -73,3 +74,51 @@ def deactivate_customer_repo(customerEmail) -> None:
         customer.is_active=False
         
         session.commit()
+
+
+# Delete a customer record from the database.
+def delete_customer(customerEmail:str|None=None, customerId: UUID|None=None):
+
+    # checking types of inputs
+    if isinstance(customerId,str):
+        try:
+            customerId=UUID(customerId.strip())
+        except ValueError as exc:
+            raise WrongFieldError("Customer ID must be a UUID") from exc
+    if customerId is not None and not isinstance(customerId,UUID):
+        raise WrongFieldError("Customer ID must be a UUID")
+
+    if customerEmail is None and customerId is None:
+        raise WrongFieldError("Must provide either Customer ID or customer Email")
+    customerEmail=(customerEmail or "").strip() or None
+    if customerEmail is not None and not isinstance(customerEmail,str):
+        raise WrongFieldError("Customer Email must be a String")
+
+    with Session() as session:
+        if customerId is not None:
+            customer=session.get(Customer,customerId)
+            if customer is None:
+                raise ValidationError("No Customer found with that ID")
+            if customerEmail is not None:
+                if customer.equipment:
+                    raise ValidationError("Cannot delete customer with linked Equipment, Deactivate instead")
+                if customer.email != customerEmail:
+                    raise ValidationError("Customer email does not match the email on customer ID Profile")
+                session.delete(customer)
+                session.commit()
+                return
+            else:
+                if customer.equipment:
+                    raise ValidationError("Cannot delete customer with linked Equipment, Deactivate instead")
+                session.delete(customer)
+                session.commit()
+        else:
+            query=select(Customer).where(Customer.email==customerEmail)
+            customer = session.scalar(query)
+            if customer is None:
+                raise WrongFieldError("No Customer found with that Email")
+            if customer.equipment:
+                raise ValidationError("Cannot delete customer with linked Equipment, Deactivate instead")
+            session.delete(customer)
+            session.commit()
+
