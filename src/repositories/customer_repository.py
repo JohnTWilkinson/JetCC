@@ -77,22 +77,28 @@ def deactivate_customer_repo(customerEmail) -> None:
 
 
 # Delete a customer record from the database.
-def delete_customer(customerEmail:str|None=None, customerId: UUID|None=None):
+def delete_customer_repo(customerEmail:str|None=None, customerId: UUID|str|None=None):
 
-    # checking types of inputs
-    if isinstance(customerId,str):
+    if customerEmail is not None:
+        if not isinstance(customerEmail, str):
+            raise WrongFieldError("Customer Email must be a String")
+
+        customerEmail = customerEmail.strip() or None
+
+    # Validate and normalize the ID.
+    if isinstance(customerId, str):
         try:
-            customerId=UUID(customerId.strip())
+            customerId = UUID(customerId.strip())
         except ValueError as exc:
             raise WrongFieldError("Customer ID must be a UUID") from exc
-    if customerId is not None and not isinstance(customerId,UUID):
+    elif customerId is not None and not isinstance(customerId, UUID):
         raise WrongFieldError("Customer ID must be a UUID")
 
+    # Check after normalization so blank emails count as missing.
     if customerEmail is None and customerId is None:
-        raise WrongFieldError("Must provide either Customer ID or customer Email")
-    customerEmail=(customerEmail or "").strip() or None
-    if customerEmail is not None and not isinstance(customerEmail,str):
-        raise WrongFieldError("Customer Email must be a String")
+        raise WrongFieldError(
+            "Must provide either Customer ID or Customer Email"
+        )
 
     with Session() as session:
         if customerId is not None:
