@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}New Work Order{% endblock %}
+
+
+{% block page_title %}
+New Work Order
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="vin">Equipment VIN</label>	
+			<input type="text" name="vin" id="vin" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="customer_complaint">Customer Complaint</label>	
+			<textarea type="text" name="customer_complaint" id="customer_complaint" required></textarea>
+		</div>
+	</div>
+
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn teal" href="{{ url_for('work_orders.index') }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}

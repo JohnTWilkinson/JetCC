@@ -7,10 +7,9 @@
 import uuid
 
 import flask_login
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import LoginManager, current_user, login_required, logout_user
 
-from routes.inventory import inventory_dashboard
 from services import users_service
 from services.users_service import add_user, get_user_by_id
 
@@ -19,14 +18,14 @@ login_manager = LoginManager()
 login_manager.login_view = "users.login" # pyright: ignore[reportAttributeAccessIssue]
 
 
-user_bp=Blueprint('user',__name__,url_prefix='')
+users_bp=Blueprint('users',__name__,url_prefix='')
 
 # CREATE USER ROUTE
 # Handles the Create Account page and processes new user registrations.
 # GET requests display the account creation form.
 # POST requests process the username and password submitted by the user.
-@user_bp.route('/create_page', methods=['GET', 'POST'])
-def create_new_user():
+@users_bp.route('/register', methods=['GET', 'POST'])
+def register():
     if request.method == 'POST':
 
         # Retrieves the username and password submitted through the
@@ -39,15 +38,18 @@ def create_new_user():
         
         # Might error. The errors/exceptions are handled by the error handlers in the error_handling module/blueprint
         add_user(first_name, last_name, username, password)
-        return redirect(url_for("user.login"))
+
+        flash("Registration successful. Welcome to JetCC!", "success")
+
+        return redirect(url_for("users.login"))
 
 
     # Displays the account creation page.
     # This occurs when the page is initially opened with a GET request
     # or when an existing username was submitted.
-    return render_template('create_new_account.html')
+    return render_template('register.html')
 
-@user_bp.route('/login_page', methods=['GET', 'POST'])
+@users_bp.route('/login', methods=['GET', 'POST'])
 def login():
     # If someone is already logged in, redirect to the inventory dashboard page.
     # TODO: Consider if this redirect should go somewhere else
@@ -57,7 +59,7 @@ def login():
 
     # Display the login form without accessing the database.
     if request.method == 'GET':
-        return render_template('login_page.html')
+        return render_template('login.html')
 
     username = request.form['username']
     password = request.form['password']
@@ -66,14 +68,14 @@ def login():
     #TODO: Add remember check
     flask_login.login_user(user, remember=bool(request.form['remember_me']))
 
-    return redirect('/inventory_dashboard')
+    return redirect(url_for("home.index"))
 
 
-@user_bp.route("/logout")
+@users_bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return redirect("/")
+    return redirect(url_for("home.index"))
 
 @login_manager.user_loader
 def load_user(user_id):

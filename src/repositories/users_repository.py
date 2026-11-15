@@ -12,12 +12,12 @@ from error_handling.error_main import AppError, DuplicateError, ValidationError
 
 # Creates and stores a new user account in the database. Returns user ID
 # TODO: Add in error handling
-def add_user_repo(first_name:str, last_name:str, username:str, password_hash:str) -> UUID:
+def add_user_repo(firstName:str, lastName:str, username:str, password_hash:str) -> UUID:
     with Session() as session:
-        user = User(first_name=first_name, last_name=last_name, 
+        user = User(first_name=firstName, last_name=lastName, 
                     username=username, password_hash=password_hash)
-        query= session.scalars(select(User).where(User.username==user.username)).all()
-        if query != []:
+        query= session.scalar(select(User).where(User.username==user.username))
+        if query is not None:
             raise DuplicateError("User is already in the database")
         
         session.add(user)            
@@ -41,7 +41,7 @@ def search_user_repo(firstName:str|None=None, lastName:str|None=None, username:s
             if role is not None:
                 query=query.where(User.roles.any(UserRole.role_name == role))
 
-            return session.scalars(query).all()   
+            return session.scalars(query).all()
 
 # Return a list of all users
 def list_all_users() -> Sequence[User]:
@@ -112,9 +112,9 @@ def add_user_role_repo(newRole:str, id:UUID) -> bool:
         return True
 
 # Retrieves the roles available for assignment to users.
-def list_user_roles_repo(id:UUID) -> Sequence[UserRole] | None:
+def list_user_roles_repo(username:str) -> Sequence[UserRole] | None:
     with Session() as session:
-        user=session.scalar(select(User).where(User.id==id))
+        user=session.scalar(select(User).where(User.username==username))
         if user is None:
             return None #Replace with error handling
         else:
@@ -128,7 +128,6 @@ def count_users_in_role_repo(role:str) -> int | None:
             return None # TODO add in error handling here
         else:
             return num_users
-        
 
 # Takes a user id (string) as input, and returns either:
 #   - A User with the selected ID
@@ -136,12 +135,21 @@ def count_users_in_role_repo(role:str) -> int | None:
 # Will raise an AppError if multiple ids were found
 def get_user_by_id_repo(user_id: str):
     with Session() as session:
-        userIdSearch=select(User).where(User.id == user_id)
+        user=select(User).where(User.id == user_id)
 
         try:
-            user = session.execute(userIdSearch).scalar_one_or_none()
+            user = session.execute(user).scalar_one_or_none()
         except MultipleResultsFound:
             raise AppError("Duplicate user IDs in database.")
 
         # Returns none if the user isn't found in the database. This is required functionality by Flask-Login.
         return user
+
+def deactivate_user_repo(username):
+    with Session() as session:
+        user= session.scalar(select(User).where(User.username==username))
+
+        if user is None:
+            return ValidationError("User does not exist")
+
+        user.is_active=False
