@@ -1,7 +1,8 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import select
+from flask import session
+from sqlalchemy import or_, select
 
 from database.database_engine import Session
 from db_models import Customer
@@ -48,7 +49,7 @@ def list_customers_repo():
             return session.scalars(customerList).all()
     
 # Retrieves customer records matching the provided search criteria.
-def search_customers_repo(firstName: str|None =None, lastName: str|None = None, phoneNumber:str|None = None) -> Sequence[Customer] | None:
+def filter_customers_repo(firstName: str|None =None, lastName: str|None = None, phoneNumber:str|None = None) -> Sequence[Customer] | None:
     with Session() as session:
         query=select(Customer).order_by(Customer.id)
         if firstName is None and lastName is None and phoneNumber is None:
@@ -61,6 +62,21 @@ def search_customers_repo(firstName: str|None =None, lastName: str|None = None, 
             query=query.where(Customer.phone_number==phoneNumber)
         
         return session.scalars(query).all()
+
+def search_customers_repo(term: str | None = None) -> Sequence[Customer]:
+    
+    query = select(Customer).order_by(Customer.id)
+
+    if term and term:
+        for word in term.split():
+            pattern = f"%{word}%"
+            query = query.where(or_(
+                Customer.first_name.ilike(pattern),
+                Customer.last_name.ilike(pattern),
+                Customer.email.ilike(pattern),
+            ))
+
+    return session.scalars(query).all()
 
 # Deactivate a customer record from the database after the service layer has determined that removal is permitted.
 def deactivate_customer_repo(customerEmail) -> None:
