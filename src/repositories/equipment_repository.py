@@ -2,7 +2,8 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import select
+from flask import session
+from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 
 from database.database_engine import Session
@@ -48,7 +49,7 @@ def get_equipment_by_vin_repo(vin:str):
         return equipment
 
 # Retrieves equipment records matching the provided search criteria.
-def search_equipment_repo(make: str|None=None,model:str|None=None, year:int|None=None, vin:str|None=None) -> Sequence[Equipment] | None:
+def filter_equipment_repo(make: str|None=None,model:str|None=None, year:int|None=None, vin:str|None=None) -> Sequence[Equipment] | None:
     with Session() as session:
         stmt = select(Equipment)
         if make is not None:
@@ -62,7 +63,19 @@ def search_equipment_repo(make: str|None=None,model:str|None=None, year:int|None
 
         return session.scalars(stmt).all()
 
+def search_equipment_repo(term: str | None = None) -> Sequence[Equipment]:
+    query = select(Equipment).order_by(Equipment.id)
 
+    if term and term:
+        for word in term.split():
+            pattern = f"%{word}%"
+            query = query.where(or_(
+                Equipment.make.ilike(pattern),
+                Equipment.model.ilike(pattern),
+                Equipment.vin.ilike(pattern),
+            ))
+
+    return session.scalars(query).all()
 
 # Deletes an equipment record from the database after the service layer has determined that removal is permitted
 def deactivate_equipment_repo(id:UUID|None=None,vin:str|None=None):
