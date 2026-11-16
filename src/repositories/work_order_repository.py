@@ -2,9 +2,9 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from flask import session
-from sqlalchemy import Sequence, or_, select
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import query, selectinload
 
 from database.database_engine import Session
 from db_models import WorkOrder
@@ -61,20 +61,10 @@ def search_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityL
 
         return session.scalars(query).all()
 
-def search_inventory_parts_repo(term: str | None = None) -> Sequence[WorkOrder]:
-    query = select(WorkOrder).order_by(WorkOrder.id)
-
-    if term and term:
-        for word in term.split():
-            pattern = f"%{word}%"
-            query = query.where(or_(
-                WorkOrder.customer_name.ilike(pattern),
-                WorkOrder.equipment_name.ilike(pattern),
-                WorkOrder.part_number.ilike(pattern),
-            ))
-            
-    return session.scalars(query).all()
-
+def list_all_work_orders_repo():
+    with Session() as session:
+        query=select(WorkOrder).options(selectinload(WorkOrder.equipment)).order_by(WorkOrder.id)
+        return session.scalars(query).all()
 
 # Saves changes made to an existing work order record in the database.%
 def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None, 

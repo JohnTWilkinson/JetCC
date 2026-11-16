@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ customer.first_name }} {{ customer.last_name }}{% endblock %}
+{% block page_title %}{{ customer.first_name }} {{ customer.last_name }}{% endblock %}
+
+{#
+{% block page_actions %}
+<a class="btn" href="{{ url_for('customers.edit', customer_id=customer.id) }}">Edit</a>
+{% endblock %}
+#}
+
+{% block pre_header %}
+<a href="{{ url_for("customers.index") }}">← Customers</a>
+{% endblock pre_header %}
+
+{% block content %}
+<div class="form-card">
+    <dl class="detail-list">
+        <dt>Email</dt>
+        <dd><a class="plain-link" href="mailto:{{ customer.email }}">{{ customer.email }}</a></dd>
+
+        <dt>Phone</dt>
+        <dd><a class="plain-link" href="tel:{{ customer.phone_number }}">{{ customer.phone_number }}</a></dd>
+
+        <dt>Other phone</dt>
+        <dd>{{ customer.other_phone_number or '—' }}</dd>
+
+        <dt>Address</dt>
+        <dd>{{ customer.street_address }}<br>{{ customer.city }}, {{ customer.state }} {{ customer.zip_code }}</dd>
+
+        <dt>Preferred contact</dt>
+        <dd>{{ customer.contact_method.value if customer.contact_method else '—' }}</dd>
+    </dl>
+</div>
+{% endblock %}

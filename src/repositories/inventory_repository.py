@@ -1,12 +1,12 @@
 #imports
-from flask import session
-from sqlalchemy import Sequence, Uuid, or_, select
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from database.database_engine import Session
 from db_models import Inventory
 from error_handling.error_main import *
-
-from sqlalchemy.exc import IntegrityError
 
 
 def add_inventory_repo(part_name:str, part_num:str,quantity:int):
@@ -36,7 +36,7 @@ def add_inventory_repo(part_name:str, part_num:str,quantity:int):
 
 
 # Retrieves a single inventory part using its unique part or inventory ID, including its currently stored quantity.
-def get_inventory_part_by_id_repo(id: Uuid):
+def get_inventory_part_by_id_repo(id: UUID):
     #search by id
     with Session() as session:
         idSearch=session.scalars(select(Inventory).where(Inventory.id == id).order_by(Inventory.id)).all()
@@ -47,7 +47,7 @@ def get_inventory_part_by_id_repo(id: Uuid):
             raise ValidationError("Failed to search inventory part by ID")
 
 # Retrieves inventory parts matching the provided search criteria.
-def filter_inventory_parts_repo(part_name: str):
+def search_inventory_parts_repo(part_name: str):
     if part_name is None or not part_name.strip():
         raise WrongFieldError("Part name must be provided")
     #search by part name
@@ -59,20 +59,8 @@ def filter_inventory_parts_repo(part_name: str):
         else:
             raise WrongFieldError("Failed to search inventory part by name")
 
-def search_inventory_parts_repo(term: str | None = None) -> Sequence[Inventory]:
-    query = select(Inventory).order_by(Inventory.id)
-
-    if term and term:
-        for word in term.split():
-            pattern = f"%{word}%"
-            query = query.where(or_(
-                Inventory.part_name.ilike(pattern),
-                Inventory.part_number.ilike(pattern),
-            ))
-    return session.scalars(query).all()
-
 # Updates the stored quantity for an existing inventory part in the database.
-def update_inventory_quantity_repo(id: Uuid, new_quantity: int):
+def update_inventory_quantity_repo(id: UUID, new_quantity: int):
     part_id = select(Inventory).where(Inventory.id==id)
 
     #Making sure its not a negative number
@@ -99,3 +87,47 @@ def get_all_inventory_repo():
             return session.scalars(inventoryList).all()
         else:
             raise WrongFieldError("Failed to retrieve all inventory items")
+
+
+# Delete a customer record from the database.
+def delete_inventory_repo(partId: UUID|str|None=None, partNum: str|None=None):
+
+    if partNum is not None and not isinstance(partNum,str):
+        raise WrongFieldError("Part Num must be an string")
+    
+    partNum = (partNum or "").strip() or None
+
+    # Validate and normalize the ID.
+    if isinstance(partId, str):
+        try:
+            partId = UUID(partId.strip())
+        except ValueError as exc:
+            raise WrongFieldError("Part ID must be a UUID") from exc
+    elif partId is not None and not isinstance(partId, UUID):
+        raise WrongFieldError("Customer ID must be a UUID")
+
+    # Check after normalization so blank emails count as missing.
+    if partNum is None and partId is None:
+        raise WrongFieldError(
+            "Must provide either Customer ID or Customer Email"
+        )
+
+    with Session() as session:
+        if partId is not None:
+            part = session.get(Inventory, partId)
+            if part is None:
+                raise ValidationError("No part found with that number")
+            if partNum is not None:
+                session.delete(part)
+                session.commit()
+                return
+            else:
+                session.delete(part)
+                session.commit()
+        else:
+            query=select(Inventory).where(Inventory.part_number==partNum)
+            part = session.scalar(query)
+            if part is None:
+                raise WrongFieldError("No Customer found with that Email")
+            session.delete(part)
+            session.commit()
