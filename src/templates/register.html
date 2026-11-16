@@ -1,0 +1,40 @@
+{% extends "alt_layout_base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block centered_page_title %}
+Register
+{% endblock centered_page_title %}
+
+{% block card_content %}
+<form method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="first_name">First Name</label>			
+			<input type="text" name="first_name" id="first_name" required>
+		</div>
+		<div class="form-field">
+			<label for="last_name">Last Name</label>			
+			<input type="text" name="last_name" id="last_name" required>
+		</div>
+	</div>
+	<div class="form-row">
+		<div class="form-field">
+			<label for="username">Username</label>			
+			<input type="text" name="username" id="username" required>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="password">Password</label>			
+			<input type="password" name="password" id="password" required>
+		</div>
+	</div>
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Register</button>
+	</div>
+</form>
+
+{% endblock card_content %}

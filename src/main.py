@@ -15,21 +15,31 @@
 
 # Imports the Flask function used to display HTML templates.
 from flask import Flask
-from routes.inventory import inventory_bp
-from routes.home import home_bp
-from routes.users import user_bp, login_manager
-from error_handling.flask_error_handling import error_handling_bp
-from database.database_engine import init_db
 
+from database.database_engine import init_db
+from error_handling.flask_error_handling import error_handling_bp
+from routes.customers import customers_bp
+from routes.equipment import equipment_bp
+from routes.home import home_bp
+from routes.inventory import inventory_bp
+from routes.users import login_manager, users_bp
+from routes.work_orders import work_orders_bp
 
 # creates flask object main
 app = Flask(__name__)
 
 
 app.register_blueprint(home_bp)
-app.register_blueprint(inventory_bp)
-app.register_blueprint(user_bp)
+
 app.register_blueprint(error_handling_bp)
+
+app.register_blueprint(users_bp)
+
+app.register_blueprint(inventory_bp)
+app.register_blueprint(customers_bp)
+app.register_blueprint(equipment_bp)
+app.register_blueprint(work_orders_bp)
+
 
 #TODO: Use an actual secret key....
 app.config["SECRET_KEY"] = "super-uber-duper-top-secret-key-no-one-is-allowed-to-know-REPLACE-ME-FOR-GODS-SAKE"

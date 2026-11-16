@@ -40,6 +40,9 @@ def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None
     else:
         return search_equipment_repo(make=make,model=model, year=year, vin=vin)
 
+def list_all_equipment():
+    return search_equipment_repo()
+
 # Verifies that the user is authorized and that removing the equipment will not violate customer, work-order, or record-retention rules before coordinating removal.%
 def deactivate_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentId: UUID|None=None):
 
