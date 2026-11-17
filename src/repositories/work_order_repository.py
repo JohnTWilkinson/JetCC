@@ -10,7 +10,7 @@ from database.database_engine import Session
 from db_models import WorkOrder
 from db_models.enum_models import PriorityLevel, WorkOrderStatus
 from error_handling.error_main import *
-from repositories.users_repository import search_user_repo
+from repositories.users_repository import filter_user_repo
 
 
 # Creates and stores a new work order record in the database.
@@ -19,7 +19,7 @@ def add_work_order_repo(customer_complaint: str, equipment_id: UUID, username:st
         raise WrongFieldError("customer complaint, equipment id or created by username is empty")
     #adding a work order to the database
     with Session() as session:
-        user=search_user_repo(username=username)
+        user=filter_user_repo(username=username)
         if not user:
             raise ValidationError("Created by user could not be found")
         if len(user)>1:

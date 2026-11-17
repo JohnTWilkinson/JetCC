@@ -2,13 +2,17 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from flask import session
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import MultipleResultsFound
 
 from database.database_engine import Session
-from db_models import User, UserRole, user
-from error_handling.error_main import AppError, DuplicateError, ValidationError, WrongFieldError
+from db_models import User, UserRole
+from error_handling.error_main import (
+    AppError,
+    DuplicateError,
+    ValidationError,
+    WrongFieldError,
+)
 
 
 # Creates and stores a new user account in the database. Returns user ID
@@ -45,18 +49,19 @@ def filter_user_repo(firstName:str|None=None, lastName:str|None=None, username:s
             return session.scalars(query).all()
 
 def search_user_repo(term: str | None = None) -> Sequence[User]:
-    query = select(User).order_by(User.id)
+    with Session() as session:
+        query = select(User).order_by(User.id)
 
-    if term and term:
-        for word in term.split():
-            pattern = f"%{word}%"
-            query = query.where(or_(
-                User.first_name.ilike(pattern),
-                User.last_name.ilike(pattern),
-                User.username.ilike(pattern),
-            ))
+        if term and term:
+            for word in term.split():
+                pattern = f"%{word}%"
+                query = query.where(or_(
+                    User.first_name.ilike(pattern),
+                    User.last_name.ilike(pattern),
+                    User.username.ilike(pattern),
+                ))
 
-    return session.scalars(query).all()
+        return session.scalars(query).all()
 
 # Return a list of all users
 def list_all_users() -> Sequence[User]:

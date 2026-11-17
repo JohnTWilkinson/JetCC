@@ -3,8 +3,8 @@ from uuid import UUID
 
 from error_handling.error_main import ValidationError, WrongFieldError
 from repositories.equipment_repository import (
+    filter_equipment_repo,
     get_equipment_by_vin_repo,
-    search_equipment_repo,
 )
 from repositories.work_order_repository import *
 
@@ -17,7 +17,7 @@ def create_work_order(customer_complaint:str, vin:str, username:str):
 
     if not all((customer_complaint,vin,username)):
         raise WrongFieldError("Customer Complaint, Vin or created by username is empty")
-    matches=search_equipment_repo(vin=vin)
+    matches=filter_equipment_repo(vin=vin)
     
     if not matches:
         raise ValidationError("Equipment could not be found with that VIN")
@@ -43,7 +43,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
         else:
             return search_work_orders_repo(equipmentId=equipment.id)
     else:
-        equipment=search_equipment_repo(make=make,model=model,year=year)
+        equipment=filter_equipment_repo(make=make,model=model,year=year)
         if not equipment:
             raise ValidationError("equipment could not be found with the provided Make, Model and Year")
         elif len(equipment)>1:
