@@ -104,3 +104,25 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
         session.commit()
         session.refresh(UpdateOrder)
         return UpdateOrder
+
+
+# Deletes a work order without removing its equipment or creator.
+def delete_work_order_repo(workOrderId: UUID|str|None=None) -> None:
+    if isinstance(workOrderId, str):
+        try:
+            workOrderId = UUID(workOrderId.strip())
+        except ValueError as exc:
+            raise WrongFieldError("Work order ID must be a UUID") from exc
+    elif workOrderId is not None and not isinstance(workOrderId, UUID):
+        raise WrongFieldError("Work order ID must be a UUID")
+
+    if workOrderId is None:
+        raise WrongFieldError("Work order ID must be provided")
+
+    with Session() as session:
+        work_order = session.get(WorkOrder, workOrderId)
+        if work_order is None:
+            raise ValidationError("No work order found with that ID")
+
+        session.delete(work_order)
+        session.commit()

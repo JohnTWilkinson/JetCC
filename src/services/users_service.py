@@ -43,6 +43,14 @@ def get_user_by_id(user_id: str):
 def deactivate_user(username:str):
     deactivate_user_repo(username)
 
+
+# Deletes a user by calling the user repository.
+def delete_user(userId: UUID|str|None=None, username: str|None=None) -> None:
+    if userId is None and username is None:
+        raise WrongFieldError("User ID or username must be provided")
+
+    delete_user_repo(id=userId, username=username)
+
 # Validates and changes the roles assigned to an existing user so their system access reflects their current responsibilities.
 def update_user_roles(roleNames: list[str], username:str):
     set_user_roles_repo(roleNames=roleNames, username=username)
