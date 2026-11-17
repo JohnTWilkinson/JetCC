@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from error_handling.error_main import WrongFieldError
 from repositories.inventory_repository import *
 
@@ -24,6 +26,12 @@ def list_inventory_parts():
 def check_part_availability():
     pass
 
-# Validates a new inventory quantity and coordinates updating the stored quantity for an existing part.%
-def update_inventory_quantity():
-    pass
+# Updates the stored quantity for an existing inventory part.
+def update_inventory_quantity(id: UUID|str, new_quantity: int) -> Inventory:
+    return update_inventory_quantity_repo(id=id, new_quantity=new_quantity)
+
+# deletes an inventory part fully from the database.
+def delete_inventory(partId: UUID|str|None=None, partNum: str|None=None) -> None:
+    if partId is None and partNum is None:
+        raise WrongFieldError("Part Id or Part Num must be provided")
+    delete_inventory_repo(partId=partId,partNum=partNum)

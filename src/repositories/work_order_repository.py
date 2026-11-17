@@ -1,16 +1,16 @@
 #imports
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import query, selectinload
+from sqlalchemy.orm import selectinload
 
 from database.database_engine import Session
 from db_models import WorkOrder
 from db_models.enum_models import PriorityLevel, WorkOrderStatus
 from error_handling.error_main import *
-from repositories.users_repository import search_user_repo
+from repositories.users_repository import filter_user_repo
 
 
 # Creates and stores a new work order record in the database.
@@ -19,7 +19,7 @@ def add_work_order_repo(customer_complaint: str, equipment_id: UUID, username:st
         raise WrongFieldError("customer complaint, equipment id or created by username is empty")
     #adding a work order to the database
     with Session() as session:
-        user=search_user_repo(username=username)
+        user=filter_user_repo(username=username)
         if not user:
             raise ValidationError("Created by user could not be found")
         if len(user)>1:
@@ -76,6 +76,24 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
 
     if priority is not None and not isinstance(priority,PriorityLevel):
         raise WrongFieldError("Invalid Priority Level")
+
+    orderUpdate = {
+        "status": status,
+        "priority": priority,
+        "customer_complaint": customer_complaint,
+        "diagnosis": diagnosis,
+        "repair_notes": repair_notes,
+    }
+    orderUpdate = {field: value for field, value in orderUpdate.items() if value is not None}
+    for field in ("customer_complaint", "diagnosis", "repair_notes"):
+        if field in orderUpdate:
+            value = orderUpdate[field]
+            if not isinstance(value, str):
+                raise WrongFieldError(f"{field.replace('_', ' ').capitalize()} must be a string")
+            value = value.strip()
+            if field == "customer_complaint" and not value:
+                raise WrongFieldError("Customer complaint cannot be blank")
+            orderUpdate[field] = value or None
     
     #Only id is required
     #update work order information
@@ -84,16 +102,8 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
         if not UpdateOrder:
             raise WrongFieldError("Work order doesn't exist")
 
-        orderUpdate = {
-            "status": status,
-            "priority": priority,
-            "customer_complaint": customer_complaint,
-            "diagnosis": diagnosis,
-            "repair_notes": repair_notes}
-
         for field, value in orderUpdate.items():
-            if value is not None:
-                setattr(UpdateOrder, field, value)
+            setattr(UpdateOrder, field, value)
 
         if UpdateOrder.status==WorkOrderStatus.CLOSED_OUT:
             if UpdateOrder.closed_at is None:
@@ -104,3 +114,25 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
         session.commit()
         session.refresh(UpdateOrder)
         return UpdateOrder
+
+
+# Deletes a work order without removing its equipment or creator.
+def delete_work_order_repo(workOrderId: UUID|str|None=None) -> None:
+    if isinstance(workOrderId, str):
+        try:
+            workOrderId = UUID(workOrderId.strip())
+        except ValueError as exc:
+            raise WrongFieldError("Work order ID must be a UUID") from exc
+    elif workOrderId is not None and not isinstance(workOrderId, UUID):
+        raise WrongFieldError("Work order ID must be a UUID")
+
+    if workOrderId is None:
+        raise WrongFieldError("Work order ID must be provided")
+
+    with Session() as session:
+        work_order = session.get(WorkOrder, workOrderId)
+        if work_order is None:
+            raise ValidationError("No work order found with that ID")
+
+        session.delete(work_order)
+        session.commit()

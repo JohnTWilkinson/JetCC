@@ -6,7 +6,7 @@ import uuid
 
 import pytest
 
-from error_handling.error_main import WrongFieldError
+from error_handling.error_main import ValidationError, WrongFieldError
 
 
 def test_repository_lists_empty_inventory(load_repository):
@@ -96,3 +96,57 @@ def test_valid_inventory_quantity_round_trip(db, quantity):
         item = session.get(Inventory, item_id)
         assert item.quantity == quantity
         assert item.location == "Shelf A"
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("identifier", ["id", "uuid_string", "number", "both"])
+def test_delete_inventory_commits_only_selected_part(db, load_repository, identifier, layer):
+    from db_models import Inventory
+
+    repository = load_repository("inventory")
+    service = importlib.import_module("services.inventory_service")
+    with db.Session.begin() as session:
+        target = Inventory(part_name="Pad", part_number="P1", quantity=2)
+        other = Inventory(part_name="Filter", part_number="P2", quantity=5)
+        session.add_all([target, other])
+        session.flush()
+        target_id, other_id = target.id, other.id
+
+    criteria = {
+        "id": {"partId": target_id},
+        "uuid_string": {"partId": f" {target_id} "},
+        "number": {"partNum": " P1 "},
+        "both": {"partId": target_id, "partNum": " P1 "},
+    }[identifier]
+    delete = repository.delete_inventory_repo if layer == "repository" else service.delete_inventory
+    assert delete(**criteria) is None
+
+    expected_error = ValidationError if "partId" in criteria else WrongFieldError
+    with pytest.raises(expected_error):
+        delete(**criteria)
+
+    with db.Session() as session:
+        assert session.get(Inventory, target_id) is None
+        assert session.get(Inventory, other_id).quantity == 5
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+def test_delete_inventory_rejects_mismatched_identifiers(db, load_repository, layer):
+    from db_models import Inventory
+
+    repository = load_repository("inventory")
+    service = importlib.import_module("services.inventory_service")
+    with db.Session.begin() as session:
+        first = Inventory(part_name="Pad", part_number="P1", quantity=2)
+        second = Inventory(part_name="Filter", part_number="P2", quantity=5)
+        session.add_all([first, second])
+        session.flush()
+        first_id, second_id = first.id, second.id
+
+    delete = repository.delete_inventory_repo if layer == "repository" else service.delete_inventory
+    with pytest.raises(ValidationError):
+        delete(partId=first_id, partNum="P2")
+
+    with db.Session() as session:
+        assert session.get(Inventory, first_id) is not None
+        assert session.get(Inventory, second_id) is not None
