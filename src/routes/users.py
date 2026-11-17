@@ -8,7 +8,7 @@ import uuid
 
 import flask_login
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import LoginManager, login_required, logout_user
+from flask_login import LoginManager, current_user, login_required, logout_user
 
 from services import users_service
 from services.users_service import add_user, get_user_by_id
@@ -51,6 +51,12 @@ def register():
 
 @users_bp.route('/login', methods=['GET', 'POST'])
 def login():
+    # If someone is already logged in, redirect to the inventory dashboard page.
+    # TODO: Consider if this redirect should go somewhere else
+    if current_user.is_authenticated:
+        return redirect(url_for("inventory.inventory_dashboard"))
+
+
     # Display the login form without accessing the database.
     if request.method == 'GET':
         return render_template('login.html')
@@ -60,7 +66,7 @@ def login():
     
     user = users_service.login_user(username, password)
     #TODO: Add remember check
-    flask_login.login_user(user)
+    flask_login.login_user(user, remember=bool(request.form['remember_me']))
 
     return redirect(url_for("home.index"))
 
