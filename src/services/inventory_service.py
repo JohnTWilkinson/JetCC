@@ -26,9 +26,9 @@ def list_inventory_parts():
 def check_part_availability():
     pass
 
-# Validates a new inventory quantity and coordinates updating the stored quantity for an existing part.%
-def update_inventory_quantity():
-    pass
+# Updates the stored quantity for an existing inventory part.
+def update_inventory_quantity(id: UUID|str, new_quantity: int) -> Inventory:
+    return update_inventory_quantity_repo(id=id, new_quantity=new_quantity)
 
 # deletes an inventory part fully from the database.
 def delete_inventory(partId: UUID|str|None=None, partNum: str|None=None) -> None:

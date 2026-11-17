@@ -36,6 +36,29 @@ def search_equipment(term: str|None=None) -> Sequence[Equipment]:
 def list_all_equipment():
     return search_equipment_repo()
 
+# Coordinates updating equipment details and optionally assigning a different customer.
+def update_equipment(
+    equipmentId: UUID|str, *, make: str|None=None, model: str|None=None,
+    year: int|None=None, vin: str|None=None, customerEmail: str|None=None,
+) -> Equipment:
+    customer_id = None
+    if customerEmail is not None:
+        if not isinstance(customerEmail, str):
+            raise WrongFieldError("Customer email must be a string")
+        customerEmail = customerEmail.strip()
+        if not customerEmail:
+            raise WrongFieldError("Customer email cannot be blank")
+        customer = get_customer_by_email_repo(customerEmail)
+        if customer is None:
+            raise ValidationError("Customer could not be found")
+        customer_id = customer.id
+
+    return update_equipment_repo(
+        equipmentId=equipmentId, make=make, model=model, year=year, vin=vin,
+        customer_id=customer_id,
+    )
+
+
 # Deactivates equipment by ID or a search term matching exactly one record.
 def deactivate_equipment(term: str|None=None, equipmentId: UUID|None=None) -> None:
     if term is not None and not isinstance(term, str):

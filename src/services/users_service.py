@@ -35,7 +35,7 @@ def add_user(firstName:str, lastName:str, username:str, password:str) -> UUID:
 #   - A User with the selected ID
 #   - None if a user isn't found in the database
 # Will raise an AppError if multiple ids were found
-def get_user_by_id(user_id: str):
+def get_user_by_id(user_id: UUID):
     return get_user_by_id_repo(user_id)
 
 

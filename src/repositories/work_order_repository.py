@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import query, selectinload
+from sqlalchemy.orm import selectinload
 
 from database.database_engine import Session
 from db_models import WorkOrder
@@ -76,6 +76,24 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
 
     if priority is not None and not isinstance(priority,PriorityLevel):
         raise WrongFieldError("Invalid Priority Level")
+
+    orderUpdate = {
+        "status": status,
+        "priority": priority,
+        "customer_complaint": customer_complaint,
+        "diagnosis": diagnosis,
+        "repair_notes": repair_notes,
+    }
+    orderUpdate = {field: value for field, value in orderUpdate.items() if value is not None}
+    for field in ("customer_complaint", "diagnosis", "repair_notes"):
+        if field in orderUpdate:
+            value = orderUpdate[field]
+            if not isinstance(value, str):
+                raise WrongFieldError(f"{field.replace('_', ' ').capitalize()} must be a string")
+            value = value.strip()
+            if field == "customer_complaint" and not value:
+                raise WrongFieldError("Customer complaint cannot be blank")
+            orderUpdate[field] = value or None
     
     #Only id is required
     #update work order information
@@ -84,16 +102,8 @@ def update_work_order_repo(id:UUID, status:WorkOrderStatus|None=None,
         if not UpdateOrder:
             raise WrongFieldError("Work order doesn't exist")
 
-        orderUpdate = {
-            "status": status,
-            "priority": priority,
-            "customer_complaint": customer_complaint,
-            "diagnosis": diagnosis,
-            "repair_notes": repair_notes}
-
         for field, value in orderUpdate.items():
-            if value is not None:
-                setattr(UpdateOrder, field, value)
+            setattr(UpdateOrder, field, value)
 
         if UpdateOrder.status==WorkOrderStatus.CLOSED_OUT:
             if UpdateOrder.closed_at is None:

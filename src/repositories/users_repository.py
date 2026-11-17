@@ -2,7 +2,7 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, text
 from sqlalchemy.exc import MultipleResultsFound
 
 from database.database_engine import Session
@@ -13,6 +13,28 @@ from error_handling.error_main import (
     ValidationError,
     WrongFieldError,
 )
+
+_ADMINISTRATOR_ROLES = ("Admin", "Administrator")
+
+
+def _lock_user_changes(session):
+    """Serialize guarded user changes before reading administrator membership."""
+    if session.get_bind().dialect.name == "sqlite":
+        session.execute(text("BEGIN IMMEDIATE"))
+    else:
+        session.execute(select(User.id).order_by(User.id).with_for_update()).all()
+
+
+def _require_another_active_administrator(session, user_id: UUID):
+    other_administrator_id = session.scalar(
+        select(User.id).where(
+            User.id != user_id,
+            User.is_active.is_(True),
+            User.roles.any(UserRole.role_name.in_(_ADMINISTRATOR_ROLES)),
+        ).limit(1)
+    )
+    if other_administrator_id is None:
+        raise ValidationError("Cannot remove administrator access without another active administrator")
 
 
 # Creates and stores a new user account in the database. Returns user ID
@@ -93,6 +115,7 @@ def delete_user_repo(id: UUID|str|None=None, username: str|None=None) -> bool:
         raise WrongFieldError("Must provide either User ID or username")
 
     with Session() as session:
+        _lock_user_changes(session)
         if id is not None:
             user = session.get(User, id)
             if user is None:
@@ -107,17 +130,8 @@ def delete_user_repo(id: UUID|str|None=None, username: str|None=None) -> bool:
         if user.work_orders_created:
             raise ValidationError("Cannot delete user with linked work orders, deactivate instead")
 
-        administrator_roles = ("Admin", "Administrator")
-        if any(role.role_name in administrator_roles for role in user.roles):
-            other_administrator_id = session.scalar(
-                select(User.id).where(
-                    User.id != user.id,
-                    User.is_active.is_(True),
-                    User.roles.any(UserRole.role_name.in_(administrator_roles)),
-                ).limit(1)
-            )
-            if other_administrator_id is None:
-                raise ValidationError("Cannot delete administrator without another active administrator")
+        if any(role.role_name in _ADMINISTRATOR_ROLES for role in user.roles):
+            _require_another_active_administrator(session, user.id)
 
         session.delete(user)
         session.commit()
@@ -131,6 +145,7 @@ def set_user_roles_repo(roleNames:list[str], username:str):
     requested_roles=set(roleNames)
     
     with Session() as session:
+        _lock_user_changes(session)
         #pull up the user
         user=session.scalar(select(User).where(User.username==username))
         if user is None:
@@ -144,6 +159,13 @@ def set_user_roles_repo(roleNames:list[str], username:str):
         
         if roles_needed:
             raise ValidationError("Role not found")
+
+        if (
+            user.is_active
+            and any(role.role_name in _ADMINISTRATOR_ROLES for role in user.roles)
+            and not requested_roles.intersection(_ADMINISTRATOR_ROLES)
+        ):
+            _require_another_active_administrator(session, user.id)
 
         #assign the role to the user
         user.roles= list(roles)
@@ -189,7 +211,7 @@ def count_users_in_role_repo(role:str) -> int | None:
 #   - A User with the selected ID
 #   - None if a user isn't found in the database
 # Will raise an AppError if multiple ids were found
-def get_user_by_id_repo(user_id: str):
+def get_user_by_id_repo(user_id: UUID):
     with Session() as session:
         user=select(User).where(User.id == user_id)
 
@@ -201,11 +223,16 @@ def get_user_by_id_repo(user_id: str):
         # Returns none if the user isn't found in the database. This is required functionality by Flask-Login.
         return user
 
-def deactivate_user_repo(username):
+def deactivate_user_repo(username: str) -> None:
     with Session() as session:
+        _lock_user_changes(session)
         user= session.scalar(select(User).where(User.username==username))
 
         if user is None:
-            return ValidationError("User does not exist")
+            raise ValidationError("User does not exist")
+
+        if user.is_active and any(role.role_name in _ADMINISTRATOR_ROLES for role in user.roles):
+            _require_another_active_administrator(session, user.id)
 
         user.is_active=False
+        session.commit()

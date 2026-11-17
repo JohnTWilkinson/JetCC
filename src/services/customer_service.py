@@ -1,6 +1,8 @@
 from collections.abc import Sequence
+from uuid import UUID
 
 from db_models import Customer
+from db_models.enum_models import PreferredContactMethod
 from error_handling.error_main import DuplicateError, WrongFieldError
 from repositories.customer_repository import *
 
@@ -49,6 +51,21 @@ def search_customers(first_name: str|None =None, last_name: str|None = None, ema
                 lastName=last_name, 
                 phoneNumber=phone_number,
                 )
+
+# Coordinates updating selected customer details using the customer ID.
+def update_customer(
+    customerId: UUID|str, *, first_name: str|None=None, last_name: str|None=None,
+    email: str|None=None, phone_number: str|None=None, other_phone_number: str|None=None,
+    street: str|None=None, city: str|None=None, state: str|None=None, zip: str|None=None,
+    contact_method: PreferredContactMethod|str|None=None,
+) -> Customer:
+    """Return the updated customer; blank optional contact fields clear them."""
+    return update_customer_repo(
+        customerId=customerId, first_name=first_name, last_name=last_name, email=email,
+        phone_number=phone_number, other_phone_number=other_phone_number,
+        street=street, city=city, state=state, zip=zip, contact_method=contact_method,
+    )
+
 
 # Verifies that the user is authorized and that the customer can be removed under the system's data-integrity rules before coordinating the removal
 def remove_customer(customer_email:str):
