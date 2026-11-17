@@ -46,7 +46,7 @@ def search_customers(first_name: str|None =None, last_name: str|None = None, ema
         if email:
             return get_customer_by_email_repo(customerEmail=email)
         else:
-            return search_customers_repo(
+            return filter_customers_repo(
                 firstName=first_name, 
                 lastName=last_name, 
                 phoneNumber=phone_number,
