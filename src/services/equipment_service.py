@@ -25,44 +25,66 @@ def add_equipment(make:str,model:str,year:int,vin:str, customerEmail:str) -> UUI
         customer=customer.id
         return add_equipment_repo(make,model,year, vin, customer)
 
-# Locates one or more equipment records using the supported equipment search criteria.
-def search_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentVin: str|None =None) -> Sequence[Equipment] | Equipment | None:
+# Searches equipment by make, model, or VIN using an optional search term.
+def search_equipment(term: str|None=None) -> Sequence[Equipment]:
+    if term is not None and not isinstance(term, str):
+        raise WrongFieldError("Search term must be a string")
 
-    make=(make or "").strip() or None
-    model=(model or "").strip() or None
-    vin=(vin or "").strip() or None
-    
-    if all (value is None for value in (make,model,year,vin,equipmentVin)):
-        raise WrongFieldError("No information provided")
-    
-    if equipmentVin is not None:
-        return get_equipment_by_vin_repo(equipmentVin)
-    else:
-        return search_equipment_repo(make=make,model=model, year=year, vin=vin)
+    term = (term or "").strip() or None
+    return search_equipment_repo(term=term)
 
 def list_all_equipment():
     return search_equipment_repo()
 
-# Verifies that the user is authorized and that removing the equipment will not violate customer, work-order, or record-retention rules before coordinating removal.%
-def deactivate_equipment(make:str|None=None, model:str|None=None, year:int|None=None, vin:str|None=None, equipmentId: UUID|None=None):
+# Coordinates updating equipment details and optionally assigning a different customer.
+def update_equipment(
+    equipmentId: UUID|str, *, make: str|None=None, model: str|None=None,
+    year: int|None=None, vin: str|None=None, customerEmail: str|None=None,
+) -> Equipment:
+    customer_id = None
+    if customerEmail is not None:
+        if not isinstance(customerEmail, str):
+            raise WrongFieldError("Customer email must be a string")
+        customerEmail = customerEmail.strip()
+        if not customerEmail:
+            raise WrongFieldError("Customer email cannot be blank")
+        customer = get_customer_by_email_repo(customerEmail)
+        if customer is None:
+            raise ValidationError("Customer could not be found")
+        customer_id = customer.id
 
-    make=(make or "").strip() or None
-    model=(model or "").strip() or None
-    vin=(vin or "").strip() or None
-    
-    if all(value is None for value in (make,model,year,vin,equipmentId)):
-        raise WrongFieldError("No information provided")
+    return update_equipment_repo(
+        equipmentId=equipmentId, make=make, model=model, year=year, vin=vin,
+        customer_id=customer_id,
+    )
 
+
+# Deactivates equipment by ID or a search term matching exactly one record.
+def deactivate_equipment(term: str|None=None, equipmentId: UUID|None=None) -> None:
+    if term is not None and not isinstance(term, str):
+        raise WrongFieldError("Search term must be a string")
+
+    term = (term or "").strip() or None
+    if term is None and equipmentId is None:
+        raise WrongFieldError("Search term or equipment ID must be provided")
 
     if equipmentId is not None:
-        deactivate_equipment_repo(equipmentId)
+        deactivate_equipment_repo(id=equipmentId)
         return
 
-    matches=search_equipment_repo(make=make,model=model,year=year,vin=vin)
+    matches = search_equipment_repo(term=term)
     if not matches:
         raise ValidationError("Equipment not found")
-    if len(matches) >1:
-        raise ValidationError("multiple matches found")
+    if len(matches) > 1:
+        raise ValidationError("Multiple equipment matches found")
 
-    deactivate_equipment_repo(matches[0].id)
+    deactivate_equipment_repo(id=matches[0].id)
 
+
+# Deletes equipment by calling the equipment repository.
+def delete_equipment(vin:str|None=None, equipmentId: UUID|str| None=None) -> None:
+
+    if vin is None and equipmentId is None:
+        raise WrongFieldError("Equipment ID or VIN must be provided")
+
+    delete_equipment_repo(vin=vin, equipmentId=equipmentId)
