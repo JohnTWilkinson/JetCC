@@ -2,7 +2,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
@@ -44,7 +44,7 @@ def add_work_order_repo(customer_complaint: str, equipment_id: UUID, username:st
 
 
 # Retrieves one or more work orders that match the provided search or filter criteria.
-def search_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityLevel|None=None, workOrderId:UUID|None=None, equipmentId:UUID|None=None):
+def filter_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityLevel|None=None, workOrderId:UUID|None=None, equipmentId:UUID|None=None):
     if all(value is None for value in(status,priority,workOrderId,equipmentId)):
         raise WrongFieldError("Information was not provided")
     #search for a work order by customer name
@@ -61,6 +61,22 @@ def search_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityL
 
         return session.scalars(query).all()
 
+def search_work_orders_repo(term: str | None = None) -> Sequence[WorkOrder] | None:
+    with Session() as session:
+        query = select(WorkOrder).order_by(WorkOrder.id)
+
+        if term:
+            for word in term.split():
+                pattern = f"%{word}%"
+                query = query.where(or_(
+                    WorkOrder.first_name.ilike(pattern),
+                    WorkOrder.last_name.ilike(pattern),
+                    WorkOrder.email.ilike(pattern),
+                    WorkOrder.phone_number.ilike(pattern),
+                ))
+
+        return session.scalars(query).all()
+    
 def list_all_work_orders_repo():
     with Session() as session:
         query=select(WorkOrder).options(selectinload(WorkOrder.equipment)).order_by(WorkOrder.id)
