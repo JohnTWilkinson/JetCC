@@ -8,7 +8,7 @@ from sqlalchemy.exc import MultipleResultsFound
 
 from database.database_engine import Session
 from db_models import User, UserRole, user
-from error_handling.error_main import AppError, DuplicateError, ValidationError
+from error_handling.error_main import AppError, DuplicateError, ValidationError, WrongFieldError
 
 
 # Creates and stores a new user account in the database. Returns user ID
@@ -69,15 +69,51 @@ def user_login_repo(username:str) -> User | None:
     return user
 
 
-# Removes or disables a user account according to the account-removal behavior implemented by the application.
-def delete_user_repo(id:UUID) -> bool:
+# Deletes a user unless it has linked work orders or leaves no active administrator.
+def delete_user_repo(id: UUID|str|None=None, username: str|None=None) -> bool:
+    if username is not None and not isinstance(username, str):
+        raise WrongFieldError("Username must be a string")
+
+    username = (username or "").strip() or None
+
+    if isinstance(id, str):
+        try:
+            id = UUID(id.strip())
+        except ValueError as exc:
+            raise WrongFieldError("User ID must be a UUID") from exc
+    elif id is not None and not isinstance(id, UUID):
+        raise WrongFieldError("User ID must be a UUID")
+
+    if id is None and username is None:
+        raise WrongFieldError("Must provide either User ID or username")
+
     with Session() as session:
-        #Find user
-        user=session.scalar(select(User).where(User.id==id))
-        if user is None:
-            return False
-        
-        #Delete user
+        if id is not None:
+            user = session.get(User, id)
+            if user is None:
+                raise ValidationError("No user found with that ID")
+            if username is not None and user.username != username:
+                raise ValidationError("Username does not match the user ID")
+        else:
+            user = session.scalar(select(User).where(User.username == username))
+            if user is None:
+                raise WrongFieldError("No user found with that username")
+
+        if user.work_orders_created:
+            raise ValidationError("Cannot delete user with linked work orders, deactivate instead")
+
+        administrator_roles = ("Admin", "Administrator")
+        if any(role.role_name in administrator_roles for role in user.roles):
+            other_administrator_id = session.scalar(
+                select(User.id).where(
+                    User.id != user.id,
+                    User.is_active.is_(True),
+                    User.roles.any(UserRole.role_name.in_(administrator_roles)),
+                ).limit(1)
+            )
+            if other_administrator_id is None:
+                raise ValidationError("Cannot delete administrator without another active administrator")
+
         session.delete(user)
         session.commit()
         return True

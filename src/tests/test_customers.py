@@ -6,7 +6,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from error_handling.error_main import WrongFieldError
+from error_handling.error_main import ValidationError, WrongFieldError
 
 
 def test_add_customer_returns_id_and_commits(db, load_repository):
@@ -149,4 +149,81 @@ def test_customer_service_rejects_blank_required_values(first, last, email, phon
         service.add_customer(first, last, email, phone_number,street,city,state,zip)
     with db.Session() as session:
         assert session.scalars(select(Customer)).all() == []
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("identifier", ["id", "uuid_string", "email", "both"])
+def test_delete_customer_commits_only_selected_record(db, load_repository, layer, identifier):
+    from db_models import Customer
+
+    repository = load_repository("customer")
+    service = importlib.import_module("services.customer_service")
+    target_id = repository.add_customer_repo("Alex", "Rivera", "alex@example.test", "555-0100",
+                                             "1 Main St", "Denver", "CO", "80201")
+    other_id = repository.add_customer_repo("Sam", "Rivera", "sam@example.test", "555-0101",
+                                            "2 Main St", "Denver", "CO", "80201")
+    criteria = {
+        "id": {"customerId": target_id},
+        "uuid_string": {"customerId": f" {target_id} "},
+        "email": {"customerEmail": " alex@example.test "},
+        "both": {"customerId": target_id, "customerEmail": " alex@example.test "},
+    }[identifier]
+    delete = repository.delete_customer_repo if layer == "repository" else service.delete_customer
+    assert delete(**criteria) is None
+
+    with db.Session() as session:
+        assert session.get(Customer, target_id) is None
+        assert session.get(Customer, other_id).email == "sam@example.test"
+
+    # Repeating the request must report a missing record and leave the other customer intact.
+    expected_error = ValidationError if "customerId" in criteria else WrongFieldError
+    with pytest.raises(expected_error):
+        delete(**criteria)
+    with db.Session() as session:
+        assert session.get(Customer, other_id) is not None
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("email", ["sam@example.test", "missing@example.test"])
+def test_delete_customer_rejects_mismatched_email(db, load_repository, layer, email):
+    from db_models import Customer
+
+    repository = load_repository("customer")
+    service = importlib.import_module("services.customer_service")
+    target_id = repository.add_customer_repo("Alex", "Rivera", "alex@example.test", "555-0100",
+                                             "1 Main St", "Denver", "CO", "80201")
+    other_id = repository.add_customer_repo("Sam", "Rivera", "sam@example.test", "555-0101",
+                                            "2 Main St", "Denver", "CO", "80201")
+    delete = repository.delete_customer_repo if layer == "repository" else service.delete_customer
+    with pytest.raises(ValidationError, match="email does not match"):
+        delete(customerId=target_id, customerEmail=email)
+
+    with db.Session() as session:
+        assert session.get(Customer, target_id) is not None
+        assert session.get(Customer, other_id) is not None
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("identifier", ["id", "email", "both"])
+def test_delete_customer_with_equipment_is_rejected(db, equipment_factory, load_repository, layer, identifier):
+    from db_models import Customer, Equipment
+
+    repository = load_repository("customer")
+    service = importlib.import_module("services.customer_service")
+    with db.Session.begin() as session:
+        equipment = equipment_factory(session)
+        customer_id, equipment_id, email = equipment.customer_id, equipment.id, equipment.customer.email
+
+    criteria = {
+        "id": {"customerId": customer_id},
+        "email": {"customerEmail": email},
+        "both": {"customerId": customer_id, "customerEmail": email},
+    }[identifier]
+    delete = repository.delete_customer_repo if layer == "repository" else service.delete_customer
+    with pytest.raises(ValidationError, match="linked Equipment"):
+        delete(**criteria)
+
+    with db.Session() as session:
+        assert session.get(Customer, customer_id).is_active is True
+        assert session.get(Equipment, equipment_id).customer_id == customer_id
 

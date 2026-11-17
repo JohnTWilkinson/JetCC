@@ -1,9 +1,12 @@
 """Work-order persistence, enum values, associations, searches, and history."""
 
+import importlib
 import uuid
 
 import pytest
 from sqlalchemy.exc import IntegrityError
+
+from error_handling.error_main import ValidationError
 
 
 @pytest.fixture
@@ -143,4 +146,88 @@ def test_equipment_with_work_history_cannot_be_silently_deleted(db, order_factor
             session.commit()
         session.rollback()
     with db.Session() as session:
+        assert session.get(WorkOrder, order_id).equipment_id == equipment_id
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("as_string", [False, True])
+def test_delete_work_order_preserves_equipment_creator_and_other_orders(db, order_factory, load_repository, as_string, layer):
+    from db_models import Customer, Equipment, User, WorkOrder
+
+    repository = load_repository("work_order")
+    service = importlib.import_module("services.work_order_service")
+    with db.Session.begin() as session:
+        target = order_factory(session)
+        other = WorkOrder(equipment=target.equipment, created_by=target.created_by,
+                          customer_complaint="Another complaint")
+        session.add(other)
+        session.flush()
+        target_id, other_id = target.id, other.id
+        equipment_id, creator_id = target.equipment_id, target.created_by_id
+        customer_id = target.equipment.customer_id
+
+    identifier = f" {target_id} " if as_string else target_id
+    delete = repository.delete_work_order_repo if layer == "repository" else service.delete_work_order
+    assert delete(workOrderId=identifier) is None
+
+    with pytest.raises(ValidationError):
+        delete(workOrderId=identifier)
+
+    with db.Session() as session:
+        assert session.get(WorkOrder, target_id) is None
+        assert session.get(WorkOrder, other_id) is not None
+        assert session.get(Equipment, equipment_id) is not None
+        assert session.get(User, creator_id) is not None
+        assert session.get(Customer, customer_id) is not None
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("identifier", ["id", "username", "both"])
+def test_delete_user_with_work_orders_is_rejected(db, order_factory, load_repository, identifier, layer):
+    from db_models import User, WorkOrder
+
+    repository = load_repository("users")
+    service = importlib.import_module("services.users_service")
+    with db.Session.begin() as session:
+        order = order_factory(session)
+        order_id, creator_id = order.id, order.created_by_id
+        username = order.created_by.username
+
+    id_field = "id" if layer == "repository" else "userId"
+    criteria = {
+        "id": {id_field: creator_id},
+        "username": {"username": username},
+        "both": {id_field: creator_id, "username": username},
+    }[identifier]
+    delete = repository.delete_user_repo if layer == "repository" else service.delete_user
+    with pytest.raises(ValidationError, match="linked work orders"):
+        delete(**criteria)
+
+    with db.Session() as session:
+        assert session.get(User, creator_id).is_active is True
+        assert session.get(WorkOrder, order_id).created_by_id == creator_id
+
+
+@pytest.mark.parametrize("layer", ["repository", "service"])
+@pytest.mark.parametrize("identifier", ["id", "vin", "both"])
+def test_delete_equipment_with_work_orders_is_rejected(db, order_factory, load_repository, identifier, layer):
+    from db_models import Equipment, WorkOrder
+
+    repository = load_repository("equipment")
+    service = importlib.import_module("services.equipment_service")
+    with db.Session.begin() as session:
+        order = order_factory(session)
+        order_id, equipment_id, vin = order.id, order.equipment_id, order.equipment.vin
+
+    criteria = {
+        "id": {"equipmentId": equipment_id},
+        "vin": {"vin": vin},
+        "both": {"equipmentId": equipment_id, "vin": vin},
+    }[identifier]
+    delete = repository.delete_equipment_repo if layer == "repository" else service.delete_equipment
+    with pytest.raises(ValidationError, match="Cannot delete equipment with linked work orders"):
+        delete(**criteria)
+
+    with db.Session() as session:
+        assert session.get(Equipment, equipment_id) is not None
         assert session.get(WorkOrder, order_id).equipment_id == equipment_id

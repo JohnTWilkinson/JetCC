@@ -89,11 +89,11 @@ def get_all_inventory_repo():
             raise WrongFieldError("Failed to retrieve all inventory items")
 
 
-# Delete a customer record from the database.
-def delete_inventory_repo(partId: UUID|str|None=None, partNum: str|None=None):
+# Deletes an inventory part by its ID or unique part number.
+def delete_inventory_repo(partId: UUID|str|None=None, partNum: str|None=None) -> None:
 
     if partNum is not None and not isinstance(partNum,str):
-        raise WrongFieldError("Part Num must be an string")
+        raise WrongFieldError("Part number must be a string")
     
     partNum = (partNum or "").strip() or None
 
@@ -104,30 +104,24 @@ def delete_inventory_repo(partId: UUID|str|None=None, partNum: str|None=None):
         except ValueError as exc:
             raise WrongFieldError("Part ID must be a UUID") from exc
     elif partId is not None and not isinstance(partId, UUID):
-        raise WrongFieldError("Customer ID must be a UUID")
+        raise WrongFieldError("Part ID must be a UUID")
 
-    # Check after normalization so blank emails count as missing.
+    # Check after normalization so blank part numbers count as missing.
     if partNum is None and partId is None:
-        raise WrongFieldError(
-            "Must provide either Customer ID or Customer Email"
-        )
+        raise WrongFieldError("Must provide either Part ID or Part number")
 
     with Session() as session:
         if partId is not None:
             part = session.get(Inventory, partId)
             if part is None:
-                raise ValidationError("No part found with that number")
-            if partNum is not None:
-                session.delete(part)
-                session.commit()
-                return
-            else:
-                session.delete(part)
-                session.commit()
+                raise ValidationError("No part found with that ID")
+            if partNum is not None and part.part_number != partNum:
+                raise ValidationError("Part number does not match the part ID")
         else:
             query=select(Inventory).where(Inventory.part_number==partNum)
             part = session.scalar(query)
             if part is None:
-                raise WrongFieldError("No Customer found with that Email")
-            session.delete(part)
-            session.commit()
+                raise WrongFieldError("No part found with that number")
+
+        session.delete(part)
+        session.commit()

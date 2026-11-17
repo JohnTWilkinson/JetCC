@@ -133,3 +133,11 @@ def complete_work_order(workOrderId:UUID|None=None,equipmentId:UUID|None=None):
     if not workOrderId and not equipmentId:
         raise ValidationError("Work order id or equipment id is necessary")
     change_work_order_status(WorkOrderStatus.CLOSED_OUT,workOrderId=workOrderId,equipmentId=equipmentId)
+
+
+# Deletes a work order by calling the work order repository.
+def delete_work_order(workOrderId: UUID|str|None=None) -> None:
+    if workOrderId is None:
+        raise WrongFieldError("Work order ID must be provided")
+
+    delete_work_order_repo(workOrderId=workOrderId)

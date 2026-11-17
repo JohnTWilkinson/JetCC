@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from error_handling.error_main import WrongFieldError
 from repositories.inventory_repository import *
 
@@ -29,7 +31,7 @@ def update_inventory_quantity():
     pass
 
 # deletes an inventory part fully from the database.
-def delete_inventory(partId: UUID|str|None=None, partNum: str|None=None):
+def delete_inventory(partId: UUID|str|None=None, partNum: str|None=None) -> None:
     if partId is None and partNum is None:
         raise WrongFieldError("Part Id or Part Num must be provided")
     delete_inventory_repo(partId=partId,partNum=partNum)
