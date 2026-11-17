@@ -1,4 +1,5 @@
 #imports
+from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import or_, select
