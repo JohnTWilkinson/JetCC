@@ -69,10 +69,8 @@ def search_work_orders_repo(term: str | None = None) -> Sequence[WorkOrder] | No
             for word in term.split():
                 pattern = f"%{word}%"
                 query = query.where(or_(
-                    WorkOrder.first_name.ilike(pattern),
-                    WorkOrder.last_name.ilike(pattern),
-                    WorkOrder.email.ilike(pattern),
-                    WorkOrder.phone_number.ilike(pattern),
+                    WorkOrder.status.ilike(pattern),
+                    WorkOrder.priority.ilike(pattern)
                 ))
 
         return session.scalars(query).all()
