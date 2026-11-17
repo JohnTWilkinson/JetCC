@@ -60,23 +60,29 @@ def search_inventory_parts_repo(part_name: str):
             raise WrongFieldError("Failed to search inventory part by name")
 
 # Updates the stored quantity for an existing inventory part in the database.
-def update_inventory_quantity_repo(id: UUID, new_quantity: int):
-    part_id = select(Inventory).where(Inventory.id==id)
+def update_inventory_quantity_repo(id: UUID|str, new_quantity: int) -> Inventory:
+    if isinstance(id, str):
+        try:
+            id = UUID(id.strip())
+        except ValueError as exc:
+            raise WrongFieldError("Part ID must be a UUID") from exc
+    elif not isinstance(id, UUID):
+        raise WrongFieldError("Part ID must be a UUID")
 
-    #Making sure its not a negative number
+    if type(new_quantity) is not int:
+        raise WrongFieldError("Quantity must be an integer")
     if new_quantity < 0:
         raise WrongFieldError("Quantity cannot be negative")
 
     with Session() as session:
-
-        #search by id
-        part = session.get(Inventory, part_id)
+        part = session.get(Inventory, id)
         if part is None:
-            raise WrongFieldError(f"No inventory part with id {part_id}")
+            raise WrongFieldError(f"No inventory part with id {id}")
 
-        #update the quantity
         part.quantity = new_quantity
         session.commit()
+        session.refresh(part)
+        return part
 
 #get all inventory items (List_inventory)
 def get_all_inventory_repo():

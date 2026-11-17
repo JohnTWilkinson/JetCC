@@ -68,16 +68,9 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
 def list_all_work_orders():
     return list_all_work_orders_repo()
 
-# update the information of the work_order. Used for everything except the status and the close out the work order
+# Updates work order details; blank diagnosis or repair notes clear the stored text.
 def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=None, status:WorkOrderStatus|None=None,  priority:PriorityLevel|None=None, customer_complaint:str|None=None, 
                             diagnosis:str|None=None, repair_notes:str|None=None) -> None:
-    if customer_complaint is not None:
-        customer_complaint=(customer_complaint).strip() or None
-    if diagnosis is not None:
-        diagnosis=(diagnosis).strip() or None
-    if repair_notes is not None:
-        repair_notes=(repair_notes or "").strip() or None
-
     if workOrderId is None and equipmentId is None:
         raise WrongFieldError("Work Order Id or Equipment Id must be provided")
     
