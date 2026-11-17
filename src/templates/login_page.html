@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block content %}
+
+<!-- Login form container. -->
+<div class="body">
+    <h2>Welcome back!</h2>
+    <h3>Please input your username and password</h3>
+
+    <div class="form">
+        <!-- Submits the login information to Flask. -->
+        <form action="/login_page" method="POST">
+
+            <div class="login-row">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username">
+            </div>
+
+            <div class="login-row">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+            <div class="login-row remember-row">
+                <span></span>
+                <div class="remember-me">
+                    <input type="checkbox" id="remember_me" name="remember_me" value="yes">
+                    <label for="remember_me">Remember Me</label>
+                </div>
+            </div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
