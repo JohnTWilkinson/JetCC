@@ -1,7 +1,7 @@
 #imports
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 
 from database.database_engine import Session
@@ -58,6 +58,20 @@ def search_inventory_parts_repo(part_name: str):
             return session.scalars(nameSearch).all()
         else:
             raise WrongFieldError("Failed to search inventory part by name")
+
+def search_equipment_repo(term: str | None = None) -> Sequence[Inventory]:
+    with Session() as session:
+        query = select(Inventory).order_by(Inventory.id)
+
+        if term and term:
+            for word in term.split():
+                pattern = f"%{word}%"
+                query = query.where(or_(
+                    Inventory.part_name.ilike(pattern),
+                    Inventory.part_number.ilike(pattern),
+                ))
+
+        return session.scalars(query).all()
 
 # Updates the stored quantity for an existing inventory part in the database.
 def update_inventory_quantity_repo(id: UUID|str, new_quantity: int) -> Inventory:
