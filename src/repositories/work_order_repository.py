@@ -2,7 +2,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, Sequence
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
