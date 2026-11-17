@@ -3,8 +3,8 @@ from uuid import UUID
 
 from error_handling.error_main import ValidationError, WrongFieldError
 from repositories.equipment_repository import (
+    filter_equipment_repo,
     get_equipment_by_vin_repo,
-    search_equipment_repo,
 )
 from repositories.work_order_repository import *
 
@@ -17,7 +17,7 @@ def create_work_order(customer_complaint:str, vin:str, username:str):
 
     if not all((customer_complaint,vin,username)):
         raise WrongFieldError("Customer Complaint, Vin or created by username is empty")
-    matches=search_equipment_repo(vin=vin)
+    matches=filter_equipment_repo(vin=vin)
     
     if not matches:
         raise ValidationError("Equipment could not be found with that VIN")
@@ -43,7 +43,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
         else:
             return search_work_orders_repo(equipmentId=equipment.id)
     else:
-        equipment=search_equipment_repo(make=make,model=model,year=year)
+        equipment=filter_equipment_repo(make=make,model=model,year=year)
         if not equipment:
             raise ValidationError("equipment could not be found with the provided Make, Model and Year")
         elif len(equipment)>1:
@@ -68,16 +68,9 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
 def list_all_work_orders():
     return list_all_work_orders_repo()
 
-# update the information of the work_order. Used for everything except the status and the close out the work order
+# Updates work order details; blank diagnosis or repair notes clear the stored text.
 def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=None, status:WorkOrderStatus|None=None,  priority:PriorityLevel|None=None, customer_complaint:str|None=None, 
                             diagnosis:str|None=None, repair_notes:str|None=None) -> None:
-    if customer_complaint is not None:
-        customer_complaint=(customer_complaint).strip() or None
-    if diagnosis is not None:
-        diagnosis=(diagnosis).strip() or None
-    if repair_notes is not None:
-        repair_notes=(repair_notes or "").strip() or None
-
     if workOrderId is None and equipmentId is None:
         raise WrongFieldError("Work Order Id or Equipment Id must be provided")
     
@@ -133,3 +126,11 @@ def complete_work_order(workOrderId:UUID|None=None,equipmentId:UUID|None=None):
     if not workOrderId and not equipmentId:
         raise ValidationError("Work order id or equipment id is necessary")
     change_work_order_status(WorkOrderStatus.CLOSED_OUT,workOrderId=workOrderId,equipmentId=equipmentId)
+
+
+# Deletes a work order by calling the work order repository.
+def delete_work_order(workOrderId: UUID|str|None=None) -> None:
+    if workOrderId is None:
+        raise WrongFieldError("Work order ID must be provided")
+
+    delete_work_order_repo(workOrderId=workOrderId)
