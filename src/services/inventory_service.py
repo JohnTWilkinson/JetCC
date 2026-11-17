@@ -15,7 +15,7 @@ def search_inventory_parts(part_name: str):
     if part_name is None or not part_name.strip():
         raise WrongFieldError("Must provide part Name")
     else:
-        return search_inventory_parts_repo(part_name)
+        return filter_inventory_parts_repo(part_name)
 
 
 # Lists all parts that are in TODO: when the ir.list_inventory is created do this
