@@ -16,6 +16,24 @@
 
 
     <body>
+		
+		{#
+		Flask Messages
+		#}
+		{% with messages = get_flashed_messages(with_categories=true) %}
+		{% if messages %}
+		<div class="flash-messages">
+			{% for category, message in messages %}
+			<div class="flash-message {{ category }}">
+				{{ message }}
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% endwith %}
+
+
+
 		{# 
 			Topbar with logo, title, and user information/buttons
 		#}
@@ -89,22 +107,6 @@
 					<div class="page-actions">{% block page_actions %}{% endblock %}</div>
 				</div>
 				{% endblock %}
-
-
-				{#
-				Flask Messages
-				#}
-				{% with messages = get_flashed_messages(with_categories=true) %}
-				{% if messages %}
-				<div class="flash-messages">
-					{% for category, message in messages %}
-					<div class="flash-message {{ category }}">
-						{{ message }}
-					</div>
-					{% endfor %}
-				</div>
-				{% endif %}
-				{% endwith %}
 
 
 				{#
