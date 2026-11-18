@@ -151,6 +151,10 @@ footer p {
 	margin-left: auto;
 }
 
+.inline-form {
+	display: inline;
+}
+
 .table-wrapper {
 	overflow-x: auto;
 }
@@ -194,7 +198,7 @@ table {
 	/* border-bottom-right-radius: 0px; */
 }
 
-.btn.teal{
+.btn-teal{
 	--btn-bg: var(--teal-500);
 	--btn-bg-hover: var(--teal-100);
 }
@@ -230,6 +234,10 @@ table {
 }
 /* Flash message container */
 .flash-messages {
+	position: fixed;
+	top: 1rem;
+	left: 50%;
+	transform: translateX(-50%);
     width: 100%;
     max-width: 600px;
     margin: 0 var(--space) var(--space);

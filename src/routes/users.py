@@ -65,8 +65,8 @@ def login():
     password = request.form['password']
     
     user = users_service.login_user(username, password)
-    #TODO: Add remember check
-    flask_login.login_user(user, remember=bool(request.form['remember_me']))
+    flash("Login Successful.", "success")
+    flask_login.login_user(user, remember=bool(request.form.get('remember_me')))
 
     return redirect(url_for("home.index"))
 
@@ -75,6 +75,7 @@ def login():
 @login_required
 def logout():
     logout_user()
+    flash("Logout Successful.", "success")
     return redirect(url_for("home.index"))
 
 @login_manager.user_loader

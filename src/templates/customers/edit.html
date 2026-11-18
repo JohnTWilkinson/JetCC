@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Customer{% endblock %}
+
+
+{% block page_title %}
+Edit Customer: {{ customer.first_name }} {{ customer.last_name }}
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="first_name">First Name</label>	
+			<input type="text" name="first_name" id="first_name" required value="{{ form.get('first_name', '')}}">
+		</div>
+
+		<div class="form-field">
+			<label for="last_name">Last Name</label>	
+			<input type="text" name="last_name" id="last_name" required value="{{ form.get('last_name', '') }}">
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="email_address">Email Address</label>	
+			<input type="email" name="email_address" id="email_address" required value="{{ form.get('email_address', '') }}" >
+		</div>
+
+		<div class="form-field">
+			<label for="phone_number">Phone Number</label>	
+			<input type="tel" name="phone_number" id="phone_number" required value="{{ form.get('phone_number', '') }}">
+		</div>
+		<div class="form-field">
+			<label for="phone_number">Other Phone Number</label>	
+			<input type="tel" name="other_phone_number" id="other_phone_number" value="{{ form.get('other_phone_number', '') }}">
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field narrow">
+			<label for="contact_method">Preferred Contact Method</label>
+			<select name="contact_method" id="contact_method">
+				<option value="">—</option>
+				{% for m in contact_methods %}
+					<option value="{{ m.value }}" {% if form.get('contact_method') == m.value %}selected{% endif %}>
+					{{ m.value.replace('_', ' ') }}
+					</option>
+				{% endfor %}
+			</select>
+		</div>		
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="street">Street</label>	
+			<input type="text" name="street" id="street" required value="{{ form.get('street', '') }}">
+		</div>
+	</div>
+	<div class="form-row">
+		<div class="form-field">
+			<label for="city">City</label>	
+			<input type="text" name="city" id="city" required value="{{ form.get('city', '') }}">
+		</div>
+
+		<div class="form-field">
+			<label for="state">State</label>	
+			<input type="text" name="state" id="state" required value="{{ form.get('state', '') }}">
+		</div>
+		
+		<div class="form-field">
+			<label for="zip_code">Zip Code</label>	
+			<input type="text" name="zip_code" id="zip_code" required value="{{ form.get('zip_code', '') }}">
+		</div>
+	</div>
+
+
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('customers.detail', email=customer.email) }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}
