@@ -16,6 +16,24 @@
 
 
     <body>
+		
+		{#
+		Flask Messages
+		#}
+		{% with messages = get_flashed_messages(with_categories=true) %}
+		{% if messages %}
+		<div class="flash-messages">
+			{% for category, message in messages %}
+			<div class="flash-message {{ category }}">
+				{{ message }}
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% endwith %}
+
+
+
 		{# 
 			Topbar with logo, title, and user information/buttons
 		#}
@@ -26,8 +44,7 @@
 			<div class="topbar-left">
 				<a class="brand" href="{{url_for('home.index')}}">
 					<img class="title_image" src="{{ url_for('static', filename='images/header_image.png') }}"
-					alt="mountain"
-					class="header_image">
+											 alt="mountain">
 					<h1 class="title">JETCC</h1>
 				</a>
 			</div>
@@ -39,10 +56,10 @@
 			<div class="topbar-right">
 				{% if current_user.is_authenticated %}
 				<span class="user">{{current_user.first_name}} {{current_user.last_name}}</span>
-				<a class="btn dark" href="{{url_for('users.logout')}}">Logout</a>
+				<a class="btn btn-dark" href="{{url_for('users.logout')}}">Logout</a>
 				{% else %}
-				<a class="btn dark" href="{{url_for('users.register')}}">Register</a>
-				<a class="btn dark" href="{{url_for('users.login')}}">Login</a>
+				<a class="btn btn-dark" href="{{url_for('users.register')}}">Register</a>
+				<a class="btn btn-dark" href="{{url_for('users.login')}}">Login</a>
 				{% endif %}
 			</div>
 		</header>
@@ -89,22 +106,6 @@
 					<div class="page-actions">{% block page_actions %}{% endblock %}</div>
 				</div>
 				{% endblock %}
-
-
-				{#
-				Flask Messages
-				#}
-				{% with messages = get_flashed_messages(with_categories=true) %}
-				{% if messages %}
-				<div class="flash-messages">
-					{% for category, message in messages %}
-					<div class="flash-message {{ category }}">
-						{{ message }}
-					</div>
-					{% endfor %}
-				</div>
-				{% endif %}
-				{% endwith %}
 
 
 				{#

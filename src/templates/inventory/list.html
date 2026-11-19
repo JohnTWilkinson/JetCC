@@ -16,31 +16,52 @@ Inventory
 
 {% block content %}
 
-<!-- Search input for the inventory database. -->
-<div class="search">
-    <input type="text" placeholder="Search...">
-</div>
+<div class="list-view">
+	<form class="search">
+		<input type="search" name="q" placeholder="Search..." value="{{ request.args.get('q', '') }}">
+		<button class = "btn btn-dark " type="submit">Search</button>
+	</form>
 
-<!-- Displays inventory database information. -->
-<div class="table-wrapper">
-    <table>
-        <tr>
-            <th>Part Name</th>
-            <th>Part Number</th>
-            <th>Quantity</th>
-        </tr>
+	<div class="table-wrapper">
+		<table>
+			<thead>
+				<tr>
+					<th>Part Name</th>
+					<th>Part Number</th>
+					<th>Quantity</th>
+					<th>Actions</th>
+					<th></th>
+				</tr>
+			</thead>
 
-        <!-- Access inventory data from the database and display it in the table. -->
-        {% for part in inventory_data %}
-        <tr>
-            <td>{{ part.part_name }}</td>
-            <td>{{ part.part_number }}</td>
-            <td>{{ part.quantity }}</td>
-        </tr>
-		{% else %}
-		<tr><td colspan="5">No inventory found.</td></tr>
-        {% endfor %}
-    </table>
+			<tbody>
+				{% for part in inventory_data %}
+				<tr>
+					<td>{{ part.part_name }}</td>
+					<td>{{ part.part_number }}</td>
+						<td>
+							<form action="{{ url_for("inventory.update_quantity", id=part.id) }}"
+								method="post">
+								<input type="number" name="quantity" value="{{ part.quantity }}">
+								<button class="btn btn-teal" type="submit">Update</button>
+							</form>
+						</td>
+						<td>
+							<form action="{{ url_for("inventory.delete", id=part.id) }}"
+								method="post" onsubmit="return confirm('Are you sure you want to delete this item?');">
+								<button class="btn" type="submit">Delete</button>
+							</form>
+						</td>
+					<td>
+
+					</td>
+				</tr>
+				{% else %}
+				<tr><td colspan="5">No inventory found.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
 </div>
 
 {% endblock %}

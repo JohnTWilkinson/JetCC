@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Equipment{% endblock %}
+
+
+{% block page_title %}
+Edit Equipment: {{ equipment.year }} {{ equipment.make }} {{equipment.model}}
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="year">Year</label>	
+			<input type="year" name="year" id="year" required value="{{ form.get('year', '')}}">
+		</div>
+
+		<div class="form-field">
+			<label for="make">Make</label>	
+			<input type="text" name="make" id="make" required value="{{ form.get('make', '') }}">
+		</div>
+
+		<div class="form-field">
+			<label for="model">Model</label>	
+			<input type="text" name="model" id="model" required value="{{ form.get('model', '') }}">
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="vin">VIN</label>	
+			<input type="text" name="vin" id="vin" required value="{{ form.get('vin', '') }}" >
+		</div>
+
+	</div>
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('equipment.detail', vin=equipment.vin) }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}

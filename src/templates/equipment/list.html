@@ -1,3 +1,4 @@
+{% from "_macros.html" import customer_link, equipment_link%}
 
 {% extends "base.html" %}
 
@@ -16,32 +17,38 @@ Equipment
 
 {% block content %}
 
-<!-- Search input for the equipment database. -->
-<div class="search">
-    <input type="text" placeholder="Search...">
-</div>
+<div class="list-view">
+	<form class="search">
+		<input type="search" name="q" placeholder="Search..." value="{{ request.args.get('q', '') }}">
+		<button class = "btn btn-dark " type="submit">Search</button>
+	</form>
 
-<!-- Displays equipment database information. -->
-<div class="table-wrapper">
-    <table>
-        <tr>
-            <th>Make</th>
-            <th>Model</th>
-            <th>Year</th>
-            <th>VIN</th>
-        </tr>
-        <!-- Access equipment data from the database and display it in the table. -->
-        {% for equipment in equipment_data %}
-        <tr>
-            <td>{{ equipment.make }}</td>
-            <td>{{ equipment.model }}</td>
-            <td>{{ equipment.year }}</td>
-            <td>{{ equipment.vin }}</td>
-        </tr>
-		{% else %}
-		<tr><td colspan="4">No equipment found.</td></tr>
-        {% endfor %}
-    </table>
+	<div class="table-wrapper">
+		<table>
+			<thead>
+				<tr>
+					<th>Type</th>
+					<th>VIN</th>
+					<th>Owner</th>
+					<th>Work Orders</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for equipment in equipment_data %}
+				<tr>
+					<td>{{ equipment_link(equipment) }}</td>
+					<td>{{ equipment.vin }}</td>
+					<td>{{ customer_link(equipment.customer) }}</td>
+					{% set open_count = equipment.work_orders|rejectattr('status.value', 'equalto', 'Closed_Out')|list|length %}
+				<td>{{ open_count }} open</td>
+				</tr>
+				{% else %}
+				<tr><td colspan="4">No equipment found.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
 
+	</div>
+	
 </div>
 {% endblock %}

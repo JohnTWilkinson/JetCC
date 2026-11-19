@@ -3,14 +3,26 @@
 {% block title %}{{ customer.first_name }} {{ customer.last_name }}{% endblock %}
 {% block page_title %}{{ customer.first_name }} {{ customer.last_name }}{% endblock %}
 
-{#
 {% block page_actions %}
-<a class="btn" href="{{ url_for('customers.edit', customer_id=customer.id) }}">Edit</a>
+<a class="btn btn-header" href="{{ url_for('customers.edit', email=customer.email) }}">Edit</a>
+
+<form action="{{ url_for('customers.deactivate', email=customer.email) }}"
+	method="post"
+	class="inline-form"
+	onsubmit="return confirm('Are you sure you want to deactivate this customer?');">
+	<button class="btn btn-header " type="submit">Deactivate</button>
+</form>
+
+<form action="{{ url_for('customers.delete', email=customer.email) }}"
+	method="post"
+	class="inline-form"
+	onsubmit="return confirm('Are you sure you want to delete this customer?');">
+	<button class="btn btn-header " type="submit">Delete</button>
+</form>
 {% endblock %}
-#}
 
 {% block pre_header %}
-<a href="{{ url_for("customers.index") }}">← Customers</a>
+<a href="{{ request.referrer }}">← Back</a>
 {% endblock pre_header %}
 
 {% block content %}
@@ -25,11 +37,11 @@
         <dt>Other phone</dt>
         <dd>{{ customer.other_phone_number or '—' }}</dd>
 
+		<dt>Preferred contact</dt>
+		<dd>{{ customer.contact_method.value if customer.contact_method else '—' }}</dd>
+
         <dt>Address</dt>
         <dd>{{ customer.street_address }}<br>{{ customer.city }}, {{ customer.state }} {{ customer.zip_code }}</dd>
-
-        <dt>Preferred contact</dt>
-        <dd>{{ customer.contact_method.value if customer.contact_method else '—' }}</dd>
     </dl>
 </div>
 {% endblock %}
