@@ -54,7 +54,8 @@ def login():
     # If someone is already logged in, redirect to the inventory dashboard page.
     # TODO: Consider if this redirect should go somewhere else
     if current_user.is_authenticated:
-        return redirect(url_for("inventory.inventory_dashboard"))
+        flash("Welcome back " + current_user.first_name + " " + current_user.last_name + ".", "success")
+        return redirect(url_for("index"))
 
 
     # Display the login form without accessing the database.
