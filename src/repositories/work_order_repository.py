@@ -72,6 +72,9 @@ def search_work_orders_repo(term: str | None = None) -> Sequence[WorkOrder] | No
                 pattern = f"%{word}%"
                 query = query.where(or_(
                     WorkOrder.status.ilike(pattern),
+                    WorkOrder.customer_complaint.ilike(pattern),
+                    WorkOrder.repair_notes.ilike(pattern),
+                    WorkOrder.diagnosis.ilike(pattern),
                     WorkOrder.priority.ilike(pattern)
                 ))
 

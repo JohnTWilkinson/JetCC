@@ -8,7 +8,7 @@
 
 {% macro work_order_link(work_order) %}
 <a href="{{ url_for('work_orders.detail', id=work_order.id) }}">
-	{{ work_order.created_at.strftime('%b %d, %Y') }} · {{ work_order.customer_complaint|truncate(50) }}
+	{{ work_order.created_at.strftime('%b %d, %Y') }} · {{ work_order.customer_complaint|truncate(30) }}
 </a>
 {% endmacro %}
 
