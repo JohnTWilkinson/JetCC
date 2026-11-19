@@ -41,7 +41,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
         if equipment is None:
             raise ValidationError("equipment could not be found with that VIN")
         else:
-            return search_work_orders_repo(equipmentId=equipment.id)
+            return filter_work_orders_repo(equipmentId=equipment.id)
     else:
         equipment=filter_equipment_repo(make=make,model=model,year=year)
         if not equipment:
@@ -49,7 +49,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
         elif len(equipment)>1:
             raise ValidationError("multiple matches were found with the provided Make, Model and Year")
         else:
-            return search_work_orders_repo(equipmentId=equipment[0].id)
+            return filter_work_orders_repo(equipmentId=equipment[0].id)
 
 
 
@@ -58,7 +58,7 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
     if all(value is None for value in (status,priority,workOrderId)):
         raise WrongFieldError("No information was provided")
 
-    workOrders=search_work_orders_repo(status=status,priority=priority,workOrderId=workOrderId)
+    workOrders=filter_work_orders_repo(status=status,priority=priority,workOrderId=workOrderId)
     if not workOrders:
         raise ValidationError("No work order found with the provided information")
     else:
@@ -83,7 +83,7 @@ def update_work_order_details(workOrderId:UUID|None=None, equipmentId:UUID|None=
                                 diagnosis=diagnosis,repair_notes=repair_notes)
         return
     
-    workOrder=search_work_orders_repo(equipmentId=equipmentId)
+    workOrder=filter_work_orders_repo(equipmentId=equipmentId)
     if not workOrder:
         raise ValidationError("work Order could not be found that matched the provided information")
     elif len(workOrder)>1:
@@ -103,7 +103,7 @@ def change_work_order_status(newStatus:WorkOrderStatus,workOrderId:UUID|None=Non
     if not workOrderId and not equipmentId :
         raise WrongFieldError("Work order id or equipment id must be provided")
     if workOrderId:
-        workOrder=search_work_orders_repo(workOrderId=workOrderId)
+        workOrder=filter_work_orders_repo(workOrderId=workOrderId)
         if not workOrder:
             raise ValidationError("Work order could not be found with that ID")
         elif len(workOrder) >1:
@@ -112,7 +112,7 @@ def change_work_order_status(newStatus:WorkOrderStatus,workOrderId:UUID|None=Non
             update_work_order_repo(id=workOrder[0].id, status=newStatus)
             return
     if equipmentId:
-            workOrder=search_work_orders_repo(equipmentId=equipmentId)
+            workOrder=filter_work_orders_repo(equipmentId=equipmentId)
             if not workOrder:
                 raise ValidationError("Work order could not be found with that ID")
             elif len(workOrder) >1:
