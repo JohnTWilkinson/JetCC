@@ -1,3 +1,4 @@
+{% from "_macros.html" import customer_link, equipment_link, work_order_link, format_date %}
 
 {% extends "base.html" %}
 
@@ -15,30 +16,45 @@ Work Orders
 
 {% block content %}
 
-<!-- Search input for the work orders database. -->
-<div class="search">
-    <input type="text" placeholder="Search...">
-</div>
+<div class="list-view">
+	
+	<form class="search">
+		<input type="search" name="q" placeholder="Search..." value="{{ request.args.get('q', '') }}">
+		<button class = "btn btn-dark " type="submit">Search</button>
+	</form>
 
-<!-- Displays work orders database information. -->
-<div class="table-wrapper">
-    <table>
-        <tr>
-            <th>Equipment</th>
-            <th>Status</th>
-        </tr>
+	<div class="table-wrapper">
+		<table>
+			<thead>
+				<tr>
+					<th>Summary</th>
+					<th>Customer</th>
+					<th>Equipment</th>
+					<th>Complaint</th>
+					<th>priority</th>
+					<th>Status</th>
+					<th>Created on</th>
+				</tr>
+			</thead>
 
-        <!-- Access work order data from the database and display it in the table. -->
-        {% for work_order in work_orders %}
-        <tr>
-            <td>{{ work_order.equipment }}</td>
-            <td>{{ work_order.status }}</td>
-        </tr>
-		{% else %}
-		<tr><td colspan="4">No work orders found.</td></tr>
-        {% endfor %}
+			<tbody>
+				{% for work_order in work_orders %}
+				<tr>
+					<td>{{work_order_link(work_order)}}</td>
+					<td>{{ customer_link(work_order.equipment.customer) }}</td>
+					<td>{{ equipment_link(work_order.equipment) }}</td>
+					<td>{{ work_order.customer_complaint|truncate(60) }}</td>
+					<td>{{ work_order.priority }}</td>
+					<td>{{ work_order.status }}</td>
+					<td>{{ format_date(work_order.created_at) }}</td>
+				</tr>
+				{% else %}
+				<tr><td colspan="4">No work orders found.</td></tr>
+				{% endfor %}
+			</tbody>
 
-    </table>
+		</table>
+	</div>
 </div>
 
 {% endblock %}

@@ -41,17 +41,17 @@ New Customer
 		</div>
 	</div>
 	<div class="form-row">
-		<div class="form-field narrow">
+		<div class="form-field">
 			<label for="city">City</label>	
 			<input type="text" name="city" id="city" required>
 		</div>
 
-		<div class="form-field narrow">
+		<div class="form-field">
 			<label for="state">State</label>	
 			<input type="text" name="state" id="state" required>
 		</div>
 		
-		<div class="form-field narrow">
+		<div class="form-field">
 			<label for="zip_code">Zip Code</label>	
 			<input type="text" name="zip_code" id="zip_code" required>
 		</div>
@@ -61,7 +61,7 @@ New Customer
 
 	<div class="form-actions">
 		<button class="btn" type="submit">Save</button>
-		<a class="btn teal" href="{{ url_for('customers.index') }}">Cancel</a>
+		<a class="btn btn-teal" href="{{ url_for('customers.index') }}">Cancel</a>
 	</div>
 </form>
 
