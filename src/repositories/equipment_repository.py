@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import selectinload
 
 from database.database_engine import Session
 from db_models import Customer, Equipment
@@ -40,7 +41,7 @@ def add_equipment_repo(make:str,model:str,year:int,vin:str, customer_id:UUID):
 def get_equipment_by_vin_repo(vin:str):
         #search by id
     with Session() as session:
-        equipment = session.scalar(select(Equipment).where(Equipment.vin==vin))
+        equipment = session.scalar(select(Equipment).options(selectinload(Equipment.customer), selectinload(Equipment.work_orders)).where(Equipment.vin==vin))
 
         if equipment is None:
             raise WrongFieldError("Equipment doesn't exist")
@@ -50,7 +51,7 @@ def get_equipment_by_vin_repo(vin:str):
 # Retrieves equipment records matching the provided search criteria.
 def filter_equipment_repo(make: str|None=None,model:str|None=None, year:int|None=None, vin:str|None=None) -> Sequence[Equipment] | None:
     with Session() as session:
-        stmt = select(Equipment)
+        stmt = select(Equipment).options(selectinload(Equipment.customer), selectinload(Equipment.work_orders))
         if make is not None:
             stmt=stmt.where(Equipment.make==make)
         if model is not None:
@@ -64,7 +65,7 @@ def filter_equipment_repo(make: str|None=None,model:str|None=None, year:int|None
 
 def search_equipment_repo(term: str | None = None) -> Sequence[Equipment]:
     with Session() as session:
-        query = select(Equipment).order_by(Equipment.id)
+        query = select(Equipment).order_by(Equipment.id).options(selectinload(Equipment.customer), selectinload(Equipment.work_orders))
 
         if term and term:
             for word in term.split():

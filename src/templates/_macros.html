@@ -1,0 +1,22 @@
+{% macro customer_link(customer) %}
+<a class="plain-link" href="{{ url_for('customers.detail', email=customer.email) }}">{{ customer.first_name }} {{ customer.last_name }}</a>
+{% endmacro %}
+
+{% macro equipment_link(equipment) %}
+<a class="plain-link" href="{{ url_for('equipment.detail', vin=equipment.vin) }}">{{ equipment.make}} {{equipment.model}} {{equipment.year }}</a>
+{% endmacro %}
+
+{% macro work_order_link(work_order) %}
+<a href="{{ url_for('work_orders.detail', id=work_order.id) }}">
+	{{ work_order.created_at.strftime('%b %d, %Y') }} · {{ work_order.customer_complaint|truncate(50) }}
+</a>
+{% endmacro %}
+
+
+{% macro format_date(date, fallback="—") -%}
+{%- if date -%}
+{{ date.strftime('%b %d, %Y') }}
+{%- else -%}
+{{ fallback }}
+{%- endif -%}
+{%- endmacro %}

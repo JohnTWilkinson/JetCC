@@ -4,7 +4,10 @@ from flask_login import login_required
 from db_models import customer
 from db_models.enum_models import PreferredContactMethod
 from error_handling.error_main import AppError
-from repositories.customer_repository import get_customer_by_email_repo, search_customers_repo
+from repositories.customer_repository import (
+    get_customer_by_email_repo,
+    search_customers_repo,
+)
 from services.customer_service import (
     add_customer,
     delete_customer,
@@ -20,13 +23,12 @@ customers_bp=Blueprint('customers',__name__,url_prefix='/customers')
 def index():
     query = request.args.get("q", "").strip().lower()
     
-    customers = []
     if query:
         customers=search_customers_repo(query)
     else:
         customers=list_customers()
 
-    return render_template("customers/list.html", customers=customers)
+    return render_template("customers/list.html", customers=customers, q=query)
 
 
 

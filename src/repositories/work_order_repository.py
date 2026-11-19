@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
 from database.database_engine import Session
-from db_models import WorkOrder
+from db_models import Equipment, WorkOrder
 from db_models.enum_models import PriorityLevel, WorkOrderStatus
 from error_handling.error_main import *
 from repositories.users_repository import filter_user_repo
@@ -50,7 +50,7 @@ def filter_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityL
         raise WrongFieldError("Information was not provided")
     #search for a work order by customer name
     with Session() as session:
-        query=select(WorkOrder).order_by(WorkOrder.id)
+        query=select(WorkOrder).order_by(WorkOrder.id).options(selectinload(WorkOrder.equipment).selectinload(Equipment.customer))
         if workOrderId is not None:
             query=query.where(WorkOrder.id==workOrderId)
         if equipmentId is not None:
@@ -64,7 +64,8 @@ def filter_work_orders_repo(status:WorkOrderStatus|None=None, priority:PriorityL
 
 def search_work_orders_repo(term: str | None = None) -> Sequence[WorkOrder] | None:
     with Session() as session:
-        query = select(WorkOrder).order_by(WorkOrder.id)
+        query = select(WorkOrder).order_by(WorkOrder.id).options(selectinload(WorkOrder.equipment).selectinload(Equipment.customer))
+
 
         if term:
             for word in term.split():
@@ -78,7 +79,7 @@ def search_work_orders_repo(term: str | None = None) -> Sequence[WorkOrder] | No
     
 def list_all_work_orders_repo():
     with Session() as session:
-        query=select(WorkOrder).options(selectinload(WorkOrder.equipment)).order_by(WorkOrder.id)
+        query=select(WorkOrder).options(selectinload(WorkOrder.equipment).selectinload(Equipment.customer)).order_by(WorkOrder.id)
         return session.scalars(query).all()
 
 # Saves changes made to an existing work order record in the database.%
@@ -151,3 +152,15 @@ def delete_work_order_repo(workOrderId: UUID|str|None=None) -> None:
 
         session.delete(work_order)
         session.commit()
+
+
+def get_work_order_by_id_repo(workOrderId: UUID):
+    with Session() as session:
+        return session.get(
+            WorkOrder,
+            workOrderId,
+            options=[
+                selectinload(WorkOrder.equipment).selectinload(Equipment.customer),
+                selectinload(WorkOrder.created_by),
+            ],
+        )

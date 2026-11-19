@@ -2,7 +2,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from services.inventory_service import add_inventory, list_inventory_parts
+from services.inventory_service import add_inventory, delete_inventory, list_inventory_parts, update_inventory_quantity
 # from services.inventory_service import add_inventory
 
 inventory_bp=Blueprint('inventory',__name__,url_prefix='/inventory')
@@ -31,3 +31,17 @@ def add():
 
 
     
+@inventory_bp.route('/<uuid:id>/update_quantity', methods=['POST'])
+@login_required
+def update_quantity(id):
+    update_inventory_quantity(id=id, new_quantity=int(request.form['quantity']))
+    flash("Quantity updated successfully", "success")
+    return redirect(url_for("inventory.index"))
+
+
+@inventory_bp.route('/<uuid:id>/delete', methods=['POST'])
+@login_required
+def delete(id):
+    delete_inventory(partId=id)
+    flash("Part deleted successfully", "success")
+    return redirect(url_for("inventory.index"))

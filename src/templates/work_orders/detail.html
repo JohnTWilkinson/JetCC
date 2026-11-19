@@ -1,0 +1,67 @@
+{% from "_macros.html" import equipment_link, customer_link, work_order_link, format_date %}
+
+
+{% extends "base.html" %}
+
+{% block title %}Work Order{% endblock %}
+{% block page_title %}Work Order{%endblock %}
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for('work_orders.edit', id=work_order.id) }}">Edit</a>
+
+<form action="{{ url_for('work_orders.delete', id=work_order.id) }}"
+	method="post"
+	class="inline-form"
+	onsubmit="return confirm('Are you sure you want to delete this work order?');">
+	<button class="btn btn-header " type="submit">Delete</button>
+</form>
+{% endblock %}
+
+{% block pre_header %}
+<a href="{{ request.referrer }}">← Back</a>
+{% endblock pre_header %}
+
+{% block content %}
+<div class="form-card">
+    <dl class="detail-list">
+        <dt>Status</dt>
+		<dd>{{ work_order.status }}</dd>
+
+        <dt>Priority</dt>
+		<dd>{{ work_order.priority }}</dd>
+
+		<dt>Customer</dt>
+		<dd>{{ customer_link(work_order.equipment.customer) }}</dd>
+
+		<dt>Equipment</dt>
+		<dd>{{ equipment_link(work_order.equipment) }}</dd>
+
+		<dt>Customer Complaint</dt>
+		<dd>{{ work_order.customer_complaint }}</dd>
+
+		<dt>Diagnosis</dt>
+		<dd>{{ work_order.diagnosis}}</dd>
+
+		<dt>Repair Notes</dt>
+		<dd>{{ work_order.repair_notes}}</dd>
+
+        <dt>Last worked on</dt>
+        <dd>{{ format_date(work_order.last_worked_at) }}</dd>
+
+        <dt>Created on</dt>
+        <dd>{{ format_date(work_order.created_at) }}</dd>
+
+        <dt>Approved on</dt>
+        <dd>{{ format_date(work_order.approved_at) }}</dd>
+
+        <dt>Ready for pickup on</dt>
+        <dd>{{ format_date(work_order.ready_for_pickup_at) }}</dd>
+
+        <dt>Closed on</dt>
+        <dd>{{ format_date(work_order.closed_at) }}</dd>
+			
+		<dt>Created by</dt>
+		<dd>{{ work_order.created_by.first_name }} {{ work_order.created_by.last_name }}</dd>
+	</dl>
+</div>
+{% endblock %}
