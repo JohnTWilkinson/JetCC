@@ -1,9 +1,10 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
+from db_models import customer
 from db_models.enum_models import PreferredContactMethod
 from error_handling.error_main import AppError
-from repositories.customer_repository import get_customer_by_email_repo
+from repositories.customer_repository import get_customer_by_email_repo, search_customers_repo
 from services.customer_service import (
     add_customer,
     delete_customer,
@@ -17,7 +18,17 @@ customers_bp=Blueprint('customers',__name__,url_prefix='/customers')
 @customers_bp.route('/', methods=['GET'])
 @login_required
 def index():
-    return render_template("customers/list.html", customers=list_customers())
+    query = request.args.get("q", "").strip().lower()
+    
+    customers = []
+    if query:
+        customers=search_customers_repo(query)
+    else:
+        customers=list_customers()
+
+    return render_template("customers/list.html", customers=customers)
+
+
 
 @customers_bp.route('/add', methods=['GET', 'POST'])
 @login_required

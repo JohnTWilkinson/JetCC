@@ -189,7 +189,7 @@ footer p {
 }
 .btn:hover { background: var(--btn-bg-hover); }
 
-.btn.dark {
+.btn-dark {
 	--btn-bg: var(--neutral-800);
 	--btn-bg-hover: var(--neutral-700);
 }
@@ -424,7 +424,7 @@ img {
     background: transparent;
 }
 
-.search button {
+.search form button {
     border: none;
     border-radius: 0;
 }

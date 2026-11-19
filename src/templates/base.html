@@ -56,10 +56,10 @@
 			<div class="topbar-right">
 				{% if current_user.is_authenticated %}
 				<span class="user">{{current_user.first_name}} {{current_user.last_name}}</span>
-				<a class="btn dark" href="{{url_for('users.logout')}}">Logout</a>
+				<a class="btn btn-dark" href="{{url_for('users.logout')}}">Logout</a>
 				{% else %}
-				<a class="btn dark" href="{{url_for('users.register')}}">Register</a>
-				<a class="btn dark" href="{{url_for('users.login')}}">Login</a>
+				<a class="btn btn-dark" href="{{url_for('users.register')}}">Register</a>
+				<a class="btn btn-dark" href="{{url_for('users.login')}}">Login</a>
 				{% endif %}
 			</div>
 		</header>
