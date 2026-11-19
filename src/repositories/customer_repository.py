@@ -67,7 +67,7 @@ def filter_customers_repo(firstName: str|None =None, lastName: str|None = None, 
 
 def search_customers_repo(term: str | None = None) -> Sequence[Customer]:
     with Session() as session:
-        query = select(Customer).order_by(Customer.id)
+        query = select(Customer).order_by(Customer.id).options(selectinload(Customer.equipment))
 
         if term:
             for word in term.split():

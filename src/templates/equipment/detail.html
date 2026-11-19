@@ -1,0 +1,67 @@
+{% from "_macros.html" import customer_link, work_order_link %}
+
+
+{% extends "base.html" %}
+
+{% block title %}{{ equipment.make}} {{equipment.model}} {{equipment.year }}{% endblock %}
+{% block page_title %}{{ equipment.make}} {{equipment.model}} {{equipment.year }}{% endblock %}
+
+{% block page_actions %}
+<a class="btn btn-header" href="{{ url_for('equipment.edit', vin=equipment.vin) }}">Edit</a>
+
+<form action="{{ url_for('equipment.deactivate', vin=equipment.vin) }}"
+	method="post"
+	class="inline-form"
+	onsubmit="return confirm('Are you sure you want to deactivate this piece of equipment?');">
+	<button class="btn btn-header " type="submit">Deactivate</button>
+</form>
+
+<form action="{{ url_for('equipment.delete', vin=equipment.vin) }}"
+	method="post"
+	class="inline-form"
+	onsubmit="return confirm('Are you sure you want to delete this piece of equipment?');">
+	<button class="btn btn-header " type="submit">Delete</button>
+</form>
+{% endblock %}
+
+{% block pre_header %}
+<a href="{{ request.referrer }}">← Back</a>
+{% endblock pre_header %}
+
+{% block content %}
+<div class="form-card">
+    <dl class="detail-list">
+        <dt>Type</dt>
+		<dd>{{ equipment.year }} {{equipment.make}} {{ equipment.model }}</dd>
+
+        <dt>VIN</dt>
+		<dd>{{ equipment.vin }}</dd>
+
+        <dt>Active?</dt>
+        <dd>{{ equipment.is_active }}</dd>
+
+		<dt>Owner</dt>
+		<dd>{{ customer_link(equipment.customer) }}</dd>
+
+		<dt>Created on</dt>
+		<dd>{{ equipment.created_at.strftime('%b %d, %Y') }}</dd>
+
+		<dt>Updated on</dt>
+		<dd>{{ equipment.updated_at.strftime('%b %d, %Y') }}</dd>
+
+		<dt>Work Orders</dt>
+		<dd>
+		  <ul class="plain-list">
+		    {% for wo in equipment.work_orders|sort(attribute='created_at', reverse=true) %}
+		    <li>
+				{{ work_order_link(wo) }}
+		   		<span class="badge status-{{ wo.status.value|lower }}">{{ wo.status.value.replace('_', ' ') }}</span>
+		    </li>
+		    {% else %}
+		    <li>No work orders yet.</li>
+		    {% endfor %}
+		  </ul>
+		</dd>
+	</dl>
+</div>
+{% endblock %}

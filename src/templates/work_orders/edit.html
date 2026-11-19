@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Work Order{% endblock %}
+
+
+{% block page_title %}
+Edit Work Order 
+{% endblock page_title %}
+
+
+{% block content %}
+<form class="form-card" method="post">
+	<div class="form-row">
+		<div class="form-field">
+			<label for="customer_complaint">Customer Complaint</label>	
+			<textarea type="text" name="customer_complaint" id="customer_complaint">{{ form.get('customer_complaint', '')}}</textarea>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="diagnosis">Diagnosis</label>	
+			<textarea type="text" name="diagnosis" id="diagnosis">{{ form.get('diagnosis', '')}}</textarea>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="repair_notes">Repair Notes</label>	
+			<textarea type="text" name="repair_notes" id="repair_notes">{{ form.get('repair_notes', '')}}</textarea>
+		</div>
+	</div>
+
+	<div class="form-actions">
+		<button class="btn" type="submit">Save</button>
+		<a class="btn btn-teal" href="{{ url_for('work_orders.detail', id=work_order.id) }}">Cancel</a>
+	</div>
+</form>
+
+
+{% endblock content %}

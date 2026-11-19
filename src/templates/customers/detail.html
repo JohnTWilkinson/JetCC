@@ -22,7 +22,7 @@
 {% endblock %}
 
 {% block pre_header %}
-<a href="{{ url_for("customers.index") }}">← Customers</a>
+<a href="{{ request.referrer }}">← Back</a>
 {% endblock pre_header %}
 
 {% block content %}
