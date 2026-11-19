@@ -55,7 +55,7 @@ def login():
     # TODO: Consider if this redirect should go somewhere else
     if current_user.is_authenticated:
         flash("Welcome back " + current_user.first_name + " " + current_user.last_name + ".", "success")
-        return redirect(url_for("index"))
+        return redirect(url_for("home.index"))
 
 
     # Display the login form without accessing the database.
