@@ -10,6 +10,8 @@ def add_inventory(part_name:str,part_num:str,quantity:int):
     else:
         return add_inventory_repo(part_name,part_num,quantity)
 
+
+#Todo update to utilize new inventory search repo
 # Locates one or more inventory parts using supported search information such as part name or part number.
 def search_inventory_parts(part_name: str):
     if part_name is None or not part_name.strip():

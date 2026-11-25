@@ -88,3 +88,8 @@ def delete_equipment(vin:str|None=None, equipmentId: UUID|str| None=None) -> Non
         raise WrongFieldError("Equipment ID or VIN must be provided")
 
     delete_equipment_repo(vin=vin, equipmentId=equipmentId)
+
+
+#function to get equipment by its VIN
+def get_equipment_by_vin():
+    pass
