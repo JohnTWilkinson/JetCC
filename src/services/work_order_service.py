@@ -136,5 +136,10 @@ def delete_work_order(workOrderId: UUID|str|None=None) -> None:
     delete_work_order_repo(workOrderId=workOrderId)
 
 #function to get work orders by their id
-def get_work_order_by_id ():
-    pass
+def get_work_order_by_id (id:UUID):
+    if id is None:
+        raise WrongFieldError("ID Must be provided")
+    if not isinstance(id,UUID):
+        raise WrongFieldError("ID must be a UUID type.")
+
+    return filter_work_orders_repo(workOrderId=id)

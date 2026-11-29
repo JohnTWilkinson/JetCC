@@ -32,19 +32,19 @@ def test_list_customers_empty(load_repository):
     assert load_repository("customer").list_customers_repo() == []
 
 
-def test_search_requires_both_names_to_match(load_repository):
-    """Seed overlapping first and last names and check that exact-name repository search
+def test_filter_requires_both_names_to_match(load_repository):
+    """Seed overlapping first and last names and check that exact-name repository filtering
     returns only the full match.
     """
     repository = load_repository("customer")
     expected = repository.add_customer_repo("Alex", "Rivera", "email@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
     repository.add_customer_repo("Alex", "Other", "email1@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
     repository.add_customer_repo("Jamie", "Rivera", "email2@email.com", "555-0100", "1234 Cool Rd", "Colorado Springs", "Colorado", "80907")
-    assert [customer.id for customer in repository.search_customers_repo("Alex", "Rivera")] == [expected]
+    assert [customer.id for customer in repository.filter_customers_repo("Alex", "Rivera")] == [expected]
 
 
-def test_search_returns_all_same_name_customers_in_id_order(db, load_repository):
-    """Create two customers sharing both names and check that search returns both IDs in
+def test_filter_returns_all_same_name_customers_in_id_order(db, load_repository):
+    """Create two customers sharing both names and check that filtering returns both IDs in
     ascending order.
     """
     from db_models import Customer
@@ -56,7 +56,7 @@ def test_search_returns_all_same_name_customers_in_id_order(db, load_repository)
             Customer(id=uuid.UUID(int=1), first_name="Alex", last_name="Rivera",email="email1@email.com", phone_number="555-0100", 
                     street_address="1234 Cool Rd", city= "Colorado Springs", state="Colorado",zip_code= "80907"),
         ])
-    assert [customer.id for customer in repository.search_customers_repo(firstName="Alex", lastName="Rivera")] == [
+    assert [customer.id for customer in repository.filter_customers_repo(firstName="Alex", lastName="Rivera")] == [
         uuid.UUID(int=1), uuid.UUID(int=2),
     ]
 
@@ -83,7 +83,7 @@ def test_customer_search_no_match(load_repository):
     """
     repository = load_repository("customer")
     repository.add_customer_repo("Alex", "Rivera","email@email.com", "555-0100","1234 Cool Rd", "Colorado Springs","Colorado", "80907")
-    assert repository.search_customers_repo("Unknown", "Customer") == []
+    assert repository.search_customers_repo("Unknown Customer") == []
 
 
 def test_customer_service_returns_created_id(db, load_repository):
@@ -99,14 +99,18 @@ def test_customer_service_returns_created_id(db, load_repository):
         assert session.get(Customer, customer_id) is not None
 
 
-def test_customer_service_returns_search_results(load_repository):
-    """Search for a saved customer through the service and require the matching record
+@pytest.mark.parametrize("function_name,criteria", [
+    ("filter_customers", {"first_name": "Alex", "last_name": "Rivera"}),
+    ("search_customer", {"term": "Alex Rivera"}),
+])
+def test_customer_service_returns_matching_results(load_repository, function_name, criteria):
+    """Filter or search for a saved customer and require the matching record
     list.
     """
     repository = load_repository("customer")
     service = importlib.import_module("services.customer_service")
     customer_id = repository.add_customer_repo("Alex", "Rivera","email@email.com", "555-0100", "1234 Cool Rd",  "Colorado Springs", "Colorado", "80907")
-    result = service.search_customers("Alex", "Rivera")
+    result = getattr(service, function_name)(**criteria)
     assert result is not None, "Return records instead of printing them"
     assert [customer.id for customer in result] == [customer_id]
 
@@ -119,13 +123,19 @@ def test_customer_service_lists_records(load_repository):
     assert [customer.id for customer in service.list_customers()] == [customer_id]
 
 
-@pytest.mark.parametrize("first,last", [("", ""), ("   ", "   ")])
-def test_customer_search_rejects_no_meaningful_criteria(first, last, load_repository):
-    """Require ValueError when both string search criteria are empty or whitespace-only."""
+@pytest.mark.parametrize("function_name,criteria", [
+    ("filter_customers", {"first_name": "", "last_name": ""}),
+    ("filter_customers", {"first_name": "   ", "last_name": "   "}),
+    ("search_customer", {"term": None}),
+    ("search_customer", {"term": ""}),
+    ("search_customer", {"term": "   "}),
+])
+def test_customer_service_rejects_no_meaningful_criteria(function_name, criteria, load_repository):
+    """Require WrongFieldError when filter criteria or the search term are blank."""
     load_repository("customer")
     service = importlib.import_module("services.customer_service")
     with pytest.raises(WrongFieldError):
-        service.search_customers(first, last)
+        getattr(service, function_name)(**criteria)
 
 
 @pytest.mark.parametrize("first,last,email,phone_number, street, city,state,zip", [
