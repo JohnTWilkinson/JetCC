@@ -1,4 +1,4 @@
-User Manual: https://1drv.ms/w/c/6acb530e4f0260b7/IQDIqm1Ypk7qR7J0H85TeswdAdaU7F2432JAnznLN56tdsQ?e=daEDFA
+User Manual: https://uccsoffice365-my.sharepoint.com/:w:/g/personal/cpeters2_uccs_edu/IQCX3ckgvnmoSJggS4LMr8kYAQb_IwN3roYykxfaqn1tiQk?e=4sbAHI
 
 SDR: https://1drv.ms/w/c/6acb530e4f0260b7/IQAVCk2_4eaDTZMBwWDoR3hyAQyG8Is7F15x0PqVdbr4x24?e=IRkjET
 
