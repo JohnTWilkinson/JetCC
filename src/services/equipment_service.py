@@ -33,6 +33,25 @@ def search_equipment(term: str|None=None) -> Sequence[Equipment]:
     term = (term or "").strip() or None
     return search_equipment_repo(term=term)
 
+
+def filter_equipment(make:str|None=None,model:str|None=None,year:int|None=None,vin:str|None=None):
+    for value in (make,model,vin):
+        if value is not None and not isinstance(value,str):
+            raise WrongFieldError("Either Make, Model or VIN is not a String")
+
+    make=(make or "").strip() or None
+    model=(model or "").strip() or None
+    vin=(vin or "").strip() or None
+
+    if all(value is None for value in(make,model,year,vin)):
+        raise WrongFieldError("At least one field must be provided")
+
+    if year is not None and type(year) is not int:
+        raise WrongFieldError("Year needs to be an integer")
+
+    return filter_equipment_repo(make=make,model=model,year=year,vin=vin)
+
+
 def list_all_equipment():
     return search_equipment_repo()
 
@@ -88,3 +107,16 @@ def delete_equipment(vin:str|None=None, equipmentId: UUID|str| None=None) -> Non
         raise WrongFieldError("Equipment ID or VIN must be provided")
 
     delete_equipment_repo(vin=vin, equipmentId=equipmentId)
+
+
+#function to get equipment by its VIN
+def get_equipment_by_vin(vin:str):
+    if not isinstance(vin,str):
+        raise WrongFieldError("VIN must be a string")
+    
+    vin=vin.strip()
+
+    if not vin:
+        raise WrongFieldError("VIN cannot be empty")
+
+    return get_equipment_by_vin_repo(vin=vin)

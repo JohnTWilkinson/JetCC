@@ -31,8 +31,10 @@ def add_customer(first_name:str,last_name:str, email:str, phone_number:str, stre
 def list_customers():
     return list_customers_repo()
 
+
+#TODO Need to change search customer to use new search repo function
 # Locates one or more customer records using the supported customer search criteria.
-def search_customers(first_name: str|None =None, last_name: str|None = None, email: str |None = None, phone_number:str|None = None) -> Customer| Sequence[Customer] | None:
+def filter_customers(first_name: str|None =None, last_name: str|None = None, email: str |None = None, phone_number:str|None = None) -> Customer| Sequence[Customer] | None:
         
         #Normalize search to clear blank spaces or establish None
         first_name=(first_name or "").strip() or None
@@ -84,3 +86,26 @@ def delete_customer(customerEmail:str|None=None, customerId: UUID|str| None=None
         raise WrongFieldError("Customer Email or Customer Id is required")
 
     delete_customer_repo(customerEmail=customerEmail,customerId=customerId)
+
+
+# function to retrieve customer by email
+def get_customer_by_email(email:str):
+    if not isinstance(email,str):
+        raise WrongFieldError("Email must be a string")
+    
+    email=email.strip()
+
+    if not email:
+        raise WrongFieldError("Email cannot be empty")
+
+    return get_customer_by_email_repo(customerEmail=email)
+
+def search_customer(term: str|None=None) -> Sequence[Customer]:
+    if term is not None and not isinstance(term, str):
+        raise WrongFieldError("Search term must be a string")
+
+    term = (term or "").strip() or None
+    if term is None:
+        raise WrongFieldError("Search term cannot be empty")
+    return search_customers_repo(term=term)
+
