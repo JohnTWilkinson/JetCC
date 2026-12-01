@@ -13,12 +13,14 @@ def add_inventory(part_name:str,part_num:str,quantity:int):
 
 #Todo update to utilize new inventory search repo
 # Locates one or more inventory parts using supported search information such as part name or part number.
-def search_inventory_parts(part_name: str):
+def filter_inventory(part_name: str):
     if part_name is None or not part_name.strip():
         raise WrongFieldError("Must provide part Name")
     else:
         return filter_inventory_parts_repo(part_name)
 
+def search_inventory(query: str):
+    return search_inventory_repo(query)
 
 # Lists all parts that are in TODO: when the ir.list_inventory is created do this
 def list_inventory_parts():

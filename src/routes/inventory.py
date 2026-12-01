@@ -2,8 +2,14 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from repositories.inventory_repository import search_inventory_repo
-from services.inventory_service import add_inventory, delete_inventory, list_inventory_parts, search_inventory_parts, update_inventory_quantity
+from services.inventory_service import (
+    add_inventory,
+    delete_inventory,
+    list_inventory_parts,
+    update_inventory_quantity,
+    search_inventory,
+)
+
 # from services.inventory_service import add_inventory
 
 inventory_bp=Blueprint('inventory',__name__,url_prefix='/inventory')
@@ -13,10 +19,7 @@ inventory_bp=Blueprint('inventory',__name__,url_prefix='/inventory')
 def index():
     query = request.args.get("q", "").strip().lower()
     
-    if query:
-        inventory_data=search_inventory_repo(query)
-    else:
-        inventory_data=list_inventory_parts()
+    inventory_data=search_inventory(query)
 
     return render_template("inventory/list.html", inventory_data=inventory_data, q=query)
 
