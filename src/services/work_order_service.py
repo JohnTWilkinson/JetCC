@@ -54,7 +54,7 @@ def get_work_order_by_equipment(make:str|None=None,model:str|None=None,year:int|
 
 #todo update to use the new search workorders repo function with term
 # used when all the information isn't available and provides a search function to be able to search by equipment serial, or customer name.
-def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel|None=None, workOrderId: UUID|None=None) -> Sequence[WorkOrder]:
+def filter_work_orders_repo(status:WorkOrderStatus |None=None, priority:PriorityLevel|None=None, workOrderId: UUID|None=None) -> Sequence[WorkOrder]:
     if all(value is None for value in (status,priority,workOrderId)):
         raise WrongFieldError("No information was provided")
 
@@ -64,6 +64,8 @@ def search_work_orders(status:WorkOrderStatus |None=None, priority:PriorityLevel
     else:
         return workOrders
 
+def search_work_orders(query: str):
+    return search_work_orders_repo(query)
 
 def list_all_work_orders():
     return list_all_work_orders_repo()
@@ -142,4 +144,4 @@ def get_work_order_by_id (id:UUID):
     if not isinstance(id,UUID):
         raise WrongFieldError("ID must be a UUID type.")
 
-    return filter_work_orders_repo(workOrderId=id)
+    return get_work_order_by_id_repo(workOrderId=id)
