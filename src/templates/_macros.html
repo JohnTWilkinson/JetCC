@@ -12,6 +12,10 @@
 </a>
 {% endmacro %}
 
+{% macro badge(field) %}
+<span class="badge {{ field.badge_class }}">{{ field.label }}</span>
+{% endmacro %}
+
 
 {% macro format_date(date, fallback="—") -%}
 {%- if date -%}

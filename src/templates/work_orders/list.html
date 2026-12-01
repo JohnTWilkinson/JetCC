@@ -1,4 +1,4 @@
-{% from "_macros.html" import customer_link, equipment_link, work_order_link, format_date %}
+{% from "_macros.html" import customer_link, equipment_link, work_order_link, format_date, badge %}
 
 {% extends "base.html" %}
 
@@ -44,8 +44,8 @@ Work Orders
 					<td>{{ customer_link(work_order.equipment.customer) }}</td>
 					<td>{{ equipment_link(work_order.equipment) }}</td>
 					<td>{{ work_order.customer_complaint|truncate(30) }}</td>
-					<td>{{ work_order.priority }}</td>
-					<td>{{ work_order.status }}</td>
+					<td>{{ badge(work_order.priority) }}</td>
+					<td>{{ badge(work_order.status) }}</td>
 					<td>{{ format_date(work_order.created_at) }}</td>
 				</tr>
 				{% else %}
