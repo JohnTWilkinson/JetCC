@@ -64,7 +64,7 @@ def search_inventory_repo(term: str | None = None) -> Sequence[Inventory]:
     with Session() as session:
         query = select(Inventory).order_by(Inventory.id)
 
-        if term and term:
+        if term:
             for word in term.split():
                 pattern = f"%{word}%"
                 query = query.where(or_(

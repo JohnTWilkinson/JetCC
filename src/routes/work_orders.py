@@ -2,8 +2,15 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from error_handling.error_main import AppError
-from repositories.work_order_repository import get_work_order_by_id_repo, search_work_orders_repo
-from services.work_order_service import create_work_order, delete_work_order, list_all_work_orders, update_work_order_details
+
+from services.work_order_service import (
+    create_work_order,
+    delete_work_order,
+    list_all_work_orders,
+    update_work_order_details,
+    get_work_order_by_id,
+    search_work_orders,
+)
 
 work_orders_bp=Blueprint('work_orders',__name__,url_prefix='/work-orders')
 
@@ -13,7 +20,7 @@ def index():
     query = request.args.get("q", "").strip().lower()
     
     if query:
-        work_orders=search_work_orders_repo(query)
+        work_orders=search_work_orders(query)
     else:
         work_orders=list_all_work_orders()
 
@@ -40,14 +47,14 @@ def add():
 
 @work_orders_bp.route('/<uuid:id>')
 def detail(id):
-    work_order=get_work_order_by_id_repo(id)
+    work_order=get_work_order_by_id(id)
     return render_template("work_orders/detail.html", work_order=work_order)
 
 
 @work_orders_bp.route('/<uuid:id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(id):
-    work_order = get_work_order_by_id_repo(id)
+    work_order = get_work_order_by_id(id)
     if request.method == "GET":
         form = {
                 "customer_complaint": work_order.customer_complaint,
