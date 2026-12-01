@@ -4,11 +4,9 @@ from flask_login import login_required
 from db_models import customer
 from db_models.enum_models import PreferredContactMethod
 from error_handling.error_main import AppError
-from repositories.customer_repository import (
-    get_customer_by_email_repo,
-    search_customers_repo,
-)
 from services.customer_service import (
+    get_customer_by_email,
+    search_customer,
     add_customer,
     delete_customer,
     list_customers,
@@ -24,7 +22,7 @@ def index():
     query = request.args.get("q", "").strip().lower()
     
     if query:
-        customers=search_customers_repo(query)
+        customers=search_customer(query)
     else:
         customers=list_customers()
 
@@ -56,12 +54,12 @@ def add():
 @customers_bp.route('/<email>', methods=['GET'])
 @login_required
 def detail(email):
-    return render_template('customers/detail.html', customer=get_customer_by_email_repo(email))
+    return render_template('customers/detail.html', customer=get_customer_by_email(email))
 
 @customers_bp.route('/<email>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(email):
-    customer = get_customer_by_email_repo(email)
+    customer = get_customer_by_email(email)
     if request.method == 'GET':
         form = {
                 "first_name": customer.first_name,

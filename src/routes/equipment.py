@@ -3,8 +3,15 @@ from flask_login import login_required
 
 from db_models import equipment
 from error_handling.error_main import AppError
-from repositories.equipment_repository import get_equipment_by_vin_repo, search_equipment_repo
-from services.equipment_service import add_equipment, deactivate_equipment, delete_equipment, list_all_equipment, update_equipment
+from services.equipment_service import (
+    get_equipment_by_vin,
+    search_equipment,
+    add_equipment,
+    deactivate_equipment,
+    delete_equipment,
+    list_all_equipment,
+    update_equipment,
+)
 
 equipment_bp=Blueprint('equipment',__name__,url_prefix='/equipment')
 
@@ -14,7 +21,7 @@ def index():
     query = request.args.get("q", "").strip().lower()
     
     if query:
-        equipment_data=search_equipment_repo(query)
+        equipment_data=search_equipment(query)
     else:
         equipment_data=list_all_equipment()
 
@@ -42,7 +49,7 @@ def add():
 @equipment_bp.route('/<vin>')
 @login_required
 def detail(vin):
-    return render_template("equipment/detail.html", equipment=get_equipment_by_vin_repo(vin))
+    return render_template("equipment/detail.html", equipment=get_equipment_by_vin(vin))
 
 
 
@@ -50,7 +57,7 @@ def detail(vin):
 @equipment_bp.route('/<vin>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(vin):
-    equipment = get_equipment_by_vin_repo(vin)
+    equipment = get_equipment_by_vin(vin)
     if request.method == 'GET':
         form = {
                 "year": equipment.year,
