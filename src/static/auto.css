@@ -462,3 +462,66 @@ td {
 tbody tr:hover {
 	background: var(--whitesmoke);
 }
+
+
+
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--badge-bg, #f3f4f6);   /* fallback for unexpected values */
+  color: var(--badge-fg, #4b5563);
+}
+
+/* Red: urgent */
+.badge-immediate {
+  --badge-bg: #fee2e2; --badge-fg: #b91c1c;
+}
+
+/* Orange: needs attention / blocked */
+.badge-high,
+.badge-awaiting-parts {
+  --badge-bg: #ffedd5; --badge-fg: #c2410c;
+}
+
+/* Amber: waiting on a decision */
+.badge-pending-approval {
+  --badge-bg: #fef3c7; --badge-fg: #92400e;
+}
+
+/* Blue: active work */
+.badge-in-progress {
+  --badge-bg: #dbeafe; --badge-fg: #1d4ed8;
+}
+
+/* Green: work done */
+.badge-repair-complete {
+  --badge-bg: #dcfce7; --badge-fg: #166534;
+}
+
+/* Purple: ball is in the customer handoff court */
+.badge-awaiting-customer-pickup,
+.badge-awaiting-customer-delivery {
+  --badge-bg: #ede9fe; --badge-fg: #6d28d9;
+}
+
+/* Teal: billing stage */
+.badge-invoiced {
+  --badge-bg: #ccfbf1; --badge-fg: #0f766e;
+}
+
+/* Slate: neutral / default */
+.badge-not-started,
+.badge-standard {
+  --badge-bg: #e2e8f0; --badge-fg: #334155;
+}
+
+/* Gray: low emphasis / finished */
+.badge-low,
+.badge-closed-out {
+  --badge-bg: #f3f4f6; --badge-fg: #6b7280;
+}

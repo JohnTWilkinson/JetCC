@@ -1,4 +1,4 @@
-{% from "_macros.html" import equipment_link, customer_link, work_order_link, format_date %}
+{% from "_macros.html" import equipment_link, customer_link, work_order_link, format_date, badge %}
 
 
 {% extends "base.html" %}
@@ -25,10 +25,10 @@
 <div class="form-card">
     <dl class="detail-list">
         <dt>Status</dt>
-		<dd>{{ work_order.status }}</dd>
+		<dd>{{ badge(work_order.status) }}</dd>
 
         <dt>Priority</dt>
-		<dd>{{ work_order.priority }}</dd>
+		<dd>{{ badge(work_order.priority) }}</dd>
 
 		<dt>Customer</dt>
 		<dd>{{ customer_link(work_order.equipment.customer) }}</dd>

@@ -12,6 +12,14 @@ class PriorityLevel(str,enum.Enum):
     STANDARD= 'Standard'
     LOW= 'Low'
 
+    @property
+    def label(self):
+        return self.name.title()
+
+    @property
+    def badge_class(self):
+        return "badge-" + self.name.lower()
+
 class WorkOrderStatus(str, enum.Enum):
     PENDING_APPROVAL='Pending_Approval'
     NOT_STARTED='Not_Started'
@@ -22,3 +30,11 @@ class WorkOrderStatus(str, enum.Enum):
     AWAITING_CUSTOMER_DELIVERY='Awaiting_Customer_Delivery'
     INVOICED='Invoiced'
     CLOSED_OUT='Closed_Out'
+
+    @property
+    def label(self):
+        return self.name.replace("_", " ").title()
+
+    @property
+    def badge_class(self):
+        return "badge-" + self.name.replace("_", "-").lower()

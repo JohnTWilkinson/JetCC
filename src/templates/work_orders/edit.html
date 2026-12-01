@@ -19,6 +19,29 @@ Edit Work Order
 
 	<div class="form-row">
 		<div class="form-field">
+			<label for="status">Status</label>
+			<select name="status" id="status">
+				{% for s in WorkOrderStatus %}
+					<option value="{{ s.name }}" {% if form.get('status') == s.name %}selected{% endif %}>{{ s.label }}</option>
+				{% endfor %}
+			</select>
+		</div>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="priority">Priority</label>
+			<select name="priority" id="priority">
+				{% for s in PriorityLevel%}
+					<option value="{{ s.name }}" {% if form.get('status') == s.name %}selected{% endif %}>{{ s.label }}</option>
+				{% endfor %}
+			</select>
+		</div>
+	</div>
+
+
+	<div class="form-row">
+		<div class="form-field">
 			<label for="diagnosis">Diagnosis</label>	
 			<textarea type="text" name="diagnosis" id="diagnosis">{{ form.get('diagnosis', '')}}</textarea>
 		</div>
